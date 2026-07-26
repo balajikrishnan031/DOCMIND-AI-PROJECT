@@ -824,5 +824,95 @@ def school_portal_page():
             
     return render_template('school_portal.html', selected_grade=grade, subjects=subjects, solution=solution)
 
+# ----------------- Universal Education Operating System (30-Page Master Blueprint) -----------------
+
+PAGES_CONFIG = {
+    "global_search": {"title": "Universal AI Search Engine", "category": "Core Platform", "icon": "fa-magnifying-glass", "desc": "Google-like general search powered by Llama 3.1 70B."},
+    "document_analyzer": {"title": "Smart File Analyzer Workspace", "category": "Core Platform", "icon": "fa-file-lines", "desc": "Upload PDF/Word documents and get instant RAG-based analysis."},
+    "link_aggregator": {"title": "Global Resource Link Vault", "category": "Core Platform", "icon": "fa-database", "desc": "Access verified external download links for textbooks, PYQs, and booklets."},
+    "profile": {"title": "Universal Profile & Preferences", "category": "Core Platform", "icon": "fa-user-gear", "desc": "Set your standard, regulation, exam targets, and learning styles."},
+    
+    "school_onboarding": {"title": "School Board Selector", "category": "School Portal", "icon": "fa-sliders", "desc": "Select your board (CBSE, State Board) and standard (6-12)."},
+    "junior_hub": {"title": "Junior School Hub (Std 6-8)", "category": "School Portal", "icon": "fa-cubes", "desc": "Simple language explanations with visual learning blocks."},
+    "secondary_hub": {"title": "High School Hub (Std 9-10)", "category": "School Portal", "icon": "fa-graduation-cap", "desc": "Formulas, derivations, and boards exam preparation resources."},
+    "higher_sec_hub": {"title": "Higher Secondary Hub (Std 11-12)", "category": "School Portal", "icon": "fa-book-open", "desc": "Stream-specific portals (Biology, Computer Science, Commerce)."},
+    "homework_ai": {"title": "School Doubt Solver & Homework AI", "category": "School Portal", "icon": "fa-lightbulb", "desc": "Get crisp bulleted answers for assignment doubts."},
+    
+    "ug_onboarding": {"title": "UG Regulation Setup", "category": "Undergraduate Portal", "icon": "fa-building-columns", "desc": "Select university (Anna University, Autonomous) and regulations."},
+    "engineering_hub": {"title": "B.E / B.Tech Engineering Hub", "category": "Undergraduate Portal", "icon": "fa-gears", "desc": "Syllabus, note links, and references mapped for CSE, Mech, ECE, AI&DS."},
+    "arts_science_hub": {"title": "Arts & Science / B.Sc Hub", "category": "Undergraduate Portal", "icon": "fa-flask", "desc": "Study materials and syllabus matrices for non-engineering degrees."},
+    "diploma_hub": {"title": "Diploma / Polytechnic Hub", "category": "Undergraduate Portal", "icon": "fa-wrench", "desc": "Practical guides and lab sheet links for polytechnic branches."},
+    "semester_vault": {"title": "Semester Subject Vault", "category": "Undergraduate Portal", "icon": "fa-vault", "desc": "Browse textbook links, notes, and references unit-wise for semesters 1-8."},
+    "lab_manual_ai": {"title": "Code & Lab Manual Solver", "category": "Undergraduate Portal", "icon": "fa-code", "desc": "Input coding tasks, derivations, or manuals to debug and solve errors."},
+    "ug_placement": {"title": "Career & Placement AI", "category": "Undergraduate Portal", "icon": "fa-briefcase", "desc": "Practice placement aptitudes, write resumes, and try tech mock interviews."},
+    
+    "pg_onboarding": {"title": "PG Regulation Setup", "category": "Postgraduate Portal", "icon": "fa-user-tie", "desc": "Advanced syllabus matrices for M.E, M.Tech, MBA, MCA courses."},
+    "research_rag": {"title": "Thesis & Research Analyzer", "category": "Postgraduate Portal", "icon": "fa-microscope", "desc": "Upload complex IEEE papers or thesis chapters for literature review summaries."},
+    "journal_links": {"title": "Advanced Journal Link Vault", "category": "Postgraduate Portal", "icon": "fa-newspaper", "desc": "Verified external links to open-source academic publications."},
+    
+    "competitive_dashboard": {"title": "Aspirant Master Dashboard", "category": "Competitive Exams", "icon": "fa-gauge-high", "desc": "Consolidated prep dashboard for central and state government jobs."},
+    "central_exams": {"title": "Central Govt & UPSC Vault", "category": "Competitive Exams", "icon": "fa-landmark", "desc": "NCERT links, PYQs aggregates, and test materials for UPSC, SSC, Railways."},
+    "state_exams": {"title": "State Govt & TNPSC Vault", "category": "Competitive Exams", "icon": "fa-map-location-dot", "desc": "Regional Tamil language guides and Samacheer Kalvi books links."},
+    "bank_private_exams": {"title": "Bank & Private Sector Vault", "category": "Competitive Exams", "icon": "fa-money-bill-trend-up", "desc": "IBPS, SBI PO prep materials, IT placement papers."},
+    "mock_test_ai": {"title": "Mock Test AI Analyzer", "category": "Competitive Exams", "icon": "fa-square-poll-vertical", "desc": "Upload previous papers to get solved answer keys and weak-spot charts."},
+    
+    "professor_desk": {"title": "Teaching Staff Portal", "category": "Admin & Faculty", "icon": "fa-chalkboard-user", "desc": "Design lesson plans, upload resource links, and auto-generate question papers."},
+    "hod_dashboard": {"title": "HOD Analytics Console", "category": "Admin & Faculty", "icon": "fa-chart-pie", "desc": "Monitor student syllabus progress and resource shortage alert charts."},
+    "dean_auditor": {"title": "Dean's Executive Matrix", "category": "Admin & Faculty", "icon": "fa-building-circle-check", "desc": "NAAC, NBA accreditation metrics analysis and institutional audits."},
+    "resource_manager": {"title": "Staff Resource & Link Uploader", "category": "Admin & Faculty", "icon": "fa-file-circle-plus", "desc": "Upload external URL links and tag them to specific student groups."},
+    "ai_notice_board": {"title": "Institutional AI Notice Board", "category": "Admin & Faculty", "icon": "fa-bullhorn", "desc": "AI-summarized exam timetables, circulars, and announcements."}
+}
+
+@app.route('/portal/<page_id>', methods=['GET', 'POST'])
+def universal_portal(page_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+        
+    config = PAGES_CONFIG.get(page_id)
+    if not config:
+        flash("Page not found in universal architecture.", "danger")
+        return redirect(url_for('dashboard'))
+        
+    db_conn = db.get_db()
+    cursor = db_conn.cursor()
+    cursor.execute("SELECT * FROM links WHERE category = ? OR subcategory = ?", (page_id, page_id))
+    links = cursor.fetchall()
+    
+    response_data = None
+    if request.method == 'POST':
+        prompt = request.form.get('prompt', '').strip()
+        
+        from utils.ai_engine import AIEngine
+        if page_id in ['global_search', 'homework_ai', 'lab_manual_ai', 'research_rag', 'mock_test_ai']:
+            response_data = AIEngine.ask_llama_direct(f"As an expert academic solver for {config['title']}, solve: {prompt}")
+        else:
+            response_data = f"Simulated AI Output: Processed query for {config['title']} successfully."
+            
+    return render_template(
+        'universal_portal.html',
+        active_page=page_id,
+        page_id=page_id,
+        config=config,
+        links=links,
+        response_data=response_data
+    )
+
+@app.route('/api/chat-widget', methods=['POST'])
+def chat_widget_api():
+    data = request.get_json() or {}
+    msg = data.get('message', '')
+    page_title = data.get('page_title', 'Academic Page')
+    page_url = data.get('page_url', '/')
+    
+    from utils.ai_engine import AIEngine
+    context_prompt = (
+        f"You are a helpful academic study buddy assistant inside DocMind AI. "
+        f"The student is currently viewing the page: '{page_title}' at URL: '{page_url}'. "
+        f"Keep your response concise, crisp, and formatted with clean html bullet points if appropriate. "
+        f"Student asks: '{msg}'"
+    )
+    answer = AIEngine.ask_llama_direct(context_prompt)
+    return jsonify({"answer": answer})
+
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

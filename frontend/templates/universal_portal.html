@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }} — DocMind AI{% endblock %}
+{% block header_title %}{{ config.category }} / {{ config.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .kinto-portal-hero {
+        background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+        color: #ffffff;
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kinto-portal-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -30%;
+        width: 80%;
+        height: 150%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .kinto-glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .kinto-glass-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .kinto-btn-accent {
+        background: #18181b;
+        color: #ffffff;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+    .kinto-btn-accent:hover {
+        background: #27272a;
+        color: #ffffff;
+    }
+
+    .badge-category {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+    }
+
+    .ai-result-panel {
+        background: #fdfcf9;
+        border-left: 4px solid #18181b;
+        border-radius: 0 12px 12px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0">
+
+    <!-- Hero Header Banner -->
+    <div class="kinto-portal-hero shadow-sm">
+        <div class="position-relative" style="z-index: 2;">
+            <span class="badge badge-category rounded-pill px-3 py-2 mb-3 text-uppercase font-monospace">
+                <i class="fa-solid {{ config.icon }} me-1"></i> {{ config.category }}
+            </span>
+            <h1 class="display-6 fw-bold tracking-tight font-serif mb-2">{{ config.title }}</h1>
+            <p class="text-white text-opacity-80 m-0 max-w-2xl small" style="font-size: 0.95rem;">{{ config.desc }}</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Interactive Left Action Panel -->
+        <div class="col-lg-7">
+            <div class="card kinto-glass-card shadow-sm p-4 mb-4">
+                <h4 class="fw-bold text-dark font-serif mb-3">AI Solver & Workspace</h4>
+                
+                <!-- Dynamic Form Contextual Fields -->
+                <form action="" method="POST" enctype="multipart/form-data">
+                    {% if page_id in ['document_analyzer', 'research_rag', 'mock_test_ai'] %}
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">Upload Document (PDF, Word, TXT)</label>
+                            <input type="file" name="file" class="form-control bg-light border-dashed rounded-3 p-3 text-center" style="cursor: pointer;">
+                        </div>
+                    {% endif %}
+
+                    {% if page_id in ['school_onboarding', 'ug_onboarding', 'pg_onboarding'] %}
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary">Syllabus / Board Scheme</label>
+                                <select class="form-select bg-light border-0 py-2 rounded-3">
+                                    <option>State Board (Samacheer Kalvi)</option>
+                                    <option>CBSE National Board</option>
+                                    <option>Anna University Regulation 2021</option>
+                                    <option>Autonomous Syllabus Tier-1</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary">Target Class / Branch</label>
+                                <select class="form-select bg-light border-0 py-2 rounded-3">
+                                    <option>Std 10 (Secondary)</option>
+                                    <option>Std 12 (Higher Sec)</option>
+                                    <option>B.E. Computer Science</option>
+                                    <option>M.E. Applied Electronics</option>
+                                </select>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-secondary">
+                            {% if page_id == 'global_search' %}Ask General Question
+                            {% elif page_id == 'homework_ai' %}Describe Homework Doubt
+                            {% elif page_id == 'lab_manual_ai' %}Paste Code / Error Details
+                            {% elif page_id == 'professor_desk' %}Enter Syllabus Topic to Generate Question Paper
+                            {% else %}Describe your Query / Topic
+                            {% endif %}
+                        </label>
+                        <textarea name="prompt" rows="4" class="form-control bg-light border-0 rounded-3 p-3" placeholder="Type here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="kinto-btn-accent">
+                        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Generate AI Answer
+                    </button>
+                </form>
+
+                <!-- AI Response display panel -->
+                {% if response_data %}
+                    <div class="ai-result-panel mt-4 p-4 shadow-sm">
+                        <h5 class="fw-bold text-dark font-serif mb-2"><i class="fa-solid fa-circle-nodes me-2"></i>AI Response Result</h5>
+                        <div class="text-dark small leading-relaxed">{{ response_data | safe }}</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Side Resources Link Aggregation Vault -->
+        <div class="col-lg-5">
+            <div class="card kinto-glass-card shadow-sm p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold text-dark font-serif m-0"><i class="fa-solid fa-paperclip me-2 text-primary"></i>Resource Aggregator Links</h5>
+                    <span class="badge bg-dark rounded-pill px-2">Official Sources</span>
+                </div>
+                
+                <p class="text-muted small mb-4">Official study booklets and syllabus files are indexed directly. Direct download redirects ensure minimal local footprint.</p>
+
+                <!-- Mapped Seed/Dynamic links -->
+                <div class="list-group list-group-flush">
+                    {% if links %}
+                        {% for link in links %}
+                            <a href="{{ link.url }}" target="_blank" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 bg-transparent border-bottom">
+                                <div>
+                                    <div class="fw-bold text-dark small">{{ link.title }}</div>
+                                    <div style="font-size: 0.72rem; color: #0284c7;"><i class="fa-solid fa-globe me-1"></i>{{ link.subcategory }} External Link</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-secondary small"></i>
+                            </a>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Seed fallback links for demonstration -->
+                        <a href="https://ncert.nic.in/textbook.php" target="_blank" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 bg-transparent border-bottom">
+                            <div>
+                                <div class="fw-bold text-dark small">NCERT E-Books Catalog</div>
+                                <div style="font-size: 0.72rem; color: #0284c7;"><i class="fa-solid fa-globe me-1"></i>Official NCERT Repository</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-secondary small"></i>
+                        </a>
+                        <a href="https://www.annauniv.edu/academic_courses/" target="_blank" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 bg-transparent border-bottom">
+                            <div>
+                                <div class="fw-bold text-dark small">Anna University UG/PG Syllabus Matrix</div>
+                                <div style="font-size: 0.72rem; color: #0284c7;"><i class="fa-solid fa-globe me-1"></i>Official Anna Univ Regulation</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-secondary small"></i>
+                        </a>
+                        <a href="https://samacheerkalvi.guide/" target="_blank" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 bg-transparent border-bottom">
+                            <div>
+                                <div class="fw-bold text-dark small">Samacheer Kalvi Guide Tamil Nadu</div>
+                                <div style="font-size: 0.72rem; color: #0284c7;"><i class="fa-solid fa-globe me-1"></i>State Board Standard Guide</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-secondary small"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Dashboard Widget Guides -->
+            {% if page_id == 'hod_dashboard' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark font-serif mb-3"><i class="fa-solid fa-chart-line me-2"></i>Mock Resource Shortage Analytics</h5>
+                    <div style="height: 180px; background: rgba(0,0,0,0.03); border-radius: 12px;" class="d-flex align-items-center justify-content-center border-dashed">
+                        <div class="text-center">
+                            <i class="fa-solid fa-chart-bar fs-2 text-secondary mb-2"></i>
+                            <div class="fw-bold small text-dark">Data Coverage Chart loaded</div>
+                            <div style="font-size: 0.75rem;" class="text-muted">92% Compliance | 0 Shortages</div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'dean_auditor' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark font-serif mb-3"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit Tracker</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.82rem;">
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Syllabus Audit Status</span><span class="badge bg-success">100% Compliant</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">NAAC Tier Validation</span><span class="badge bg-primary">A++ Ready</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">NBA Self-Assessment Reports</span><span class="badge bg-dark">Draft Compiled</span></li>
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

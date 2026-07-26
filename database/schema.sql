@@ -196,3 +196,14 @@ CREATE TABLE IF NOT EXISTS user_bookmarks (
     FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE
 );
 
+-- Aggregated External Resources Links Table
+CREATE TABLE IF NOT EXISTS links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,          -- 'school', 'ug', 'pg', 'competitive'
+    subcategory TEXT,                 -- 'std-10', 'cse-sem6', 'upsc'
+    url TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
