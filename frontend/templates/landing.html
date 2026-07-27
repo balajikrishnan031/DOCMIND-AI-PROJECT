@@ -242,43 +242,139 @@
             transform: translateY(-2px);
         }
 
-        /* Hero Right Preview Concept Image Wrapper */
-        .hero-concept-image-wrapper {
+        /* Hero Right Preview Interactive AI Hub Canvas */
+        .interactive-ai-hub-canvas {
             position: relative;
+            width: 100%;
+            height: 380px;
+            background: #ffffff;
+            border: 1px solid #e2dacd;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            border-radius: 28px;
-            padding: 0.5rem;
-            background: rgba(2, 132, 199, 0.03);
-            border: 1px solid rgba(226, 218, 205, 0.6);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-            animation: float-concept 6s infinite ease-in-out;
+            padding: 2rem;
             overflow: hidden;
+            animation: float-concept 6s infinite ease-in-out;
         }
 
-        .kinto-hero-img-concept {
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            max-width: 100%;
-            height: auto;
-            object-fit: cover;
-            transition: transform 0.5s ease;
+        .ai-hub-core {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            background: rgba(2, 132, 199, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(2, 132, 199, 0.2);
+            z-index: 10;
         }
 
-        .hero-concept-image-wrapper:hover .kinto-hero-img-concept {
-            transform: scale(1.03);
-        }
-
-        .glow-overlay-ambient {
+        .core-glow-ring {
             position: absolute;
-            top: -10%;
-            left: -10%;
-            width: 120%;
-            height: 120%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 80%);
-            z-index: -1;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(2, 132, 199, 0.3);
+            border-radius: 50%;
+            animation: core-pulse 3s infinite cubic-bezier(0.25, 0, 0, 1);
+        }
+
+        .core-glow-ring.delay-1 {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes core-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+
+        /* Floating node style */
+        .hub-node {
+            position: absolute;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            background: #ffffff;
+        }
+
+        /* Positioning node coordinates */
+        .node-1 { top: 15%; left: 10%; animation: floating-node-1 5s infinite ease-in-out; }
+        .node-2 { top: 12%; right: 10%; animation: floating-node-2 6s infinite ease-in-out; }
+        .node-3 { bottom: 35%; left: 8%; animation: floating-node-3 5.5s infinite ease-in-out; }
+        .node-4 { bottom: 32%; right: 8%; animation: floating-node-4 6.5s infinite ease-in-out; }
+
+        @keyframes floating-node-1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(6px, -10px); }
+        }
+        @keyframes floating-node-2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-6px, -8px); }
+        }
+        @keyframes floating-node-3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(8px, 6px); }
+        }
+        @keyframes floating-node-4 {
+            0%, 100% { transform: translate(-8px, 10px); }
+        }
+
+        /* Connecting lasers system */
+        .hub-lasers-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: 5;
+        }
+
+        .laser-beam {
+            stroke-width: 1.5;
+            stroke-dasharray: 6 12;
+            animation: laser-sweep 2s infinite linear;
+        }
+
+        .laser-1 { stroke: rgba(245, 158, 11, 0.4); }
+        .laser-2 { stroke: rgba(16, 185, 129, 0.4); }
+        .laser-3 { stroke: rgba(239, 68, 68, 0.4); }
+        .laser-4 { stroke: rgba(6, 182, 212, 0.4); }
+
+        @keyframes laser-sweep {
+            to { stroke-dashoffset: -36; }
+        }
+
+        /* Activity logger panel */
+        .hub-activity-console {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .status-dot-blink {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: status-glow 1.5s infinite ease-in-out;
+        }
+
+        @keyframes status-glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
         }
 
         @keyframes float-concept {
@@ -764,9 +860,48 @@
 
                 <!-- Right Side Hero Preview Showcase Card -->
                 <div class="col-lg-6">
-                    <div class="hero-concept-image-wrapper">
-                        <img src="/static/assets/ai_hero_concept.png" alt="DocMind AI Universal Tutor Concept" class="img-fluid kinto-hero-img-concept">
-                        <div class="glow-overlay-ambient"></div>
+                    <div class="interactive-ai-hub-canvas">
+                        <!-- Pulsating core -->
+                        <div class="ai-hub-core">
+                            <i class="fa-solid fa-brain fs-3 text-primary animate-pulse"></i>
+                            <div class="core-glow-ring"></div>
+                            <div class="core-glow-ring delay-1"></div>
+                        </div>
+                        
+                        <!-- Floating Node Elements -->
+                        <div class="hub-node node-1 bg-warning bg-opacity-10 border border-warning border-opacity-50">
+                            <i class="fa-solid fa-file-pdf text-warning me-2"></i>
+                            <span class="small font-monospace text-dark">OS_Textbook.pdf</span>
+                        </div>
+                        <div class="hub-node node-2 bg-success bg-opacity-10 border border-success border-opacity-50">
+                            <i class="fa-solid fa-circle-nodes text-success me-2"></i>
+                            <span class="small font-monospace text-dark">Sem 6 Syllabus</span>
+                        </div>
+                        <div class="hub-node node-3 bg-danger bg-opacity-10 border border-danger border-opacity-50">
+                            <i class="fa-solid fa-address-card text-danger me-2"></i>
+                            <span class="small font-monospace text-dark">3D Recall Card</span>
+                        </div>
+                        <div class="hub-node node-4 bg-info bg-opacity-10 border border-info border-opacity-50">
+                            <i class="fa-solid fa-square-terminal text-info me-2"></i>
+                            <span class="small font-monospace text-dark">DSA Lab Compiler</span>
+                        </div>
+
+                        <!-- Connecting SVG Lasers -->
+                        <svg class="hub-lasers-svg">
+                            <line x1="50%" y1="50%" x2="28%" y2="22%" class="laser-beam laser-1"></line>
+                            <line x1="50%" y1="50%" x2="72%" y2="20%" class="laser-beam laser-2"></line>
+                            <line x1="50%" y1="50%" x2="26%" y2="70%" class="laser-beam laser-3"></line>
+                            <line x1="50%" y1="50%" x2="74%" y2="72%" class="laser-beam laser-4"></line>
+                        </svg>
+
+                        <!-- Dynamic Activity Banner -->
+                        <div class="hub-activity-console mt-auto">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="status-dot-blink bg-success"></span>
+                                <span class="font-monospace text-uppercase text-secondary" style="font-size: 0.68rem; letter-spacing: 0.05em;">AI RAG Core Activity</span>
+                            </div>
+                            <div id="dynamic-activity-text" class="fw-bold font-monospace text-dark" style="font-size: 0.8rem; transition: opacity 0.3s ease;">Ready to scan documents...</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1059,5 +1194,31 @@
 
     </div>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const statusText = document.getElementById("dynamic-activity-text");
+            if (!statusText) return;
+            const messages = [
+                "Initializing semantic vector chunks...",
+                "Indexing B.E_CSE_Operating_Systems.pdf [Page 42]...",
+                "Mapping Anna Univ Regulation 2021 Syllabus...",
+                "Generating 3D Flashcards for Std 10 Board exam...",
+                "Debugging program memory leak pointers...",
+                "Scanning Samacheer Kalvi science booklet units...",
+                "Analyzing mock test UPSC PYQ answer sheets...",
+                "AI tutor workspace connected successfully."
+            ];
+            let idx = 0;
+            
+            setInterval(() => {
+                statusText.style.opacity = 0;
+                setTimeout(() => {
+                    statusText.innerText = messages[idx];
+                    statusText.style.opacity = 1;
+                    idx = (idx + 1) % messages.length;
+                }, 300);
+            }, 3200);
+        });
+    </script>
 </body>
 </html>
