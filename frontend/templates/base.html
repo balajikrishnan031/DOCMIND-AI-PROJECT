@@ -369,8 +369,9 @@
             </div>
 
             <div class="d-flex align-items-center gap-3">
-                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-2 fw-bold">
-                    <i class="fa-solid fa-circle me-1 fs-6"></i> Llama 3.1 70B Active
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-bold d-flex align-items-center gap-2">
+                    <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: pulse-green 1.8s infinite;"></span>
+                    <span class="text-secondary font-monospace" style="font-size: 0.76rem;">AI Engine Connected</span>
                 </span>
                 <a href="{{ url_for('upload_page') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">+ Upload PDF</a>
                 <a href="{{ url_for('profile_page') }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-bold">Settings</a>
