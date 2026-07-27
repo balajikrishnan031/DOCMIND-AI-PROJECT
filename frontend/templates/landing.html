@@ -1255,40 +1255,62 @@
         </section>
 
         <!-- Footer -->
-        <footer class="kinto-master-footer-dark" style="padding: 4rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.05); background: #0f172a;">
-            <div class="container text-center">
-                <!-- Premium SVG Brand Logo in Footer -->
-                <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
-                    <svg viewBox="0 0 100 100" width="42" height="42" style="fill: none; overflow: visible; display: inline-block;">
-                        <defs>
-                            <linearGradient id="logoGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#818cf8" />
-                            </linearGradient>
-                        </defs>
-                        <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="url(#logoGradFooter)" stroke-width="8" stroke-linejoin="round" fill="rgba(129, 140, 248, 0.05)" />
-                        <circle cx="50" cy="50" r="16" fill="url(#logoGradFooter)" />
-                        <line x1="50" y1="20" x2="50" y2="34" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
-                        <line x1="50" y1="66" x2="50" y2="80" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
-                        <line x1="20" y1="50" x2="34" y2="50" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
-                        <line x1="66" y1="50" x2="80" y2="50" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
-                    </svg>
-                    <span class="fs-4 fw-bold text-white font-serif">DocMind <span style="color: #38bdf8;">AI</span></span>
+        <footer class="docmind-premium-footer" style="padding: 5rem 3rem 3rem 3rem; background: #f8f6f0; border-top: 1px solid #e2dacd; margin-top: 5rem;">
+            <div class="container p-0">
+                <div class="row g-5 align-items-center">
+                    <!-- Left Column: Branding and System Concept -->
+                    <div class="col-lg-6 text-start">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <svg class="docmind-logo-icon" viewBox="0 0 100 100" width="36" height="36" style="fill: none; overflow: visible; display: inline-block;">
+                                <defs>
+                                    <linearGradient id="logoGradFooterPremium" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0284c7" />
+                                        <stop offset="100%" stop-color="#6366f1" />
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="url(#logoGradFooterPremium)" stroke-width="8" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.05)" />
+                                <circle cx="50" cy="50" r="16" fill="url(#logoGradFooterPremium)" />
+                                <line x1="50" y1="20" x2="50" y2="34" stroke="url(#logoGradFooterPremium)" stroke-width="5" stroke-linecap="round" />
+                                <line x1="50" y1="66" x2="50" y2="80" stroke="url(#logoGradFooterPremium)" stroke-width="5" stroke-linecap="round" />
+                                <line x1="20" y1="50" x2="34" y2="50" stroke="url(#logoGradFooterPremium)" stroke-width="5" stroke-linecap="round" />
+                                <line x1="66" y1="50" x2="80" y2="50" stroke="url(#logoGradFooterPremium)" stroke-width="5" stroke-linecap="round" />
+                            </svg>
+                            <span class="fs-4 fw-bold text-dark font-serif" style="letter-spacing: -0.01em;">DocMind <span style="color: #0284c7;">AI</span></span>
+                        </div>
+                        <p class="text-secondary small mb-4" style="max-width: 480px; font-size: 0.9rem; line-height: 1.6; font-weight: 600;">
+                            A premium, state-of-the-art educational ERP &amp; AI RAG Tutor ecosystem. Engineered for curriculum syllabus mapping, 3D active recall flashcards, and automated question paper draft compilation.
+                        </p>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace" style="font-size: 0.7rem; font-weight: 700;">ENGINEERED BY</span>
+                            <span class="fw-bold text-dark small">BALAJI P &amp; DHAVAN R G</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Developer Profiles Cards -->
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-wrap justify-content-lg-end gap-3">
+                            <!-- Balaji P Card -->
+                            <div class="p-3 bg-white border rounded-4 shadow-sm text-start" style="width: 230px; border-color: #e2dacd !important;">
+                                <div class="text-secondary small fw-bold font-monospace text-uppercase tracking-wider mb-1" style="font-size: 0.68rem; color: #a855f7 !important;">Balaji P</div>
+                                <div class="fw-bold text-dark small" style="font-size: 0.85rem;">Full-Stack Architect</div>
+                                <p class="text-muted mb-0 mt-1" style="font-size: 0.74rem; line-height: 1.4; font-weight: 600;">System infrastructure design, database models &amp; multi-unit mapping APIs.</p>
+                            </div>
+                            
+                            <!-- Dhavan R G Card -->
+                            <div class="p-3 bg-white border rounded-4 shadow-sm text-start" style="width: 230px; border-color: #e2dacd !important;">
+                                <div class="text-secondary small fw-bold font-monospace text-uppercase tracking-wider mb-1" style="font-size: 0.68rem; color: #0284c7 !important;">Dhavan R G</div>
+                                <div class="fw-bold text-dark small" style="font-size: 0.85rem;">AI &amp; RAG Engineer</div>
+                                <p class="text-muted mb-0 mt-1" style="font-size: 0.74rem; line-height: 1.4; font-weight: 600;">Groq Llama 3.1 LLM integrations, text vector embeddings &amp; semantic indexes.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="mb-4">
-                    <div class="text-warning small fw-bold font-monospace text-uppercase tracking-wider mb-2">Designed &amp; Developed By</div>
-                    <h3 class="text-white fw-bold display-7 mb-2" style="font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: -0.01em;">BALAJI P &amp; DHAVAN R G</h3>
-                    <p class="text-secondary small max-width-600 mx-auto" style="font-size: 0.9rem; line-height: 1.6;">
-                        Universal Academic ERP &amp; AI RAG Tutor Ecosystem for School Curriculum, Semester Vaults, and Competitive Exam Preparations.
-                    </p>
-                </div>
+                <hr style="border-top: 1px solid #e2dacd; margin: 3rem 0 2rem 0;">
 
-                <hr style="border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 2rem 0;">
-
-                <div class="d-flex flex-column flex-md-row align-items-center justify-content-between text-secondary small">
+                <div class="d-flex flex-column flex-md-row align-items-center justify-content-between text-secondary small" style="font-weight: 600;">
                     <span>© 2026 DocMind AI. All rights reserved.</span>
-                    <span>Built with Python, Flask, Groq Llama 3.1 70B, and Turso Cloud / SQLite.</span>
+                    <span>Edge cloud powered by Flask, Turso DB, &amp; Groq Llama 3.1 70B.</span>
                 </div>
             </div>
         </footer>
