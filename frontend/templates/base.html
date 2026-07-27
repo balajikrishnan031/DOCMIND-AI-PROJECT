@@ -149,7 +149,20 @@
             <!-- Brand -->
             <div class="kinto-sidebar-brand">
                 <a href="/">
-                    <img src="/static/assets/docmind_ai_logo.png" alt="DocMind AI Logo" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover;">
+                    <svg class="docmind-logo-icon me-1" viewBox="0 0 100 100" width="36" height="36" style="fill: none; overflow: visible; display: inline-block; vertical-align: middle;">
+                        <defs>
+                            <linearGradient id="logoGradBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7" />
+                                <stop offset="100%" stop-color="#6366f1" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="url(#logoGradBase)" stroke-width="8" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.05)" />
+                        <circle cx="50" cy="50" r="16" fill="url(#logoGradBase)" />
+                        <line x1="50" y1="20" x2="50" y2="34" stroke="url(#logoGradBase)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="50" y1="66" x2="50" y2="80" stroke="url(#logoGradBase)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="20" y1="50" x2="34" y2="50" stroke="url(#logoGradBase)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="66" y1="50" x2="80" y2="50" stroke="url(#logoGradBase)" stroke-width="5" stroke-linecap="round" />
+                    </svg>
                     <span>DocMind <span style="color: #0284c7;">AI</span></span>
                 </a>
                 <span class="badge bg-dark text-white rounded-pill px-2 py-1 font-monospace small">v2.5</span>

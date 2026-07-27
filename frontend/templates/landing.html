@@ -887,7 +887,20 @@
             <nav class="kinto-floating-nav">
                 <!-- Premium Brand Logo -->
                 <a href="/" class="kinto-brand-logo-badge">
-                    <img src="/static/assets/docmind_ai_logo.png" alt="DocMind AI Logo" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35); border: 2px solid #ffffff;">
+                    <svg class="docmind-logo-icon me-1" viewBox="0 0 100 100" width="44" height="44" style="fill: none; overflow: visible; display: inline-block; vertical-align: middle;">
+                        <defs>
+                            <linearGradient id="logoGradLanding" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0284c7" />
+                                <stop offset="100%" stop-color="#6366f1" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="url(#logoGradLanding)" stroke-width="8" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.05)" />
+                        <circle cx="50" cy="50" r="16" fill="url(#logoGradLanding)" />
+                        <line x1="50" y1="20" x2="50" y2="34" stroke="url(#logoGradLanding)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="50" y1="66" x2="50" y2="80" stroke="url(#logoGradLanding)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="20" y1="50" x2="34" y2="50" stroke="url(#logoGradLanding)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="66" y1="50" x2="80" y2="50" stroke="url(#logoGradLanding)" stroke-width="5" stroke-linecap="round" />
+                    </svg>
                     <div>
                         <div class="logo-text-title">DocMind <span style="color: #0284c7;">AI</span></div>
                         <div class="logo-text-tagline">Intelligent Document Platform</div>
@@ -1291,66 +1304,41 @@
         </section>
 
         <!-- Footer -->
-        <footer class="kinto-master-footer-dark">
-            <div class="footer-grid-5">
-                <div>
-                    <div class="footer-brand-editorial">
-                        <img src="/static/assets/docmind_ai_logo.png" alt="DocMind AI Logo" style="width: 42px; height: 42px; border-radius: 10px; object-fit: cover;">
-                        <span>DocMind <span style="color: #38bdf8;">AI</span></span>
-                    </div>
-                    <div class="text-warning small fw-bold mb-2 font-monospace">Intelligent Document Organizer & Educational Assistant</div>
-                    <p class="footer-desc-text">
-                        DocMind AI is an educational platform designed to make academic intelligence accessible across school education (Std 1-12), engineering semesters (B.E. Sem 1-8), and competitive exams (GATE).
+        <footer class="kinto-master-footer-dark" style="padding: 4rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.05); background: #0f172a;">
+            <div class="container text-center">
+                <!-- Premium SVG Brand Logo in Footer -->
+                <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+                    <svg viewBox="0 0 100 100" width="42" height="42" style="fill: none; overflow: visible; display: inline-block;">
+                        <defs>
+                            <linearGradient id="logoGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#818cf8" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="url(#logoGradFooter)" stroke-width="8" stroke-linejoin="round" fill="rgba(129, 140, 248, 0.05)" />
+                        <circle cx="50" cy="50" r="16" fill="url(#logoGradFooter)" />
+                        <line x1="50" y1="20" x2="50" y2="34" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="50" y1="66" x2="50" y2="80" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="20" y1="50" x2="34" y2="50" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
+                        <line x1="66" y1="50" x2="80" y2="50" stroke="url(#logoGradFooter)" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                    <span class="fs-4 fw-bold text-white font-serif">DocMind <span style="color: #38bdf8;">AI</span></span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="text-warning small fw-bold font-monospace text-uppercase tracking-wider mb-2">Designed &amp; Developed By</div>
+                    <h3 class="text-white fw-bold display-7 mb-2" style="font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: -0.01em;">BALAJI P &amp; DHAVAN R G</h3>
+                    <p class="text-secondary small max-width-600 mx-auto" style="font-size: 0.9rem; line-height: 1.6;">
+                        Universal Academic ERP &amp; AI RAG Tutor Ecosystem for School Curriculum, Semester Vaults, and Competitive Exam Preparations.
                     </p>
                 </div>
 
-                <div>
-                    <div class="footer-col-title">Platform</div>
-                    <ul class="footer-nav-list">
-                        <li><a href="#modules">Syllabus Mapper</a></li>
-                        <li><a href="#modules">3D Flashcards</a></li>
-                        <li><a href="#modules">Practice Quizzes</a></li>
-                        <li><a href="#modules">Visual Mind Maps</a></li>
-                        <li><a href="/school-portal">School Portal</a></li>
-                    </ul>
-                </div>
+                <hr style="border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 2rem 0;">
 
-                <div>
-                    <div class="footer-col-title">Integrations</div>
-                    <ul class="footer-nav-list">
-                        <li><a href="#">Python 3.10+</a></li>
-                        <li><a href="#">Flask Web Server</a></li>
-                        <li><a href="#">Groq Llama 3.1</a></li>
-                        <li><a href="#">MiniLM Vector RAG</a></li>
-                        <li><a href="#">Turso Edge DB</a></li>
-                    </ul>
+                <div class="d-flex flex-column flex-md-row align-items-center justify-content-between text-secondary small">
+                    <span>© 2026 DocMind AI. All rights reserved.</span>
+                    <span>Built with Python, Flask, Groq Llama 3.1 70B, and Turso Cloud / SQLite.</span>
                 </div>
-
-                <div>
-                    <div class="footer-col-title">Tiers</div>
-                    <ul class="footer-nav-list">
-                        <li><a href="#">Std 1 - 5 Primary</a></li>
-                        <li><a href="#">Std 6 - 8 Middle</a></li>
-                        <li><a href="#">Std 9 - 10 High</a></li>
-                        <li><a href="#">Std 11 - 12 Sec</a></li>
-                        <li><a href="#">B.E. Sem 1 - 8</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <div class="footer-col-title">Resources</div>
-                    <ul class="footer-nav-list">
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">IEEE Research</a></li>
-                        <li><a href="#">GitHub Repo</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom-flex">
-                <span>© 2026 DocMind AI Inc. All rights reserved.</span>
-                <span>Built with Python, Flask, Groq Llama 3.1 70B, and Turso / SQLite.</span>
             </div>
         </footer>
 
