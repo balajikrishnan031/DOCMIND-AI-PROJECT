@@ -106,8 +106,31 @@ def logout():
 def landing_page():
     return render_template('landing.html')
 
+@app.route('/workspace/select')
+def select_workspace():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    return render_template('category_gateway.html')
+
+@app.route('/workspace/set/<category_id>')
+def set_workspace(category_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    
+    valid_categories = ['school', 'college', 'research', 'exams', 'skills', 'admin']
+    if category_id in valid_categories:
+        session['workspace_category'] = category_id
+        flash(f"Workspace context switched successfully!", "success")
+    return redirect(url_for('dashboard'))
+
 @app.route('/dashboard')
 def dashboard():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+        
+    if not session.get('workspace_category'):
+        return redirect(url_for('select_workspace'))
+        
     user_id = session['user_id']
     documents = Document.get_by_user(user_id)
     history = QAHistory.get_by_user(user_id)
@@ -130,9 +153,13 @@ def dashboard():
                     
     sorted_keywords = sorted(all_keywords.items(), key=lambda x: x[1], reverse=True)[:15]
     
+    # Filter content or display categories
+    active_cat = session.get('workspace_category')
+    
     return render_template(
         'dashboard.html', 
         active_page='dashboard', 
+        workspace_category=active_cat,
         documents=documents[:5],  # Recent docs
         total_docs=total_docs,
         processed_docs=processed_docs,

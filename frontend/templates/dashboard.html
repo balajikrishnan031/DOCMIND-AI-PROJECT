@@ -6,17 +6,46 @@
 {% block content %}
 <div class="container-fluid p-0">
 
-    <!-- Header Banner Card (Kinto Editorial Style) -->
+    <!-- Header Banner Card (Dynamic based on selected Category) -->
     <div class="p-4 rounded-4 mb-4" style="background: var(--kinto-card-sand); border: 1px solid var(--border-kinto-sand);">
         <div class="row align-items-center">
             <div class="col-md-8">
-                <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace small mb-2">Platform Overview</span>
-                <h1 class="font-serif display-6 fw-bold text-dark mb-2">Intellectual Knowledge Panel</h1>
-                <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Manage documents, query semantic vectors, map multi-unit syllabi, and flip active recall study cards.</p>
+                {% if workspace_category == 'school' %}
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 font-monospace small mb-2">School Zone Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">School Student & Parent Portal</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access CBSE/State syllabus notes, solve homework step-by-step, and track study duration charts.</p>
+                {% elif workspace_category == 'college' %}
+                    <span class="badge bg-success text-white rounded-pill px-3 py-1 font-monospace small mb-2">College Zone Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Undergraduate College Workspace</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Explore engineering B.E branch guides, debug programming lab codes, and practice placements aptitudes.</p>
+                {% elif workspace_category == 'research' %}
+                    <span class="badge bg-danger text-white rounded-pill px-3 py-1 font-monospace small mb-2">Research Desk Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Postgraduate &amp; Thesis Workspace</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Extract summaries from 50+ page IEEE publications, explore patents, and chat with alumni networks.</p>
+                {% elif workspace_category == 'exams' %}
+                    <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-monospace small mb-2">Exams Prep Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Aspirant Competitive Portal</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Track UPSC, TNPSC Samacheer Kalvi, and IBPS bank mock exams using custom study calendars.</p>
+                {% elif workspace_category == 'skills' %}
+                    <span class="badge bg-primary text-white rounded-pill px-3 py-1 font-monospace small mb-2">Skill Hub Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Skill Development &amp; Student Gigs</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Practice programming DSA code compilers, simulate mock HR interviews, and find remote gigs.</p>
+                {% elif workspace_category == 'admin' %}
+                    <span class="badge bg-purple text-white rounded-pill px-3 py-1 font-monospace small mb-2">Admin Operations Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Faculty &amp; Administration Desk</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate exam question drafts, audit compliance lists, and analyze classroom resource sheets.</p>
+                {% else %}
+                    <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace small mb-2">General Overview</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Intellectual Knowledge Panel</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Manage documents, query semantic vectors, and solve multi-unit syllabi topics.</p>
+                {% endif %}
             </div>
             <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                <a href="{{ url_for('upload_page') }}" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">
-                    <i class="fa-solid fa-cloud-arrow-up me-2"></i>Upload Document
+                <a href="/workspace/select" class="btn btn-outline-dark rounded-pill px-3 me-2 fw-bold">
+                    <i class="fa-solid fa-layer-group me-1"></i>Switch Zone
+                </a>
+                <a href="{{ url_for('upload_page') }}" class="btn btn-dark rounded-pill px-3 fw-bold">
+                    <i class="fa-solid fa-cloud-arrow-up me-2"></i>Upload PDF
                 </a>
             </div>
         </div>
@@ -61,71 +90,134 @@
         </div>
     </div>
 
-    <!-- Academic Tier & Role Workspace Navigator -->
+    <!-- Category Specific Zone Tools & Dynamic Quick Links -->
     <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="font-serif fw-bold text-dark mb-0"><i class="fa-solid fa-layer-group text-primary me-2"></i>Academic Tier & Role Navigator</h4>
-            <a href="/school-portal" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">Open School Portal (Std 1-12)</a>
-        </div>
-        <p class="text-secondary small mb-4">Select your academic grade level or professional role to filter course materials and access tailored AI tools:</p>
+        <h4 class="font-serif fw-bold text-dark mb-3">
+            <i class="fa-solid fa-screwdriver-wrench text-primary me-2"></i>Active Workspace Quick Access
+        </h4>
         
         <div class="row g-3">
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-book-bookmark text-warning fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">Std 1 to 5</h6>
-                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill">Primary School</span>
+            {% if workspace_category == 'school' %}
+                <!-- School Zone Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/homework_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-lightbulb me-2"></i>Doubt &amp; Homework AI</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Ask academic homework questions and get guided clue steps solver explanations.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-book-open text-warning fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">Std 6 to 8</h6>
-                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill">Middle School</span>
+                <div class="col-md-4">
+                    <a href="/portal/school_onboarding" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-sliders me-2"></i>Syllabus Board Setup</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Select CBSE or State Board and map classes standard settings (Std 1 to 12).</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-microscope text-warning fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">Std 9 to 10</h6>
-                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill">High School</span>
+                <div class="col-md-4">
+                    <a href="/portal/parent_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-eye me-2"></i>Parent Monitor</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track children study hours log records and review quiz assessment scores.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-flask text-warning fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">Std 11 to 12</h6>
-                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill">Higher Secondary</span>
+            {% elif workspace_category == 'college' %}
+                <!-- College Zone Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/semester_vault" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-vault me-2"></i>Semester Subject Vault</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Browse Anna University reference book links and syllabus lists for semesters 1-8.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-laptop-code text-info fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">B.E. Sem 1 - 8</h6>
-                    <span class="badge bg-info bg-opacity-10 text-dark border border-info rounded-pill">College Undergrad</span>
+                <div class="col-md-4">
+                    <a href="/portal/lab_manual_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-code me-2"></i>Lab &amp; Code Solver</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Input circuit derivations, lab guides, or debug programming code compile errors.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-award text-success fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">GATE & Group Exams</h6>
-                    <span class="badge bg-success bg-opacity-10 text-dark border border-success rounded-pill">Competitive Exam</span>
+                <div class="col-md-4">
+                    <a href="/portal/ug_placement" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-briefcase me-2"></i>Placement AI Trainer</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Solve aptitude mocks, practice resumes formatting and tech corporate patterns.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-chalkboard-user text-purple fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">Professor & HOD</h6>
-                    <span class="badge bg-purple bg-opacity-10 text-dark border border-purple rounded-pill">Faculty Workspace</span>
+            {% elif workspace_category == 'research' %}
+                <!-- Research & Alumni PG Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/research_rag" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-microscope me-2"></i>Thesis &amp; RAG Analyzer</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Upload long IEEE journal articles to extract literature reviews and citations.</p>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="p-3 bg-light rounded-3 border text-center">
-                    <i class="fa-solid fa-clipboard-check text-danger fs-3 mb-2"></i>
-                    <h6 class="fw-bold text-dark mb-1">NAAC / NBA Auditor</h6>
-                    <span class="badge bg-danger bg-opacity-10 text-dark border border-danger rounded-pill">Accreditation Audit</span>
+                <div class="col-md-4">
+                    <a href="/portal/project_ai_ideator" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-lightbulb me-2"></i>Patent &amp; Project Ideator</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Generate final year projects, IoT architectures, or paper flow ideas drafts.</p>
+                    </a>
                 </div>
-            </div>
+                <div class="col-md-4">
+                    <a href="/portal/alumni_network" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-users-line me-2"></i>Alumni Mentorship</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Connect with college seniors and passouts to explore career avenues.</p>
+                    </a>
+                </div>
+            {% elif workspace_category == 'exams' %}
+                <!-- Competitive Exams Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/competitive_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-calendar-days me-2"></i>Aspirant Study Tracker</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Log daily schedules, track goal coverage progress and calendar milestones.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/state_exams" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-map-location-dot me-2"></i>TNPSC State Vault</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Syllabus notes, Samacheer Kalvi school textbooks and regional mock papers.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/mock_test_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-square-poll-vertical me-2"></i>Mock Test Analyzer</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Upload mock answer sheets to highlight weak areas and correct answers.</p>
+                    </a>
+                </div>
+            {% elif workspace_category == 'skills' %}
+                <!-- Skill Development Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/coding_hub" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-keyboard me-2"></i>Coding &amp; Hackathons</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Practice DSA coding challenges, compile logic, and debug problems.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/interview_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-user-check me-2"></i>AI Interview Simulator</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Try interactive mock technical &amp; HR interview questions with score cards.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/student_gig_hub" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-laptop-code me-2"></i>Student Gig Portal</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Find listings for verified freelancing coding, writing, and proofing opportunities.</p>
+                    </a>
+                </div>
+            {% elif workspace_category == 'admin' %}
+                <!-- Faculty Admin Tools -->
+                <div class="col-md-4">
+                    <a href="/portal/ai_question_maker" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-note-sticky me-2"></i>Question Maker</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Generate term examination Part A &amp; B question paper drafts instantly from syllabus.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/dean_auditor" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track NBA, NAAC self-assessment checklist status audits logs.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/portal/hod_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
+                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-chart-pie me-2"></i>HOD Analytics</h6>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Review department syllabus completion levels and resource alerts charts.</p>
+                    </a>
+                </div>
+            {% endif %}
         </div>
     </div>
 

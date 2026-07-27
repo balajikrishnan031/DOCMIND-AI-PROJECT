@@ -156,10 +156,38 @@
             </div>
 
             <!-- Search -->
-            <div class="p-2 mb-3 bg-light border rounded-3 d-flex align-items-center justify-content-between text-secondary small" style="cursor: pointer;" onclick="window.location.href='/chat'">
+            <div class="p-2 mb-2 bg-light border rounded-3 d-flex align-items-center justify-content-between text-secondary small" style="cursor: pointer;" onclick="window.location.href='/chat'">
                 <span><i class="fa-solid fa-magnifying-glass me-2"></i>Search textbooks...</span>
                 <kbd class="bg-white border text-dark px-1 rounded small">⌘K</kbd>
             </div>
+
+            <!-- Active Workspace Context Switcher -->
+            {% if session.get('workspace_category') %}
+            <div class="mb-3 p-2 border rounded-3 d-flex align-items-center justify-content-between" style="background: rgba(2, 132, 199, 0.05); border-color: rgba(2, 132, 199, 0.2) !important;">
+                <div class="d-flex align-items-center gap-2">
+                    {% if session.get('workspace_category') == 'school' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">School Workspace</span>
+                    {% elif session.get('workspace_category') == 'college' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">College Workspace</span>
+                    {% elif session.get('workspace_category') == 'research' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Research &amp; PG</span>
+                    {% elif session.get('workspace_category') == 'exams' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #0ea5e9; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Exams Workspace</span>
+                    {% elif session.get('workspace_category') == 'skills' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #6366f1; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Skills &amp; Creator</span>
+                    {% elif session.get('workspace_category') == 'admin' %}
+                        <span style="display: inline-block; width: 8px; height: 8px; background: #a855f7; border-radius: 50%;"></span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Admin Desk</span>
+                    {% endif %}
+                </div>
+                <a href="/workspace/select" class="btn btn-sm btn-link p-0 text-decoration-none text-primary" style="font-size: 0.72rem; font-weight: 800; border: none; box-shadow: none;">Switch</a>
+            </div>
+            {% endif %}
 
             <!-- Navigation Core -->
             <div class="kinto-sidebar-group">
@@ -240,7 +268,7 @@
                         <span><i class="fa-solid fa-school me-2 text-warning"></i>2. SCHOOL ZONE</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['school_onboarding', 'junior_hub', 'secondary_hub', 'higher_sec_hub', 'homework_ai', 'parent_dashboard'] %}show{% endif %}" id="collapseSchool">
+                    <div class="collapse {% if active_page in ['school_onboarding', 'junior_hub', 'secondary_hub', 'higher_sec_hub', 'homework_ai', 'parent_dashboard'] or session.get('workspace_category') == 'school' %}show{% endif %}" id="collapseSchool">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/school_onboarding" class="py-1 px-2 {% if active_page == 'school_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-sliders me-2"></i><span>Curriculum Setup</span></a></li>
                             <li><a href="/portal/junior_hub" class="py-1 px-2 {% if active_page == 'junior_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-cubes me-2"></i><span>Primary &amp; Middle</span></a></li>
@@ -258,7 +286,7 @@
                         <span><i class="fa-solid fa-building-columns me-2 text-success"></i>3. COLLEGE ZONE</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['ug_onboarding', 'engineering_hub', 'arts_science_hub', 'diploma_hub', 'semester_vault', 'lab_manual_ai', 'ug_placement'] %}show{% endif %}" id="collapseUG">
+                    <div class="collapse {% if active_page in ['ug_onboarding', 'engineering_hub', 'arts_science_hub', 'diploma_hub', 'semester_vault', 'lab_manual_ai', 'ug_placement'] or session.get('workspace_category') == 'college' %}show{% endif %}" id="collapseUG">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/ug_onboarding" class="py-1 px-2 {% if active_page == 'ug_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-building-columns me-2"></i><span>UG Onboarding</span></a></li>
                             <li><a href="/portal/engineering_hub" class="py-1 px-2 {% if active_page == 'engineering_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-gears me-2"></i><span>Engineering Hub</span></a></li>
@@ -277,7 +305,7 @@
                         <span><i class="fa-solid fa-microscope me-2 text-danger"></i>4. RESEARCH &amp; ALUMNI</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['pg_onboarding', 'research_rag', 'journal_links', 'project_ai_ideator', 'alumni_network'] %}show{% endif %}" id="collapsePG">
+                    <div class="collapse {% if active_page in ['pg_onboarding', 'research_rag', 'journal_links', 'project_ai_ideator', 'alumni_network'] or session.get('workspace_category') == 'research' %}show{% endif %}" id="collapsePG">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/pg_onboarding" class="py-1 px-2 {% if active_page == 'pg_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-user-tie me-2"></i><span>PG Onboarding</span></a></li>
                             <li><a href="/portal/research_rag" class="py-1 px-2 {% if active_page == 'research_rag' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-microscope me-2"></i><span>Thesis Analyzer</span></a></li>
@@ -294,7 +322,7 @@
                         <span><i class="fa-solid fa-trophy me-2 text-info"></i>5. COMPETITIVE EXAMS</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['competitive_dashboard', 'central_exams', 'state_exams', 'bank_private_exams', 'mock_test_ai'] %}show{% endif %}" id="collapseExams">
+                    <div class="collapse {% if active_page in ['competitive_dashboard', 'central_exams', 'state_exams', 'bank_private_exams', 'mock_test_ai'] or session.get('workspace_category') == 'exams' %}show{% endif %}" id="collapseExams">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/competitive_dashboard" class="py-1 px-2 {% if active_page == 'competitive_dashboard' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-gauge-high me-2"></i><span>Dashboard</span></a></li>
                             <li><a href="/portal/central_exams" class="py-1 px-2 {% if active_page == 'central_exams' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-landmark me-2"></i><span>Central &amp; UPSC</span></a></li>
@@ -311,7 +339,7 @@
                         <span><i class="fa-solid fa-laptop-code me-2" style="color: #6366f1;"></i>6. SKILL &amp; CREATOR</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['coding_hub', 'language_ai', 'interview_ai', 'student_gig_hub', 'creator_market'] %}show{% endif %}" id="collapseSkillCreator">
+                    <div class="collapse {% if active_page in ['coding_hub', 'language_ai', 'interview_ai', 'student_gig_hub', 'creator_market'] or session.get('workspace_category') == 'skills' %}show{% endif %}" id="collapseSkillCreator">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/coding_hub" class="py-1 px-2 {% if active_page == 'coding_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-keyboard me-2"></i><span>Coding Hub</span></a></li>
                             <li><a href="/portal/language_ai" class="py-1 px-2 {% if active_page == 'language_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-language me-2"></i><span>Language AI</span></a></li>
@@ -328,7 +356,7 @@
                         <span><i class="fa-solid fa-user-shield me-2 text-purple" style="color: purple;"></i>7. ADMIN &amp; FACULTY</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
-                    <div class="collapse {% if active_page in ['professor_desk', 'ai_question_maker', 'hod_dashboard', 'dean_auditor', 'resource_manager', 'ai_notice_board', 'system_admin'] %}show{% endif %}" id="collapseFaculty">
+                    <div class="collapse {% if active_page in ['professor_desk', 'ai_question_maker', 'hod_dashboard', 'dean_auditor', 'resource_manager', 'ai_notice_board', 'system_admin'] or session.get('workspace_category') == 'admin' %}show{% endif %}" id="collapseFaculty">
                         <ul class="kinto-sidebar-nav ps-2">
                             <li><a href="/portal/professor_desk" class="py-1 px-2 {% if active_page == 'professor_desk' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chalkboard-user me-2"></i><span>Staff Desk</span></a></li>
                             <li><a href="/portal/ai_question_maker" class="py-1 px-2 {% if active_page == 'ai_question_maker' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-note-sticky me-2"></i><span>Question Gen</span></a></li>
