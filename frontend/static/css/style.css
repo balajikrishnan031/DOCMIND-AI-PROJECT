@@ -9,12 +9,12 @@
      --glow-glow: 0 0 20px rgba(99, 102, 241, 0.15)
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
 
 
 :root {
     --font-serif: 'Playfair Display', serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --bg-kinto-sand: #f7f4ee;
     --bg-kinto-card: #eae4d8;
     --bg-kinto-white: #ffffff;
@@ -930,5 +930,22 @@ h1.display-6, .cursive-h1 {
     0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
     70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
     100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Custom premium numbers font mapping (0-9 digits only) */
+@font-face {
+    font-family: 'AppNumbersFont';
+    src: url('https://fonts.gstatic.com/s/spacegrotesk/v13/V8mDo3ZHNm8kbdAX1hqcl_S6A-6_SS17mCs.woff2') format('woff2');
+    unicode-range: U+0030-0039;
+}
+
+/* Global Font Overrides - Small Words to Inter, Numbers to Space Grotesk */
+body, p, span, li, a, td, th, div, label, input, select, textarea {
+    font-family: 'AppNumbersFont', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Headings use Playfair Display/Outfit for letters, but AppNumbersFont for digits */
+h1, h2, h3, h4, h5, h6, .display-6, .kinto-hero-title, .gateway-title {
+    font-family: 'AppNumbersFont', 'Playfair Display', 'Outfit', serif !important;
 }
 
