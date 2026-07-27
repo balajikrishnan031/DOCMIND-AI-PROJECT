@@ -636,7 +636,7 @@
             color: #475569;
         }
 
-        /* Universal Academic Tiers Box */
+        /* Universal Academic Tiers Box & Marquee Carousel */
         .kinto-academic-tiers-box {
             background: #ffffff;
             border: 1px solid #e2dacd;
@@ -644,34 +644,101 @@
             padding: 3.5rem;
             margin: 0 4rem 5rem 4rem;
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
         }
 
-        .tiers-pill-list {
+        .kinto-marquee-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 1.5rem 0;
             display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+            align-items: center;
             margin-top: 2rem;
         }
 
-        .tier-chip-item {
-            background: #f8f6f0;
-            border: 1px solid #e2dacd;
-            color: #0f172a;
-            padding: 0.75rem 1.4rem;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.25s ease;
+        /* Fade-out masks at the edges */
+        .kinto-marquee-container::before,
+        .kinto-marquee-container::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .kinto-marquee-container::before {
+            left: 0;
+            background: linear-gradient(to right, #ffffff 20%, transparent);
+        }
+        .kinto-marquee-container::after {
+            right: 0;
+            background: linear-gradient(to left, #ffffff 20%, transparent);
         }
 
-        .tier-chip-item:hover {
-            background: #0f172a;
-            color: #ffffff;
-            border-color: #0f172a;
-            transform: translateY(-2px);
+        .kinto-marquee-track {
+            display: flex;
+            width: calc(300px * 20); /* Accommodate duplicates */
+            animation: scroll-marquee 40s linear infinite;
+        }
+
+        .kinto-marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-300px * 10)); }
+        }
+
+        .kinto-marquee-card {
+            width: 280px;
+            flex-shrink: 0;
+            background: #f8f6f0;
+            border: 1px solid #e2dacd;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            margin-right: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.01);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .kinto-marquee-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border-color: #0284c7;
+            background: #ffffff;
+        }
+
+        .marquee-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .marquee-card-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .marquee-card-desc {
+            font-size: 0.85rem;
+            color: #57534e;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 600;
         }
 
         /* FAQ Accordion List */
@@ -1061,17 +1128,112 @@
             <h3 class="kinto-section-title-editorial" style="font-size: 2.6rem;">Universal Academic Tiers Supported</h3>
             <p class="kinto-section-subtext mb-3">DocMind AI supports students and faculty across all educational grade tiers and engineering departments:</p>
 
-            <div class="tiers-pill-list">
-                <span class="tier-chip-item"><i class="fa-solid fa-book-bookmark text-warning"></i> Primary (Std 1 - 5)</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-book-open text-warning"></i> Middle (Std 6 - 8)</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-microscope text-warning"></i> High School (Std 9 - 10)</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-flask text-warning"></i> Higher Secondary (Std 11 - 12)</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-laptop-code text-info"></i> CSE & IT Dept</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-brain text-info"></i> AI & Data Science</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-microchip text-info"></i> ECE & EEE Dept</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-gears text-info"></i> Mechanical Engg</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-building text-info"></i> Civil Engineering</span>
-                <span class="tier-chip-item"><i class="fa-solid fa-award text-success"></i> GATE & Group Exams</span>
+            <div class="kinto-marquee-container">
+                <div class="kinto-marquee-track">
+                    <!-- Sequence 1 -->
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <h4 class="marquee-card-title">Primary School</h4>
+                        <p class="marquee-card-desc">Visual explanation aids, step-by-step doubt clearing for Std 1 to 5.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-open"></i></div>
+                        <h4 class="marquee-card-title">Middle School</h4>
+                        <p class="marquee-card-desc">Basic science modules mapping and school workbook solvers for Std 6 to 8.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-microscope"></i></div>
+                        <h4 class="marquee-card-title">High School</h4>
+                        <p class="marquee-card-desc">Formulas reference list generation, diagrams mapping for Std 9 to 10.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-flask"></i></div>
+                        <h4 class="marquee-card-title">Higher Secondary</h4>
+                        <p class="marquee-card-desc">Stream-based textbook index RAG queries for Std 11 &amp; 12.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h4 class="marquee-card-title">CSE &amp; IT Engineering</h4>
+                        <p class="marquee-card-desc">Automated programming debugger tool, syllabus maps, lab manuals.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-brain"></i></div>
+                        <h4 class="marquee-card-title">AI &amp; Data Science</h4>
+                        <p class="marquee-card-desc">Statistical formulas tracker, machine learning theories extraction.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-microchip"></i></div>
+                        <h4 class="marquee-card-title">ECE &amp; EEE Dept</h4>
+                        <p class="marquee-card-desc">Circuit diagrams, signal derivations links mapping.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-gears"></i></div>
+                        <h4 class="marquee-card-title">Mechanical Engg</h4>
+                        <p class="marquee-card-desc">Thermodynamics and fluid dynamics equations solvers.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-building"></i></div>
+                        <h4 class="marquee-card-title">Civil Engineering</h4>
+                        <p class="marquee-card-desc">Structural catalogs indexing, material calculations guides.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;"><i class="fa-solid fa-award"></i></div>
+                        <h4 class="marquee-card-title">Competitive Exams</h4>
+                        <p class="marquee-card-desc">UPSC civil archives, Samacheer Kalvi state books parser.</p>
+                    </div>
+
+                    <!-- Sequence 2 (Identical Duplicate for Infinite Loop) -->
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <h4 class="marquee-card-title">Primary School</h4>
+                        <p class="marquee-card-desc">Visual explanation aids, step-by-step doubt clearing for Std 1 to 5.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-open"></i></div>
+                        <h4 class="marquee-card-title">Middle School</h4>
+                        <p class="marquee-card-desc">Basic science modules mapping and school workbook solvers for Std 6 to 8.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-microscope"></i></div>
+                        <h4 class="marquee-card-title">High School</h4>
+                        <p class="marquee-card-desc">Formulas reference list generation, diagrams mapping for Std 9 to 10.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-flask"></i></div>
+                        <h4 class="marquee-card-title">Higher Secondary</h4>
+                        <p class="marquee-card-desc">Stream-based textbook index RAG queries for Std 11 &amp; 12.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h4 class="marquee-card-title">CSE &amp; IT Engineering</h4>
+                        <p class="marquee-card-desc">Automated programming debugger tool, syllabus maps, lab manuals.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-brain"></i></div>
+                        <h4 class="marquee-card-title">AI &amp; Data Science</h4>
+                        <p class="marquee-card-desc">Statistical formulas tracker, machine learning theories extraction.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-microchip"></i></div>
+                        <h4 class="marquee-card-title">ECE &amp; EEE Dept</h4>
+                        <p class="marquee-card-desc">Circuit diagrams, signal derivations links mapping.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-gears"></i></div>
+                        <h4 class="marquee-card-title">Mechanical Engg</h4>
+                        <p class="marquee-card-desc">Thermodynamics and fluid dynamics equations solvers.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-building"></i></div>
+                        <h4 class="marquee-card-title">Civil Engineering</h4>
+                        <p class="marquee-card-desc">Structural catalogs indexing, material calculations guides.</p>
+                    </div>
+                    <div class="kinto-marquee-card">
+                        <div class="marquee-card-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;"><i class="fa-solid fa-award"></i></div>
+                        <h4 class="marquee-card-title">Competitive Exams</h4>
+                        <p class="marquee-card-desc">UPSC civil archives, Samacheer Kalvi state books parser.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
