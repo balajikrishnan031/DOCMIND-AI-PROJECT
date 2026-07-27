@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, scrollObserverOptions);
 
-    document.querySelectorAll('.animate-fade-in-up, .glass-card-base, .glass-panel').forEach(el => {
+    document.querySelectorAll('.animate-fade-in-up, .glass-card-base, .glass-panel, .kinto-glass-card, .list-group-item, .kinto-portal-hero, .ai-result-panel').forEach(el => {
         scrollObserver.observe(el);
     });
 

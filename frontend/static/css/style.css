@@ -9,7 +9,8 @@
      --glow-glow: 0 0 20px rgba(99, 102, 241, 0.15)
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
 
 :root {
     --font-serif: 'Playfair Display', serif;
@@ -854,3 +855,74 @@ h1.display-6, .cursive-h1 {
     box-shadow: 0 8px 25px rgba(2, 132, 199, 0.55);
     color: #ffffff;
 }
+
+/* --- Premium Cursive & Motion Effects --- */
+
+.cursive-text {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 2.2rem !important;
+    font-weight: normal !important;
+    color: #0284c7;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.cursive-subtitle {
+    font-family: 'Alex Brush', cursive !important;
+    font-size: 2rem !important;
+    color: #4f46e5;
+}
+
+.cursive-header {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 2.5rem !important;
+    font-weight: bold;
+    background: linear-gradient(135deg, #1e1b4b 30%, #4338ca 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Scroll Reveal and Dynamic Entrance Motion Styles */
+.kinto-glass-card, .list-group-item, .kinto-portal-hero, .ai-result-panel {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kinto-glass-card.in-view, .list-group-item.in-view, .kinto-portal-hero.in-view, .ai-result-panel.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover scales and motion effects */
+.kinto-glass-card:hover {
+    transform: translateY(-5px) scale(1.01) !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.06) !important;
+    border-color: rgba(2, 132, 199, 0.3) !important;
+}
+
+.list-group-item:hover {
+    background: rgba(2, 132, 199, 0.04) !important;
+    transform: translateX(6px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Floating widgets rotational glow animation */
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(28, 25, 23, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(2, 132, 199, 0.4); }
+}
+
+#kinto-widget-toggle {
+    animation: glowPulse 4s infinite ease-in-out;
+}
+
+#kinto-widget-toggle:hover {
+    transform: scale(1.1) rotate(12deg);
+}
+
+/* Stagger delay animations for rows/list items */
+.kinto-glass-card:nth-child(1) { transition-delay: 0.1s; }
+.kinto-glass-card:nth-child(2) { transition-delay: 0.2s; }
+.kinto-glass-card:nth-child(3) { transition-delay: 0.3s; }
+.kinto-glass-card:nth-child(4) { transition-delay: 0.4s; }
+

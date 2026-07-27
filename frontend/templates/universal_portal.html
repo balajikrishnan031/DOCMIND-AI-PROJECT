@@ -80,7 +80,7 @@
             <span class="badge badge-category rounded-pill px-3 py-2 mb-3 text-uppercase font-monospace">
                 <i class="fa-solid {{ config.icon }} me-1"></i> {{ config.category }}
             </span>
-            <h1 class="display-6 fw-bold tracking-tight font-serif mb-2">{{ config.title }}</h1>
+            <h1 class="display-6 fw-bold tracking-tight mb-2 cursive-text" style="color: #ffffff !important; font-size: 3rem !important;">{{ config.title }}</h1>
             <p class="text-white text-opacity-80 m-0 max-w-2xl small" style="font-size: 0.95rem;">{{ config.desc }}</p>
         </div>
     </div>
@@ -89,7 +89,7 @@
         <!-- Interactive Left Action Panel -->
         <div class="col-lg-7">
             <div class="card kinto-glass-card shadow-sm p-4 mb-4">
-                <h4 class="fw-bold text-dark font-serif mb-3">AI Solver & Workspace</h4>
+                <h4 class="fw-bold text-dark mb-3"><span class="cursive-text">AI</span> Solver &amp; Workspace</h4>
                 
                 <!-- Dynamic Form Contextual Fields -->
                 <form action="" method="POST" enctype="multipart/form-data">
@@ -143,7 +143,7 @@
                 <!-- AI Response display panel -->
                 {% if response_data %}
                     <div class="ai-result-panel mt-4 p-4 shadow-sm">
-                        <h5 class="fw-bold text-dark font-serif mb-2"><i class="fa-solid fa-circle-nodes me-2"></i>AI Response Result</h5>
+                        <h5 class="fw-bold text-dark mb-2"><i class="fa-solid fa-circle-nodes me-2"></i><span class="cursive-text">AI</span> Response Result</h5>
                         <div class="text-dark small leading-relaxed">{{ response_data | safe }}</div>
                     </div>
                 {% endif %}
@@ -154,7 +154,7 @@
         <div class="col-lg-5">
             <div class="card kinto-glass-card shadow-sm p-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
-                    <h5 class="fw-bold text-dark font-serif m-0"><i class="fa-solid fa-paperclip me-2 text-primary"></i>Resource Aggregator Links</h5>
+                    <h5 class="fw-bold text-dark m-0"><i class="fa-solid fa-paperclip me-2 text-primary"></i><span class="cursive-text">Resource</span> Aggregator</h5>
                     <span class="badge bg-dark rounded-pill px-2">Official Sources</span>
                 </div>
                 
