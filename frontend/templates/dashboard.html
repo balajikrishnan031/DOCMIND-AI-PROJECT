@@ -221,6 +221,293 @@
         </div>
     </div>
 
+        </div>
+    </div>
+
+    <!-- Dynamic Category Dashboard Workspace Panels -->
+    {% if workspace_category == 'school' %}
+        <!-- School Workspace Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-graduation-cap text-warning me-2"></i>Syllabus Mapped Progress</h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
+                            <span>Standard 10 Mathematics (CBSE)</span>
+                            <span>80% Mapped</span>
+                        </div>
+                        <div class="progress" style="height: 8px; border-radius: 4px; background: #e2dacd;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 80%; border-radius: 4px;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
+                            <span>Standard 10 Science (CBSE)</span>
+                            <span>45% Mapped</span>
+                        </div>
+                        <div class="progress" style="height: 8px; border-radius: 4px; background: #e2dacd;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 45%; border-radius: 4px;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-3 mt-4" style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2);">
+                        <div class="small fw-bold text-dark mb-1"><i class="fa-solid fa-bell me-2 text-warning"></i>Next Study Alert: Spaced Repetition</div>
+                        <p class="text-secondary small mb-0" style="font-size: 0.76rem;">Topic: "Quadratic Equations - Unit II" is scheduled for active recall review today.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-line text-warning me-2"></i>Parent Activity &amp; Time Log</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <div class="fw-bold text-dark small">Total Study Duration</div>
+                            <span class="text-muted small">This week active sessions</span>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">12.5 Hours</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <div class="fw-bold text-dark small">Quiz Mock Performance</div>
+                            <span class="text-muted small">Bloom's Taxonomy Level 2 Quiz</span>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">88% Avg</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-bold text-dark small">Homework Solved Requests</div>
+                            <span class="text-muted small">Guided clue-steps generated</span>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">18 Solved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% elif workspace_category == 'college' %}
+        <!-- College Workspace Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-7">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-list-check text-success me-2"></i>Semester Subject Mappings (Sem 1-8)</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border bg-light h-100">
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8491</span>
+                                <h6 class="fw-bold text-dark mb-1">Database Systems</h6>
+                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Unit 1 to 5 mapped to reference textbook pages.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border bg-light h-100">
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8492</span>
+                                <h6 class="fw-bold text-dark mb-1">Computer Networks</h6>
+                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">3D Flashcards generated for TCP/IP network model.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border bg-light h-100">
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8493</span>
+                                <h6 class="fw-bold text-dark mb-1">Operating Systems</h6>
+                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Unit 3 scheduler algorithms simulation ready.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border bg-light h-100">
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8451</span>
+                                <h6 class="fw-bold text-dark mb-1">Design of Algorithms</h6>
+                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Practice exams configured for dynamic programming.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-code text-success me-2"></i>Lab Manual &amp; Compiler Workspace</h5>
+                    <div class="p-3 rounded-3 bg-dark text-success font-monospace mb-3" style="font-size: 0.76rem; border: 1px solid #10b981; min-height: 120px;">
+                        <div>$ gcc stack_implementation.c -o stack</div>
+                        <div class="text-white">$ ./stack</div>
+                        <div class="text-secondary">&gt;&gt; Stack size: 5 elements initialized</div>
+                        <div class="text-secondary">&gt;&gt; Push: 42 pushed onto memory stack</div>
+                        <div class="text-warning">&gt;&gt; Warning: memory leak detected on line 18</div>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-success btn-sm rounded-pill fw-bold" onclick="alert('Compiler simulator loaded!')">
+                            <i class="fa-solid fa-terminal me-2"></i>Launch Lab Solver Terminal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% elif workspace_category == 'research' %}
+        <!-- PG & Research Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-8">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-newspaper text-danger me-2"></i>IEEE / Springer RAG Literature Index</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 text-dark small" style="font-size: 0.8rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Article Reference</th>
+                                    <th>Citations</th>
+                                    <th>Abstract summary status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">RAG_Architecture_2025_IEEE.pdf</td>
+                                    <td>12 Citation references</td>
+                                    <td><span class="badge bg-danger bg-opacity-10 text-danger border border-danger rounded-pill">Ready</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">IoT_SmartGrid_Security_Springer.pdf</td>
+                                    <td>18 Citation references</td>
+                                    <td><span class="badge bg-danger bg-opacity-10 text-danger border border-danger rounded-pill">Ready</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-lightbulb text-danger me-2"></i>Patent Idea Canvas</h5>
+                    <div class="p-3 rounded-3 border bg-light mb-3">
+                        <h6 class="fw-bold text-dark mb-1">Blockchain IoT Logistics Tracker</h6>
+                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Smart contracts flow map generated successfully.</p>
+                    </div>
+                    <a href="/portal/project_ai_ideator" class="btn btn-outline-danger btn-sm rounded-pill w-100 fw-bold">
+                        <i class="fa-solid fa-plus me-1"></i>Generate New Patent Concept
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    {% elif workspace_category == 'exams' %}
+        <!-- Competitive Exams Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-calendar text-info me-2"></i>Aspirant Study Planner</h5>
+                    <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border mb-3">
+                        <div class="fs-2 text-info"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Daily Schedule Tracking</h6>
+                            <span class="text-muted small">Topic: Samacheer Indian Polity (Unit IV)</span>
+                        </div>
+                    </div>
+                    <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%; border-radius: 3px;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <span class="text-muted small mt-1 d-block text-end">75% daily goals achieved</span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-triangle-exclamation text-info me-2"></i>Weak Topics Diagnostics</h5>
+                    <div class="p-3 bg-light rounded-3 border mb-2 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark small">Indian Constitution Amendments</span>
+                        <span class="badge bg-danger rounded-pill">Need Practice</span>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark small">Quantitative Aptitude: Probability</span>
+                        <span class="badge bg-danger rounded-pill">Need Practice</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% elif workspace_category == 'skills' %}
+        <!-- Skill Hub Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-7">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-keyboard text-primary me-2"></i>DSA Coding Compiler Workspace</h5>
+                    <div class="p-3 rounded-3 bg-dark text-primary font-monospace mb-3" style="font-size: 0.76rem; border: 1px solid #6366f1; min-height: 110px;">
+                        <div># python3 dfs_traversal.py</div>
+                        <div class="text-secondary">&gt;&gt; Graph DFS nodes visited: [A, B, D, E, C, F]</div>
+                        <div class="text-success">&gt;&gt; All test cases passed successfully! (Runtime: 12ms)</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm rounded-pill fw-bold w-100" onclick="alert('Coding compiler loaded!')">
+                        <i class="fa-solid fa-code me-2"></i>Open Practice Editor
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-briefcase text-primary me-2"></i>Student Freelance Gigs Marketplace</h5>
+                    <div class="p-3 rounded-3 border bg-light mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <h6 class="fw-bold text-dark mb-0">React Web Application</h6>
+                            <span class="fw-bold text-primary small">$150</span>
+                        </div>
+                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Build a responsive student scheduler dashboard.</p>
+                    </div>
+                    <div class="p-3 rounded-3 border bg-light">
+                        <div class="d-flex justify-content-between mb-1">
+                            <h6 class="fw-bold text-dark mb-0">Python Data Parsing Script</h6>
+                            <span class="fw-bold text-primary small">$80</span>
+                        </div>
+                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Extract citations references from text PDFs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% elif workspace_category == 'admin' %}
+        <!-- Admin & Faculty Custom Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-user-shield text-purple me-2"></i>Part A/B Exam Paper Generator</h5>
+                    <p class="text-secondary small">Instantly compile examination question drafts from mapped syllabus units:</p>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark">Syllabus Input Reference</label>
+                        <select class="form-select form-select-sm rounded-pill">
+                            <option>CS8491 - Database Systems (Unit 1 to 5)</option>
+                            <option>CS8492 - Computer Networks (Unit 1 to 5)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-purple btn-sm rounded-pill fw-bold w-100" style="background: purple; border: none; color: white;" onclick="alert('Question paper generator active!')">
+                        <i class="fa-solid fa-magic me-2"></i>Draft Part A/B Questions
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie text-purple me-2"></i>HOD Accreditations &amp; NAAC Checklist</h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
+                            <span>NAAC Criteria 3.2 Audit Log</span>
+                            <span>95% Audited</span>
+                        </div>
+                        <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
+                            <div class="progress-bar bg-purple" role="progressbar" style="width: 95%; border-radius: 3px; background: purple;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
+                            <span>NBA Syllabus Course Files</span>
+                            <span>60% Mapped</span>
+                        </div>
+                        <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
+                            <div class="progress-bar bg-purple" role="progressbar" style="width: 60%; border-radius: 3px; background: purple;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
     <!-- Recent Document Library -->
     <div class="p-4 bg-white rounded-4 border shadow-sm">
         <div class="d-flex justify-content-between align-items-center mb-4">
