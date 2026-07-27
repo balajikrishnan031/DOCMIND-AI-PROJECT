@@ -949,3 +949,15 @@ h1, h2, h3, h4, h5, h6, .display-6, .kinto-hero-title, .gateway-title {
     font-family: 'AppNumbersFont', 'Playfair Display', 'Outfit', serif !important;
 }
 
+/* Premium animated logo styles */
+@keyframes logo-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.2)); }
+    50% { transform: scale(1.06) rotate(3deg); filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.5)); }
+}
+
+.animate-logo-pulse {
+    animation: logo-pulse 4s infinite ease-in-out;
+    transform-origin: center;
+    transition: all 0.3s ease;
+}
+
