@@ -827,40 +827,58 @@ def school_portal_page():
 # ----------------- Universal Education Operating System (30-Page Master Blueprint) -----------------
 
 PAGES_CONFIG = {
-    "global_search": {"title": "Universal AI Search Engine", "category": "Core Platform", "icon": "fa-magnifying-glass", "desc": "Google-like general search powered by Llama 3.1 70B."},
-    "document_analyzer": {"title": "Smart File Analyzer Workspace", "category": "Core Platform", "icon": "fa-file-lines", "desc": "Upload PDF/Word documents and get instant RAG-based analysis."},
-    "link_aggregator": {"title": "Global Resource Link Vault", "category": "Core Platform", "icon": "fa-database", "desc": "Access verified external download links for textbooks, PYQs, and booklets."},
-    "profile": {"title": "Universal Profile & Preferences", "category": "Core Platform", "icon": "fa-user-gear", "desc": "Set your standard, regulation, exam targets, and learning styles."},
+    # Category 1: Global AI & System Core
+    "global_search": {"title": "Universal AI Search Engine", "category": "Global AI Core", "icon": "fa-magnifying-glass", "desc": "Google-like directly search system powered by Llama 3.1 70B."},
+    "document_analyzer": {"title": "Smart File Analyzer Workspace", "category": "Global AI Core", "icon": "fa-file-lines", "desc": "Upload PDFs/Word files for dynamic chunk indexing and context-based Q&A analysis."},
+    "link_aggregator": {"title": "Global Resource Link Vault", "category": "Global AI Core", "icon": "fa-database", "desc": "Access verified external download links for textbooks, exam booklets, and syllabus matrices."},
+    "profile": {"title": "Universal Profile & Settings", "category": "Global AI Core", "icon": "fa-user-gear", "desc": "Set your academic standard, regulations, target exams, and custom UI themes."},
     
-    "school_onboarding": {"title": "School Board Selector", "category": "School Portal", "icon": "fa-sliders", "desc": "Select your board (CBSE, State Board) and standard (6-12)."},
-    "junior_hub": {"title": "Junior School Hub (Std 6-8)", "category": "School Portal", "icon": "fa-cubes", "desc": "Simple language explanations with visual learning blocks."},
-    "secondary_hub": {"title": "High School Hub (Std 9-10)", "category": "School Portal", "icon": "fa-graduation-cap", "desc": "Formulas, derivations, and boards exam preparation resources."},
-    "higher_sec_hub": {"title": "Higher Secondary Hub (Std 11-12)", "category": "School Portal", "icon": "fa-book-open", "desc": "Stream-specific portals (Biology, Computer Science, Commerce)."},
-    "homework_ai": {"title": "School Doubt Solver & Homework AI", "category": "School Portal", "icon": "fa-lightbulb", "desc": "Get crisp bulleted answers for assignment doubts."},
+    # Category 2: School Education
+    "school_onboarding": {"title": "School Curriculum Setup", "category": "School Zone", "icon": "fa-sliders", "desc": "Select State Board or CBSE scheme and map classes for target groups."},
+    "junior_hub": {"title": "Primary & Middle School Hub", "category": "School Zone", "icon": "fa-cubes", "desc": "Kid-friendly AI explanations with visual building blocks for Std 1 to 8."},
+    "secondary_hub": {"title": "High School Hub", "category": "School Zone", "icon": "fa-graduation-cap", "desc": "Formulas, theorems, and step-by-step notes for Std 9 & 10 Board prep."},
+    "higher_sec_hub": {"title": "Higher Secondary Hub", "category": "School Zone", "icon": "fa-book-open", "desc": "Subject vaults and syllabus guides for Std 11 & 12 (Bio-Maths, CS, Commerce)."},
+    "homework_ai": {"title": "Homework & Math AI Solver", "category": "School Zone", "icon": "fa-lightbulb", "desc": "Get guided, step-by-step explanation clues for homework and math doubts."},
+    "parent_dashboard": {"title": "Parent Monitoring Dashboard", "category": "School Zone", "icon": "fa-eye", "desc": "Track child's study duration, active queries, and progress stats charts."},
     
-    "ug_onboarding": {"title": "UG Regulation Setup", "category": "Undergraduate Portal", "icon": "fa-building-columns", "desc": "Select university (Anna University, Autonomous) and regulations."},
-    "engineering_hub": {"title": "B.E / B.Tech Engineering Hub", "category": "Undergraduate Portal", "icon": "fa-gears", "desc": "Syllabus, note links, and references mapped for CSE, Mech, ECE, AI&DS."},
-    "arts_science_hub": {"title": "Arts & Science / B.Sc Hub", "category": "Undergraduate Portal", "icon": "fa-flask", "desc": "Study materials and syllabus matrices for non-engineering degrees."},
-    "diploma_hub": {"title": "Diploma / Polytechnic Hub", "category": "Undergraduate Portal", "icon": "fa-wrench", "desc": "Practical guides and lab sheet links for polytechnic branches."},
-    "semester_vault": {"title": "Semester Subject Vault", "category": "Undergraduate Portal", "icon": "fa-vault", "desc": "Browse textbook links, notes, and references unit-wise for semesters 1-8."},
-    "lab_manual_ai": {"title": "Code & Lab Manual Solver", "category": "Undergraduate Portal", "icon": "fa-code", "desc": "Input coding tasks, derivations, or manuals to debug and solve errors."},
-    "ug_placement": {"title": "Career & Placement AI", "category": "Undergraduate Portal", "icon": "fa-briefcase", "desc": "Practice placement aptitudes, write resumes, and try tech mock interviews."},
+    # Category 3: Undergraduate College
+    "ug_onboarding": {"title": "UG Regulation Setup", "category": "College Zone", "icon": "fa-building-columns", "desc": "Select Anna University or Autonomous regulation schemes and year settings."},
+    "engineering_hub": {"title": "B.E / B.Tech Engineering Hub", "category": "College Zone", "icon": "fa-gears", "desc": "Syllabus matrices and notes links mapped across departments (CSE, ECE, Mech)."},
+    "arts_science_hub": {"title": "Arts, Science & Commerce Hub", "category": "College Zone", "icon": "fa-flask", "desc": "Softcopy textbook links and curriculum trackers for B.Sc, B.Com, and B.A branches."},
+    "diploma_hub": {"title": "Diploma / Polytechnic Hub", "category": "College Zone", "icon": "fa-wrench", "desc": "Practical manuals sheets and syllabus guidelines for diploma candidates."},
+    "semester_vault": {"title": "Semester Subject Vault", "category": "College Zone", "icon": "fa-vault", "desc": "Browse reference textbooks and notes unit-wise for semesters 1 to 8."},
+    "lab_manual_ai": {"title": "Code & Lab Manual Solver", "category": "College Zone", "icon": "fa-code", "desc": "Debug programming errors (Python, C, Java), explain circuit logic, and lab derivations."},
+    "ug_placement": {"title": "Campus Placement & Aptitude AI", "category": "College Zone", "icon": "fa-briefcase", "desc": "Practice aptitude challenges, construct resumes, and try tech company patterns."},
     
-    "pg_onboarding": {"title": "PG Regulation Setup", "category": "Postgraduate Portal", "icon": "fa-user-tie", "desc": "Advanced syllabus matrices for M.E, M.Tech, MBA, MCA courses."},
-    "research_rag": {"title": "Thesis & Research Analyzer", "category": "Postgraduate Portal", "icon": "fa-microscope", "desc": "Upload complex IEEE papers or thesis chapters for literature review summaries."},
-    "journal_links": {"title": "Advanced Journal Link Vault", "category": "Postgraduate Portal", "icon": "fa-newspaper", "desc": "Verified external links to open-source academic publications."},
+    # Category 4: Postgraduate & Research
+    "pg_onboarding": {"title": "PG Regulation Setup", "category": "Research & Alumni", "icon": "fa-user-tie", "desc": "Advanced syllabus mappings for postgraduate B.E, MBA, MCA courses."},
+    "research_rag": {"title": "Thesis & Literature RAG Analyzer", "category": "Research & Alumni", "icon": "fa-microscope", "desc": "Upload dense 50+ page IEEE papers or thesis drafts for literature reviews and summaries."},
+    "journal_links": {"title": "Advanced Journal Link Vault", "category": "Research & Alumni", "icon": "fa-newspaper", "desc": "Access high-level scientific publication aggregates and journals index."},
+    "project_ai_ideator": {"title": "Patent & Project Ideator AI", "category": "Research & Alumni", "icon": "fa-lightbulb", "desc": "Generate custom capstone project ideas, IoT systems, or AI flow plans based on current tech trends."},
+    "alumni_network": {"title": "Alumni Mentorship Network", "category": "Research & Alumni", "icon": "fa-users-line", "desc": "Connect current students with passed-out graduates for career paths and peer discussions."},
     
-    "competitive_dashboard": {"title": "Aspirant Master Dashboard", "category": "Competitive Exams", "icon": "fa-gauge-high", "desc": "Consolidated prep dashboard for central and state government jobs."},
-    "central_exams": {"title": "Central Govt & UPSC Vault", "category": "Competitive Exams", "icon": "fa-landmark", "desc": "NCERT links, PYQs aggregates, and test materials for UPSC, SSC, Railways."},
-    "state_exams": {"title": "State Govt & TNPSC Vault", "category": "Competitive Exams", "icon": "fa-map-location-dot", "desc": "Regional Tamil language guides and Samacheer Kalvi books links."},
-    "bank_private_exams": {"title": "Bank & Private Sector Vault", "category": "Competitive Exams", "icon": "fa-money-bill-trend-up", "desc": "IBPS, SBI PO prep materials, IT placement papers."},
-    "mock_test_ai": {"title": "Mock Test AI Analyzer", "category": "Competitive Exams", "icon": "fa-square-poll-vertical", "desc": "Upload previous papers to get solved answer keys and weak-spot charts."},
+    # Category 5: Competitive Exams
+    "competitive_dashboard": {"title": "Aspirant Master Dashboard", "category": "Competitive Exams", "icon": "fa-gauge-high", "desc": "Day-to-day study schedule tracker and active exam target monitoring console."},
+    "central_exams": {"title": "Central Govt & UPSC Vault", "category": "Competitive Exams", "icon": "fa-landmark", "desc": "NCERT textbooks indexes, PYQs aggregates, and test materials for UPSC, SSC, Railways."},
+    "state_exams": {"title": "State Govt & TNPSC Vault", "category": "Competitive Exams", "icon": "fa-map-location-dot", "desc": "Regional language materials and Samacheer Kalvi books links for TNPSC groups 1, 2, 4."},
+    "bank_private_exams": {"title": "Bank & Corporate Sector Vault", "category": "Competitive Exams", "icon": "fa-money-bill-trend-up", "desc": "Syllabus notes and exam guidelines for bank clerks, POs, and placement tests."},
+    "mock_test_ai": {"title": "Mock Test AI Analyzer", "category": "Competitive Exams", "icon": "fa-square-poll-vertical", "desc": "Upload mock test sheets to check answer keys and highlight weak topic areas."},
     
-    "professor_desk": {"title": "Teaching Staff Portal", "category": "Admin & Faculty", "icon": "fa-chalkboard-user", "desc": "Design lesson plans, upload resource links, and auto-generate question papers."},
-    "hod_dashboard": {"title": "HOD Analytics Console", "category": "Admin & Faculty", "icon": "fa-chart-pie", "desc": "Monitor student syllabus progress and resource shortage alert charts."},
-    "dean_auditor": {"title": "Dean's Executive Matrix", "category": "Admin & Faculty", "icon": "fa-building-circle-check", "desc": "NAAC, NBA accreditation metrics analysis and institutional audits."},
-    "resource_manager": {"title": "Staff Resource & Link Uploader", "category": "Admin & Faculty", "icon": "fa-file-circle-plus", "desc": "Upload external URL links and tag them to specific student groups."},
-    "ai_notice_board": {"title": "Institutional AI Notice Board", "category": "Admin & Faculty", "icon": "fa-bullhorn", "desc": "AI-summarized exam timetables, circulars, and announcements."}
+    # Category 6: Skill Development & Student Economy
+    "coding_hub": {"title": "Coding & Hackathon Hub", "category": "Skill & Creator Hub", "icon": "fa-keyboard", "desc": "LeetCode/DSA style practice interface with active compiler simulator."},
+    "language_ai": {"title": "Language & Communication AI", "category": "Skill & Creator Hub", "icon": "fa-language", "desc": "Practice spoken English, check grammar rules, and chats interactively."},
+    "interview_ai": {"title": "AI Interview Simulator", "category": "Skill & Creator Hub", "icon": "fa-user-check", "desc": "Conduct mock HR and Technical interviews using dynamic prompts."},
+    "student_gig_hub": {"title": "Student Gig & Remote Opportunities", "category": "Skill & Creator Hub", "icon": "fa-laptop-code", "desc": "Verified external listings for remote translation, coding, and writing task gigs."},
+    "creator_market": {"title": "Student Creator Marketplace", "category": "Skill & Creator Hub", "icon": "fa-cart-shopping", "desc": "Peer-to-peer exchange boards to swap and share student-designed mind-maps and flashcards."},
+    
+    # Category 7: Faculty, Administration & IT Core
+    "professor_desk": {"title": "Teaching Staff Portal", "category": "Admin & Faculty", "icon": "fa-chalkboard-user", "desc": "Design lesson schedules, map resource aggregates, and track classes syllabus coverage."},
+    "ai_question_maker": {"title": "Auto-Question Paper Generator", "category": "Admin & Faculty", "icon": "fa-note-sticky", "desc": "Generate custom exam question papers (Part A & B drafts) instantly from syllabus text inputs."},
+    "hod_dashboard": {"title": "HOD Analytics Console", "category": "Admin & Faculty", "icon": "fa-chart-pie", "desc": "Monitor department syllabus coverages and resource shortage matrices using charts."},
+    "dean_auditor": {"title": "Dean's Executive Matrix", "category": "Admin & Faculty", "icon": "fa-building-circle-check", "desc": "Accreditation audits and NAAC/NBA compliance reports logs tracker."},
+    "resource_manager": {"title": "Staff Link Resource Manager", "category": "Admin & Faculty", "icon": "fa-file-circle-plus", "desc": "Verify and upload aggregates URL links to database mapping."},
+    "ai_notice_board": {"title": "AI Notice Board & Circulars", "category": "Admin & Faculty", "icon": "fa-bullhorn", "desc": "Auto-summarize long university circulars into clean bulletin points."},
+    "system_admin": {"title": "Super-Admin System Health", "category": "Admin & Faculty", "icon": "fa-heart-pulse", "desc": "Technical dashboard to track database sizes, API token counts, and broken external links."}
 }
 
 @app.route('/portal/<page_id>', methods=['GET', 'POST'])

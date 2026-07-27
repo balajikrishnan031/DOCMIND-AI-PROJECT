@@ -202,7 +202,7 @@
             <!-- Dashboard Widget Guides -->
             {% if page_id == 'hod_dashboard' %}
                 <div class="card kinto-glass-card shadow-sm p-4 mt-4">
-                    <h5 class="fw-bold text-dark font-serif mb-3"><i class="fa-solid fa-chart-line me-2"></i>Mock Resource Shortage Analytics</h5>
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-line me-2 text-primary"></i>Mock Resource Shortage Analytics</h5>
                     <div style="height: 180px; background: rgba(0,0,0,0.03); border-radius: 12px;" class="d-flex align-items-center justify-content-center border-dashed">
                         <div class="text-center">
                             <i class="fa-solid fa-chart-bar fs-2 text-secondary mb-2"></i>
@@ -215,11 +215,70 @@
 
             {% if page_id == 'dean_auditor' %}
                 <div class="card kinto-glass-card shadow-sm p-4 mt-4">
-                    <h5 class="fw-bold text-dark font-serif mb-3"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit Tracker</h5>
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-building-circle-check me-2 text-success"></i>Accreditation Audit Tracker</h5>
                     <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.82rem;">
                         <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Syllabus Audit Status</span><span class="badge bg-success">100% Compliant</span></li>
                         <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">NAAC Tier Validation</span><span class="badge bg-primary">A++ Ready</span></li>
                         <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">NBA Self-Assessment Reports</span><span class="badge bg-dark">Draft Compiled</span></li>
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'parent_dashboard' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-eye me-2 text-warning"></i>Student Learning Analytics</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.82rem;">
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Study Hours Logged</span><span class="text-dark fw-bold">14.5 Hrs</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">AI Quizzes Completed</span><span class="text-success fw-bold">6 (Avg Score: 85%)</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Active Doubt Topics</span><span class="text-danger fw-bold">Algebra, Physics</span></li>
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'coding_hub' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-square-terminal me-2 text-primary"></i>Mock Compiler Output</h5>
+                    <pre style="background: #18181b; color: #34d399; padding: 1rem; border-radius: 10px; font-family: monospace; font-size: 0.76rem;" class="mb-0">
+$ python main.py
+[RUNNING] Executing DSA challenge...
+[SUCCESS] 15/15 test cases passed.
+Time Complexity: O(N log N)
+Memory Complexity: O(N)
+                    </pre>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'interview_ai' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-comments me-2 text-info"></i>Interview Assessment</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.82rem;">
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Grammar & Accuracy</span><span class="text-success fw-bold">92%</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Technical Knowledge</span><span class="text-primary fw-bold">Strong</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Confidence Level</span><span class="text-success fw-bold">High</span></li>
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'ai_question_maker' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-file-pdf me-2 text-danger"></i>Mock Question Draft Template</h5>
+                    <div style="background: #ffffff; border: 1px solid #ddd; padding: 1.5rem; border-radius: 12px; font-family: sans-serif; font-size: 0.8rem;">
+                        <div class="text-center fw-bold mb-3">INTERNAL ASSESSMENT TEST - I</div>
+                        <div class="mb-2"><strong>PART - A (5 x 2 = 10 Marks)</strong></div>
+                        <div class="text-muted mb-2">1. Define operating system interfaces.<br>2. Differentiate between process and threads.</div>
+                        <div><strong>PART - B (2 x 15 = 30 Marks)</strong></div>
+                        <div class="text-muted">3. Explain CPU Scheduling algorithms with examples.</div>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if page_id == 'system_admin' %}
+                <div class="card kinto-glass-card shadow-sm p-4 mt-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-database me-2 text-dark"></i>Technical System Health</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="font-size: 0.82rem;">
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Turso DB Status</span><span class="badge bg-success">Online</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Groq API Rate Limit</span><span class="badge bg-primary">95.4% Remaining</span></li>
+                        <li class="d-flex align-items-center justify-content-between p-2 rounded bg-light"><span class="fw-bold text-dark">Server Latency</span><span class="badge bg-dark">24ms</span></li>
                     </ul>
                 </div>
             {% endif %}
