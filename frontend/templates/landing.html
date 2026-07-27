@@ -242,19 +242,48 @@
             transform: translateY(-2px);
         }
 
-        /* Hero Right Preview Card Box Effect */
-        .hero-preview-card-box {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
+        /* Hero Right Preview Concept Image Wrapper */
+        .hero-concept-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             border-radius: 28px;
-            padding: 2.25rem;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.09);
-            transition: all 0.3s ease;
+            padding: 0.5rem;
+            background: rgba(2, 132, 199, 0.03);
+            border: 1px solid rgba(226, 218, 205, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+            animation: float-concept 6s infinite ease-in-out;
+            overflow: hidden;
         }
 
-        .hero-preview-card-box:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 35px 90px rgba(0, 0, 0, 0.14);
+        .kinto-hero-img-concept {
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-concept-image-wrapper:hover .kinto-hero-img-concept {
+            transform: scale(1.03);
+        }
+
+        .glow-overlay-ambient {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.08) 50%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes float-concept {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
         }
 
         .preview-header-bar {
@@ -327,12 +356,12 @@
             box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
         }
 
-        /* Elevated Metrics Counter Box */
+        /* Elevated Feature Explanation Grid Container */
         .kinto-metrics-card {
             background: #eae4d8;
             border: 1px solid #dcd3c4;
             border-radius: 32px;
-            padding: 3.5rem 3rem;
+            padding: 3rem 2.5rem;
             margin-top: 4rem;
             box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
         }
@@ -340,38 +369,54 @@
         .metrics-grid-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.75rem;
+            gap: 1.5rem;
         }
 
         .metric-card-inner {
             background: #ffffff;
             border: 1px solid #e2dacd;
             border-radius: 24px;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
+            padding: 2.25rem 1.5rem;
+            text-align: left;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s ease;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
         }
 
         .metric-card-inner:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
             border-color: #0284c7;
         }
 
-        .metric-num-editorial {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.6rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-            line-height: 1;
+        .metric-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
         }
 
-        .metric-desc-sub {
-            font-size: 0.95rem;
-            color: #475569;
-            font-weight: 700;
+        .metric-title-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .metric-explanation-text {
+            font-size: 0.82rem;
+            color: #57534e;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: 600;
         }
 
         /* 5 Core Intelligent Modules (Elevated White Cards) */
@@ -719,59 +764,47 @@
 
                 <!-- Right Side Hero Preview Showcase Card -->
                 <div class="col-lg-6">
-                    <div class="hero-preview-card-box">
-                        <div class="preview-header-bar">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="animated-glowing-brain">
-                                    <i class="fa-solid fa-brain text-primary animate-pulse"></i>
-                                    <span class="pulse-ring"></span>
-                                </div>
-                                <span class="fw-bold text-dark" style="font-size: 0.88rem; letter-spacing: 0.03em;">DocMind AI Engine Live</span>
-                            </div>
-                            <span class="text-muted small font-monospace fw-bold">&lt; 10ms Latency</span>
-                        </div>
-
-                        <div class="preview-doc-card">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <i class="fa-solid fa-file-pdf text-danger fs-4"></i>
-                                <div>
-                                    <div class="fw-bold text-dark small">B.E_CSE_Operating_Systems.pdf</div>
-                                    <div class="text-muted style-small" style="font-size: 0.78rem;">Unit I: OS Architecture & CPU Scheduling</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="preview-citation-box">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="badge bg-primary text-white font-monospace">Page-Exact Citation</span>
-                                <span class="text-info small font-monospace">100% Vector Match</span>
-                            </div>
-                            <p class="mb-0 small leading-relaxed fst-italic">
-                                "CPU Scheduling handles process execution order via Round Robin algorithms [Page 42, Textbook]."
-                            </p>
-                        </div>
+                    <div class="hero-concept-image-wrapper">
+                        <img src="/static/assets/ai_hero_concept.png" alt="DocMind AI Universal Tutor Concept" class="img-fluid kinto-hero-img-concept">
+                        <div class="glow-overlay-ambient"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Elevated Metrics Counter Card -->
+            <!-- Elevated Feature Explanation Card Grid -->
             <div class="kinto-metrics-card">
                 <div class="metrics-grid-4">
+                    <!-- Feature 1 -->
                     <div class="metric-card-inner">
-                        <div class="metric-num-editorial">100%</div>
-                        <div class="metric-desc-sub">Page Citation Precision</div>
+                        <div class="metric-icon-box" style="background: rgba(2, 132, 199, 0.1); color: #0284c7;">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h4 class="metric-title-heading">Precision Citation</h4>
+                        <p class="metric-explanation-text">Maps source page numbers from PDFs matching context with 100% vector match accuracy.</p>
                     </div>
+                    <!-- Feature 2 -->
                     <div class="metric-card-inner">
-                        <div class="metric-num-editorial">2.3M+</div>
-                        <div class="metric-desc-sub">Page Chunks Embedded</div>
+                        <div class="metric-icon-box" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+                        <h4 class="metric-title-heading">Syllabus Mapper</h4>
+                        <p class="metric-explanation-text">Automatically groups textbooks into custom semester modules or school grades (Std 1-12).</p>
                     </div>
+                    <!-- Feature 3 -->
                     <div class="metric-card-inner">
-                        <div class="metric-num-editorial">Sem 1-8</div>
-                        <div class="metric-desc-sub">Engineering Syllabus Scope</div>
+                        <div class="metric-icon-box" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
+                            <i class="fa-solid fa-square-terminal"></i>
+                        </div>
+                        <h4 class="metric-title-heading">Lab Debugger</h4>
+                        <p class="metric-explanation-text">Interactive code debugging, mathematical derivations, and laboratory circuit logic guide.</p>
                     </div>
+                    <!-- Feature 4 -->
                     <div class="metric-card-inner">
-                        <div class="metric-num-editorial">Std 1-12</div>
-                        <div class="metric-desc-sub">School Education Solver</div>
+                        <div class="metric-icon-box" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+                        <h4 class="metric-title-heading">Insight Audits</h4>
+                        <p class="metric-explanation-text">HOD dashboards and parent portals map study analytics, quiz performance, and timetables.</p>
                     </div>
                 </div>
             </div>
