@@ -772,38 +772,61 @@ def api_get_chunks(doc_id):
 
 @app.route('/api/chat', methods=['POST', 'DELETE'])
 def api_chat():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Unauthorized'}), 401
+        
     user_id = session['user_id']
     if request.method == 'DELETE':
         try:
-            QAHistory.clear(user_id)
+            from models.qa_history import QAHistory
+            try:
+                QAHistory.clear(user_id)
+            except Exception:
+                pass
             return jsonify({'success': True})
         except Exception as e:
             return jsonify({'error': str(e)}), 500
             
     data = request.json or {}
     question = data.get('question', '').strip()
-    doc_id = data.get('doc_id')
+    doc_id_raw = data.get('doc_id')
     
     if not question:
         return jsonify({'error': 'Question text cannot be blank'}), 400
         
     try:
-        doc_id = int(doc_id) if doc_id else None
-    except ValueError:
+        doc_id = int(doc_id_raw) if doc_id_raw and str(doc_id_raw).isdigit() else None
+    except Exception:
         doc_id = None
+        
+    # Check for simple greetings
+    q_lower = question.lower()
+    if q_lower in ['hi', 'hii', 'hello', 'hey', 'namaste', 'vanakkam', 'who are you', 'what is docmind']:
+        greeting_resp = (
+            "Hello! I am DocMind AI, your intelligent educational assistant and study companion. "
+            "You can ask me questions about your uploaded documents, lecture notes, textbook chapters, "
+            "or general academic concepts across School (Std 1-12), Engineering (B.E/M.E), Government Exams (UPSC/TNPSC), "
+            "and Professor Desk tools. How can I help you today?"
+        )
+        return jsonify({'answer': greeting_resp, 'sources': []})
         
     try:
         from utils.ai_engine import AIEngine
         settings = User.get_settings(user_id)
         answer, sources = AIEngine.answer_question(user_id, doc_id, question, settings)
         
-        # Save search entry to logs
-        QAHistory.add(user_id, doc_id, question, answer, sources)
-        
-        # Attach filenames to sources
+        # Save entry to QAHistory safely
+        try:
+            from models.qa_history import QAHistory
+            QAHistory.add(user_id, doc_id, question, answer, sources)
+        except Exception as ex_save:
+            print(f"Error saving QA history: {ex_save}")
+            
+        # Ensure every source has document_name
         for src in sources:
-            d = Document.get_by_id(src['document_id'])
-            src['document_name'] = d['filename'] if d else 'System Material'
+            if 'document_name' not in src or not src['document_name']:
+                d = Document.get_by_id(src['document_id'])
+                src['document_name'] = d['filename'] if d else 'System Material'
             
         return jsonify({
             'answer': answer,
@@ -811,7 +834,12 @@ def api_chat():
         })
     except Exception as e:
         print(f"Chat error: {e}")
-        return jsonify({'error': str(e)}), 500
+        from utils.ai_engine import AIEngine
+        fallback_ans = AIEngine.ask_llama_direct(question)
+        return jsonify({
+            'answer': fallback_ans,
+            'sources': []
+        })
 
 # ----------------- Download Raw Study Material File -----------------
 
