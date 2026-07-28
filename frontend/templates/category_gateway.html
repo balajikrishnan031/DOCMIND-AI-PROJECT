@@ -20,8 +20,8 @@
 
         body {
             background-color: var(--bg-sand);
-            background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-image: radial-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: var(--text-dark);
             min-height: 100vh;
@@ -29,6 +29,51 @@
             align-items: center;
             justify-content: center;
             padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating Background Animated Orbs */
+        .bg-animated-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: floatOrb 14s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            background: rgba(245, 158, 11, 0.25);
+            top: -120px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 480px;
+            height: 480px;
+            background: rgba(16, 185, 129, 0.22);
+            bottom: -150px;
+            right: -120px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 380px;
+            height: 380px;
+            background: rgba(168, 85, 247, 0.2);
+            top: 35%;
+            left: 20%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, 55px) scale(1.08); }
+            100% { transform: translate(-35px, -45px) scale(0.95); }
         }
 
         .gateway-container {
@@ -36,6 +81,8 @@
             max-width: 1120px;
             text-align: center;
             animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
         }
 
         @keyframes fadeInUp {
@@ -47,21 +94,6 @@
                 opacity: 1;
                 transform: translateY(0);
             }
-        }
-
-        .brand-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #ffffff;
-            border: 1px solid var(--border-sand);
-            padding: 0.4rem 1.1rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            margin-bottom: 1.5rem;
         }
 
         .gateway-title {
@@ -113,7 +145,7 @@
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            height: 320px;
+            min-height: 290px;
         }
 
         .workspace-card::before {
@@ -166,40 +198,32 @@
         }
 
         .card-desc {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: #57534e;
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
+            line-height: 1.65;
+            margin-bottom: 1.75rem;
             font-weight: 500;
         }
 
-        .feature-pills {
+        .card-action-btn-wrapper {
+            width: 100%;
             display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-pill {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.25rem 0.65rem;
-            border-radius: 20px;
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #e2e8f0;
+            justify-content: center;
         }
 
         .card-action-btn {
-            display: inline-flex;
+            display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.6rem;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 800;
-            padding: 0.65rem 1.25rem;
+            padding: 0.7rem 1.6rem;
             border-radius: 50px;
             transition: all 0.3s ease;
+            margin: 0 auto;
             width: fit-content;
+            text-align: center;
         }
 
         .btn-action-school {
@@ -247,19 +271,18 @@
         }
 
         .workspace-card:hover .card-action-btn i {
-            transform: translateX(4px);
+            transform: translateX(5px);
         }
     </style>
 </head>
 <body>
 
-    <div class="gateway-container">
-        <!-- Top Brand Badge -->
-        <div class="brand-badge">
-            <i class="fa-solid fa-layer-group text-primary"></i>
-            <span>DocMind AI Gateway v2.5</span>
-        </div>
+    <!-- Background Floating Orbs Animation -->
+    <div class="bg-animated-orb orb-1"></div>
+    <div class="bg-animated-orb orb-2"></div>
+    <div class="bg-animated-orb orb-3"></div>
 
+    <div class="gateway-container">
         <h1 class="gateway-title">Choose Your Category Dashboard</h1>
         <p class="gateway-subtitle">Select your educational category context. DocMind AI will configure an isolated dashboard, reference catalog, and AI prompt workspace tailored specifically for your target domain.</p>
 
@@ -274,14 +297,9 @@
                         <span class="badge bg-warning text-dark font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 01</span>
                     </div>
                     <h3 class="card-title">School Education (Std 1 - 12)</h3>
-                    <p class="card-desc">CBSE &amp; State Board syllabus mapping, step-by-step homework solvers, parent duration monitors, and NCERT formula flashcard decks.</p>
-                    <div class="feature-pills">
-                        <span class="feature-pill">Std 1-12 Boards</span>
-                        <span class="feature-pill">Homework AI</span>
-                        <span class="feature-pill">Parent Monitor</span>
-                    </div>
+                    <p class="card-desc">Comprehensive CBSE and State Board curriculum portal featuring step-by-step math homework solvers, NCERT formula flashcards, primary school activity modules, and parent duration monitors.</p>
                 </div>
-                <div>
+                <div class="card-action-btn-wrapper">
                     <div class="card-action-btn btn-action-school">
                         <span>Enter School Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -299,14 +317,9 @@
                         <span class="badge bg-success text-white font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 02</span>
                     </div>
                     <h3 class="card-title">B.E &amp; M.E Engineering Workspace</h3>
-                    <p class="card-desc">Anna University semester subject vaults (Semesters 1-8), C/Python lab manual code debugger, IEEE thesis RAG analyzers, and placement aptitude trainers.</p>
-                    <div class="feature-pills">
-                        <span class="feature-pill">Semesters 1-8</span>
-                        <span class="feature-pill">Code Compiler</span>
-                        <span class="feature-pill">Placement AI</span>
-                    </div>
+                    <p class="card-desc">Anna University semester subject vaults (Semesters 1-8), C/Python lab manual code debuggers, IEEE thesis RAG literature analyzers, project ideators, and placement aptitude trainers.</p>
                 </div>
-                <div>
+                <div class="card-action-btn-wrapper">
                     <div class="card-action-btn btn-action-engineering">
                         <span>Enter Engineering Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -324,14 +337,9 @@
                         <span class="badge bg-info text-dark font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 03</span>
                     </div>
                     <h3 class="card-title">Government &amp; Competitive Exams</h3>
-                    <p class="card-desc">UPSC civil archives, Samacheer Kalvi TNPSC state books vault, SSC &amp; Bank PO aptitude prep calendars, and AI mock scorecards analyzer.</p>
-                    <div class="feature-pills">
-                        <span class="feature-pill">UPSC &amp; TNPSC</span>
-                        <span class="feature-pill">Samacheer Books</span>
-                        <span class="feature-pill">Mock Test AI</span>
-                    </div>
+                    <p class="card-desc">UPSC Civil Services archives, Samacheer Kalvi TNPSC state book vaults, SSC and Bank PO quantitative aptitude calendars, and AI mock scorecard performance analytics.</p>
                 </div>
-                <div>
+                <div class="card-action-btn-wrapper">
                     <div class="card-action-btn btn-action-exams">
                         <span>Enter Government Exams Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -349,14 +357,9 @@
                         <span class="badge text-white font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #a855f7; font-size: 0.72rem;">CATEGORY 04</span>
                     </div>
                     <h3 class="card-title">Professor Reading &amp; Faculty Desk</h3>
-                    <p class="card-desc">Teaching desk, auto Part A/B exam paper generator, HOD department analytics, NAAC/NBA compliance auditor, and circular bulletin summarizer.</p>
-                    <div class="feature-pills">
-                        <span class="feature-pill">Question Generator</span>
-                        <span class="feature-pill">HOD Analytics</span>
-                        <span class="feature-pill">NAAC Audit</span>
-                    </div>
+                    <p class="card-desc">Teaching desk suite, automated Part A/B exam question paper generators, HOD department metrics, NAAC/NBA accreditation auditors, and circular bulletin summarizers.</p>
                 </div>
-                <div>
+                <div class="card-action-btn-wrapper">
                     <div class="card-action-btn btn-action-professor">
                         <span>Enter Professor Dashboard</span>
                         <i class="fa-solid fa-arrow-right"></i>
