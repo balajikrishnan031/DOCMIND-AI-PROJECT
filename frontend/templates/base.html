@@ -138,10 +138,62 @@
 
         .kinto-app-main {
             margin-left: var(--kinto-sidebar-width);
+            margin-right: 360px; /* Dedicated reserved space for right chatbot sidebar */
             flex-grow: 1;
             min-height: 100vh;
             background: var(--kinto-bg-sand);
-            padding: 1.5rem 2.5rem 3rem 2.5rem;
+            padding: 1.5rem 2.25rem 3rem 2.25rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Dedicated Full-Height Right-Side AI Chatbot Sidebar */
+        .kinto-right-chatbot-sidebar {
+            width: 360px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            background: #ffffff;
+            border-left: 1px solid var(--border-kinto-sand);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 99;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.03);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .kinto-chatbot-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-kinto-sand);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .kinto-chatbot-body {
+            flex-grow: 1;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            background: #fafaf9;
+        }
+
+        .kinto-chatbot-footer {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid var(--border-kinto-sand);
+            background: #ffffff;
+        }
+
+        .kinto-chatbot-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .kinto-chatbot-body::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
         }
 
         .kinto-app-header-bar {
@@ -157,7 +209,7 @@
 </head>
 <body class="kinto-app-body" data-theme="{{ user_settings.theme if user_settings else 'light' }}">
 
-    <!-- Kinto App Sidebar -->
+    <!-- Kinto App Sidebar (Left Navigation) -->
     <aside class="kinto-app-sidebar">
         <div>
             <!-- Brand -->
@@ -174,28 +226,6 @@
                 <span><i class="fa-solid fa-magnifying-glass me-2"></i>Search textbooks...</span>
                 <kbd class="bg-white border text-dark px-1 rounded small">⌘K</kbd>
             </div>
-
-            <!-- Active Workspace Context Switcher -->
-            {% if session.get('workspace_category') %}
-            <div class="mb-3 p-2 border rounded-3 d-flex align-items-center justify-content-between" style="background: rgba(2, 132, 199, 0.05); border-color: rgba(2, 132, 199, 0.2) !important;">
-                <div class="d-flex align-items-center gap-2">
-                    {% if session.get('workspace_category') == 'school' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">01. School Zone</span>
-                    {% elif session.get('workspace_category') == 'college' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">02. B.E &amp; M.E Workspace</span>
-                    {% elif session.get('workspace_category') == 'exams' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #0ea5e9; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">03. Govt Exams Portal</span>
-                    {% elif session.get('workspace_category') == 'admin' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #a855f7; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">04. Professor Reading Desk</span>
-                    {% endif %}
-                </div>
-                <a href="/workspace/select" class="btn btn-sm btn-link p-0 text-decoration-none text-primary" style="font-size: 0.72rem; font-weight: 800; border: none; box-shadow: none;">Switch</a>
-            </div>
-            {% endif %}
 
             <!-- Navigation Core -->
             <div class="kinto-sidebar-group">
@@ -227,13 +257,13 @@
                     </li>
                     <li>
                         <a href="{{ url_for('syllabus_page') }}" class="{% if active_page == 'syllabus' %}active{% endif %}">
-                            <i class="fa-solid fa-graduation-cap"></i>
+                            <i class="fa-solid fa-book-open"></i>
                             <span>Syllabus Mapping</span>
                         </a>
                     </li>
                     <li>
                         <a href="{{ url_for('flashcards_page') }}" class="{% if active_page == 'flashcards' %}active{% endif %}">
-                            <i class="fa-solid fa-address-card"></i>
+                            <i class="fa-solid fa-layer-group"></i>
                             <span>3D Flashcards</span>
                         </a>
                     </li>
@@ -245,138 +275,138 @@
                     </li>
                     <li>
                         <a href="{{ url_for('mindmap_page') }}" class="{% if active_page == 'mindmap' %}active{% endif %}">
-                            <i class="fa-solid fa-circle-nodes"></i>
+                            <i class="fa-solid fa-diagram-project"></i>
                             <span>Visual Mind Map</span>
                         </a>
                     </li>
                 </ul>
             </div>
-            <!-- Academic Portals Accordion (Filtered dynamically based on Active Category) -->
-            <div class="kinto-sidebar-group" style="flex-grow: 1; overflow-y: auto; max-height: calc(100vh - 350px); padding-right: 4px;">
-                <div class="kinto-sidebar-title">Universal Portals</div>
-                
-                <!-- Category 1: Global AI Core (Always Visible for general utilities) -->
-                {% if not session.get('workspace_category') or session.get('workspace_category') in ['school', 'college', 'research', 'exams', 'skills', 'admin'] %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGlobalAI">
-                        <span><i class="fa-solid fa-earth-americas me-2 text-primary"></i>1. GLOBAL AI CORE</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse {% if active_page in ['global_search', 'document_analyzer', 'link_aggregator', 'profile'] %}show{% endif %}" id="collapseGlobalAI">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/global_search" class="py-1 px-2 {% if active_page == 'global_search' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-magnifying-glass me-2"></i><span>AI Search</span></a></li>
-                            <li><a href="/portal/document_analyzer" class="py-1 px-2 {% if active_page == 'document_analyzer' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-file-lines me-2"></i><span>File Analyzer</span></a></li>
-                            <li><a href="/portal/link_aggregator" class="py-1 px-2 {% if active_page == 'link_aggregator' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-database me-2"></i><span>Link Vault</span></a></li>
-                            <li><a href="/portal/profile" class="py-1 px-2 {% if active_page == 'profile' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-user-gear me-2"></i><span>AI Preferences</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-                {% endif %}
 
-                <!-- Category 2: School Zone -->
-                {% if session.get('workspace_category') == 'school' %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSchool">
-                        <span><i class="fa-solid fa-school me-2 text-warning"></i>2. SCHOOL ZONE</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapseSchool">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/school_onboarding" class="py-1 px-2 {% if active_page == 'school_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-sliders me-2"></i><span>Curriculum Setup</span></a></li>
-                            <li><a href="/portal/junior_hub" class="py-1 px-2 {% if active_page == 'junior_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-cubes me-2"></i><span>Primary &amp; Middle</span></a></li>
-                            <li><a href="/portal/secondary_hub" class="py-1 px-2 {% if active_page == 'secondary_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-graduation-cap me-2"></i><span>High School Hub</span></a></li>
-                            <li><a href="/portal/higher_sec_hub" class="py-1 px-2 {% if active_page == 'higher_sec_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-book-open me-2"></i><span>Higher Secondary</span></a></li>
-                            <li><a href="/portal/homework_ai" class="py-1 px-2 {% if active_page == 'homework_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-lightbulb me-2"></i><span>Homework AI</span></a></li>
-                            <li><a href="/portal/parent_dashboard" class="py-1 px-2 {% if active_page == 'parent_dashboard' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-eye me-2"></i><span>Parent Portal</span></a></li>
-                        </ul>
+            <!-- UNIVERSAL PORTALS SYSTEM -->
+            <div class="kinto-sidebar-group">
+                <div class="kinto-sidebar-title">UNIVERSAL PORTALS</div>
+                <div class="accordion accordion-flush" id="portalNavAccordion">
+                    
+                    <!-- 1. Global AI Core -->
+                    <div class="accordion-item bg-transparent border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navGlobalCore">
+                                <i class="fa-solid fa-brain text-primary me-2"></i>1. GLOBAL AI CORE
+                            </button>
+                        </h2>
+                        <div id="navGlobalCore" class="accordion-collapse collapse" data-bs-parent="#portalNavAccordion">
+                            <ul class="kinto-sidebar-nav ps-3">
+                                <li><a href="/portal/rag_system" class="small"><i class="fa-solid fa-database"></i>RAG Multi-Doc Vector</a></li>
+                                <li><a href="/portal/syllabus_pipeline" class="small"><i class="fa-solid fa-diagram-next"></i>Syllabus Pipeline</a></li>
+                                <li><a href="/portal/report_export" class="small"><i class="fa-solid fa-file-export"></i>Report Generator</a></li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-                {% endif %}
 
-                <!-- Category 3: College & B.E Engineering Zone -->
-                {% if session.get('workspace_category') in ['college', 'engineering'] %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUG">
-                        <span><i class="fa-solid fa-laptop-code me-2 text-success"></i>3. B.E &amp; M.E ENGINEERING</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapseUG">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/engineering_hub" class="py-1 px-2 {% if active_page == 'engineering_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-gears me-2"></i><span>Engineering Hub</span></a></li>
-                            <li><a href="/portal/semester_vault" class="py-1 px-2 {% if active_page == 'semester_vault' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-vault me-2"></i><span>Semester Vault</span></a></li>
-                            <li><a href="/portal/lab_manual_ai" class="py-1 px-2 {% if active_page == 'lab_manual_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-code me-2"></i><span>Lab &amp; Code AI</span></a></li>
-                            <li><a href="/portal/ug_placement" class="py-1 px-2 {% if active_page == 'ug_placement' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-briefcase me-2"></i><span>Placements AI</span></a></li>
-                            <li><a href="/portal/research_rag" class="py-1 px-2 {% if active_page == 'research_rag' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-microscope me-2"></i><span>Thesis RAG</span></a></li>
-                            <li><a href="/portal/project_ai_ideator" class="py-1 px-2 {% if active_page == 'project_ai_ideator' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-lightbulb me-2"></i><span>Project Ideator</span></a></li>
-                        </ul>
+                    <!-- 2. School Zone -->
+                    <div class="accordion-item bg-transparent border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navSchoolZone">
+                                <i class="fa-solid fa-school text-warning me-2"></i>2. SCHOOL ZONE
+                            </button>
+                        </h2>
+                        <div id="navSchoolZone" class="accordion-collapse collapse {% if session.get('workspace_category') == 'school' %}show{% endif %}" data-bs-parent="#portalNavAccordion">
+                            <ul class="kinto-sidebar-nav ps-3">
+                                <li><a href="/portal/school_onboarding" class="small"><i class="fa-solid fa-sliders"></i>Curriculum Setup</a></li>
+                                <li><a href="/portal/primary_school" class="small"><i class="fa-solid fa-child"></i>Primary &amp; Middle</a></li>
+                                <li><a href="/portal/secondary_school" class="small"><i class="fa-solid fa-book-bookmark"></i>Class 9 &amp; 10 Board</a></li>
+                                <li><a href="/portal/higher_secondary" class="small"><i class="fa-solid fa-graduation-cap"></i>Class 11 &amp; 12 Prep</a></li>
+                                <li><a href="/portal/homework_ai" class="small"><i class="fa-solid fa-lightbulb"></i>Homework AI Solver</a></li>
+                                <li><a href="/portal/parent_dashboard" class="small"><i class="fa-solid fa-eye"></i>Parent Monitor</a></li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-                {% endif %}
 
-                <!-- Category 4: Government & Competitive Exams -->
-                {% if session.get('workspace_category') in ['exams', 'government'] %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExams">
-                        <span><i class="fa-solid fa-landmark me-2 text-info"></i>4. GOVERNMENT EXAMS</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapseExams">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/competitive_dashboard" class="py-1 px-2 {% if active_page == 'competitive_dashboard' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-gauge-high me-2"></i><span>Dashboard</span></a></li>
-                            <li><a href="/portal/central_exams" class="py-1 px-2 {% if active_page == 'central_exams' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-landmark me-2"></i><span>Central &amp; UPSC</span></a></li>
-                            <li><a href="/portal/state_exams" class="py-1 px-2 {% if active_page == 'state_exams' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-map-location-dot me-2"></i><span>State &amp; TNPSC</span></a></li>
-                            <li><a href="/portal/bank_private_exams" class="py-1 px-2 {% if active_page == 'bank_private_exams' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-money-bill-trend-up me-2"></i><span>Bank &amp; Corporate</span></a></li>
-                            <li><a href="/portal/mock_test_ai" class="py-1 px-2 {% if active_page == 'mock_test_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-square-poll-vertical me-2"></i><span>Mock Test AI</span></a></li>
-                        </ul>
+                    <!-- 3. B.E & M.E Engineering -->
+                    <div class="accordion-item bg-transparent border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navCollegeZone">
+                                <i class="fa-solid fa-laptop-code text-success me-2"></i>3. B.E &amp; M.E ENGINEERING
+                            </button>
+                        </h2>
+                        <div id="navCollegeZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['college', 'engineering'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
+                            <ul class="kinto-sidebar-nav ps-3">
+                                <li><a href="/portal/engineering_hub" class="small"><i class="fa-solid fa-atom"></i>Engineering Hub</a></li>
+                                <li><a href="/portal/semester_vault" class="small"><i class="fa-solid fa-vault"></i>Semester Vault</a></li>
+                                <li><a href="/portal/lab_manual_ai" class="small"><i class="fa-solid fa-code"></i>Lab &amp; Code AI</a></li>
+                                <li><a href="/portal/thesis_rag" class="small"><i class="fa-solid fa-file-contract"></i>Thesis IEEE RAG</a></li>
+                                <li><a href="/portal/project_ideator" class="small"><i class="fa-solid fa-gears"></i>Project Ideator</a></li>
+                                <li><a href="/portal/ug_placement" class="small"><i class="fa-solid fa-briefcase"></i>Placement Aptitude</a></li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-                {% endif %}
 
-                <!-- Category 5: Professor Reading & Faculty Desk -->
-                {% if session.get('workspace_category') in ['admin', 'professor'] %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFaculty">
-                        <span><i class="fa-solid fa-chalkboard-user me-2 text-purple" style="color: purple;"></i>5. PROFESSOR DESK</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapseFaculty">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/professor_desk" class="py-1 px-2 {% if active_page == 'professor_desk' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chalkboard-user me-2"></i><span>Professor Desk</span></a></li>
-                            <li><a href="/portal/ai_question_maker" class="py-1 px-2 {% if active_page == 'ai_question_maker' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-note-sticky me-2"></i><span>Question Generator</span></a></li>
-                            <li><a href="/portal/hod_dashboard" class="py-1 px-2 {% if active_page == 'hod_dashboard' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chart-pie me-2"></i><span>HOD Console</span></a></li>
-                            <li><a href="/portal/dean_auditor" class="py-1 px-2 {% if active_page == 'dean_auditor' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-building-circle-check me-2"></i><span>Dean Auditor</span></a></li>
-                            <li><a href="/portal/resource_manager" class="py-1 px-2 {% if active_page == 'resource_manager' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-file-circle-plus me-2"></i><span>Resource Mgr</span></a></li>
-                            <li><a href="/portal/ai_notice_board" class="py-1 px-2 {% if active_page == 'ai_notice_board' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-bullhorn me-2"></i><span>Notice Board</span></a></li>
-                        </ul>
+                    <!-- 4. Government Exams -->
+                    <div class="accordion-item bg-transparent border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navExamsZone">
+                                <i class="fa-solid fa-landmark text-info me-2"></i>4. GOVERNMENT EXAMS
+                            </button>
+                        </h2>
+                        <div id="navExamsZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['exams', 'government'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
+                            <ul class="kinto-sidebar-nav ps-3">
+                                <li><a href="/portal/competitive_dashboard" class="small"><i class="fa-solid fa-chart-line"></i>Exams Dashboard</a></li>
+                                <li><a href="/portal/civil_services" class="small"><i class="fa-solid fa-scale-balanced"></i>UPSC Civil Services</a></li>
+                                <li><a href="/portal/state_exams" class="small"><i class="fa-solid fa-building-columns"></i>TNPSC State Vault</a></li>
+                                <li><a href="/portal/ssc_bank" class="small"><i class="fa-solid fa-building-ngo"></i>SSC &amp; Bank PO</a></li>
+                                <li><a href="/portal/mock_test_ai" class="small"><i class="fa-solid fa-check-double"></i>Mock Test Analyzer</a></li>
+                            </ul>
+                        </div>
                     </div>
+
+                    <!-- 5. Professor Reading Desk -->
+                    <div class="accordion-item bg-transparent border-0">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navAdminZone">
+                                <i class="fa-solid fa-chalkboard-user text-purple me-2" style="color: #a855f7;"></i>5. PROFESSOR DESK
+                            </button>
+                        </h2>
+                        <div id="navAdminZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['admin', 'professor'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
+                            <ul class="kinto-sidebar-nav ps-3">
+                                <li><a href="/portal/faculty_desk" class="small"><i class="fa-solid fa-pen-ruler"></i>Professor Desk</a></li>
+                                <li><a href="/portal/ai_question_maker" class="small"><i class="fa-solid fa-file-circle-plus"></i>Question Generator</a></li>
+                                <li><a href="/portal/hod_dashboard" class="small"><i class="fa-solid fa-user-shield"></i>HOD Console</a></li>
+                                <li><a href="/portal/dean_auditor" class="small"><i class="fa-solid fa-award"></i>NAAC/NBA Auditor</a></li>
+                                <li><a href="/portal/circular_summarizer" class="small"><i class="fa-solid fa-bullhorn"></i>Circular Bulletins</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </div>
-                {% endif %}
             </div>
+        </div>
 
-        <!-- User Profile Footer -->
-        <div class="pt-3 border-top d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-2">
-                <div class="rounded-circle bg-dark text-white fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 0.8rem;">
+        <!-- Footer Profile -->
+        <div class="border-top pt-3">
+            <a href="{{ url_for('profile_page') }}" class="d-flex align-items-center gap-3 text-decoration-none text-dark">
+                <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px;">
                     {{ session.get('username', 'U')[0] | upper }}
                 </div>
-                <div>
-                    <div class="fw-bold small text-dark leading-tight">{{ session.get('username', 'Academic User') }}</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">Student / Faculty</div>
+                <div class="flex-grow-1 overflow-hidden">
+                    <div class="fw-bold text-truncate small">{{ session.get('username', 'User') }}</div>
+                    <div class="text-secondary small font-monospace" style="font-size: 0.72rem;">{{ session.get('user_id', 'standard') }}</div>
                 </div>
-            </div>
-            <a href="{{ url_for('logout') }}" class="text-muted" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+                <i class="fa-solid fa-gear text-secondary small"></i>
+            </a>
         </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Workspace Content Container -->
     <main class="kinto-app-main">
-        
-        <!-- App Top Header Bar -->
+        <!-- Top App Bar -->
         <div class="kinto-app-header-bar">
-            <div class="d-flex align-items-center gap-2 text-secondary small fw-bold">
-                <a href="/" class="text-decoration-none text-secondary">DocMind AI</a>
-                <i class="fa-solid fa-chevron-right fs-6"></i>
-                <span class="text-dark">{% block header_title %}Academic Platform{% endblock %}</span>
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 small">
+                        <li class="breadcrumb-item"><a href="/" class="text-secondary text-decoration-none fw-bold">DocMind AI</a></li>
+                        <li class="breadcrumb-item active text-dark fw-bold" aria-current="page">{% block header_title %}Intellectual Workspace{% endblock %}</li>
+                    </ol>
+                </nav>
             </div>
 
             <div class="d-flex align-items-center gap-3">
@@ -389,147 +419,151 @@
             </div>
         </div>
 
-        <!-- Content Area -->
+        <!-- Main Page Content Block -->
         {% block content %}{% endblock %}
 
     </main>
 
-    <!-- Universal Floating AI Assistant Widget -->
-    <div class="kinto-floating-widget-container" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999; font-family: 'Plus Jakarta Sans', sans-serif;">
-        <!-- Toggle Button -->
-        <button id="kinto-widget-toggle" class="btn btn-dark rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border: 1px solid var(--border-kinto-sand); background: #1c1917; transition: all 0.3s ease;">
-            <i class="fa-solid fa-brain fs-4 text-white" id="kinto-widget-icon"></i>
-        </button>
-
-        <!-- Glassmorphic Chat Panel -->
-        <div id="kinto-widget-panel" class="card shadow-lg d-none" style="position: absolute; bottom: 70px; right: 0; width: 360px; height: 480px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.4); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; flex-direction: column; overflow: hidden; transition: all 0.3s ease;">
-            <!-- Header -->
-            <div class="card-header border-bottom d-flex align-items-center justify-content-between py-3" style="background: rgba(28, 25, 23, 0.04);">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-                        <i class="fa-solid fa-robot text-white small"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold small text-dark">Universal Study Buddy</div>
-                        <div style="font-size: 0.68rem; color: #15803d;"><i class="fa-solid fa-circle me-1"></i>Context Aware AI</div>
-                    </div>
+    <!-- Permanent Full-Height Dedicated Right-Side AI Chatbot Sidebar -->
+    <aside class="kinto-right-chatbot-sidebar">
+        <!-- Chatbot Header -->
+        <div class="kinto-chatbot-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 1rem;">
+                    <i class="fa-solid fa-robot"></i>
                 </div>
-                <button id="kinto-widget-close" class="btn btn-link text-secondary p-0 m-0 text-decoration-none" style="box-shadow: none;"><i class="fa-solid fa-xmark fs-5"></i></button>
-            </div>
-
-            <!-- Messages Area -->
-            <div id="kinto-widget-messages" class="card-body p-3 overflow-y-auto" style="flex-grow: 1; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.75rem;">
-                <div class="p-3 rounded-4" style="background: rgba(28, 25, 23, 0.05); color: #1c1917; border-radius: 12px 12px 12px 0px; max-width: 85%; align-self: flex-start;">
-                    Hello! I am your <strong>Universal Assistant</strong>. Ask me anything about the textbooks, exam syllabus, or study materials on this page.
+                <div>
+                    <div class="fw-bold text-dark small">DocMind AI Assistant</div>
+                    <div style="font-size: 0.68rem; color: #16a34a; font-weight: 700;">● Online — {{ session.get('workspace_category', 'General') | capitalize }} Mode</div>
                 </div>
             </div>
+            <a href="/chat" class="btn btn-sm btn-light border rounded-circle text-muted" title="Open Full-Screen Chat"><i class="fa-solid fa-up-right-and-down-left-from-center" style="font-size: 0.75rem;"></i></a>
+        </div>
 
-            <!-- Input Area -->
-            <div class="card-footer p-2 bg-transparent border-top">
-                <form id="kinto-widget-form" class="input-group">
-                    <input type="text" id="kinto-widget-input" class="form-control border-0 bg-light rounded-pill px-3 py-2 small" placeholder="Ask your Study Buddy..." autocomplete="off" style="font-size: 0.85rem; box-shadow: none;">
-                    <button class="btn btn-dark rounded-circle ms-2 d-flex align-items-center justify-content-center" type="submit" style="width: 36px; height: 36px; padding: 0;">
-                        <i class="fa-solid fa-paper-plane small"></i>
-                    </button>
-                </form>
+        <!-- Chat Stream Message Window -->
+        <div id="kinto-right-chatbot-messages" class="kinto-chatbot-body">
+            <div class="p-3 rounded-4 bg-white border text-dark align-self-start" style="border-radius: 14px 14px 14px 0px; max-width: 92%; font-size: 0.85rem; line-height: 1.55; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+                <div class="fw-bold text-primary mb-1" style="font-size: 0.76rem;"><i class="fa-solid fa-sparkles me-1"></i>DocMind AI</div>
+                Hello <strong>{{ session.get('username', 'Student') }}</strong>! I am your permanent AI assistant for the <strong>{{ session.get('workspace_category', 'General') | capitalize }}</strong> workspace. Ask me any question or textbook doubt!
             </div>
         </div>
-    </div>
+
+        <!-- Suggested Chips & Input Form -->
+        <div class="kinto-chatbot-footer">
+            <div class="mb-2">
+                <div class="text-secondary small fw-bold mb-1" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;">Suggested Prompts</div>
+                <div class="d-flex flex-wrap gap-1">
+                    {% if session.get('workspace_category') == 'school' %}
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Explain math homework steps')">📐 Math Homework</button>
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('NCERT Science formulas')">🧪 NCERT Formulas</button>
+                    {% elif session.get('workspace_category') in ['college', 'engineering'] %}
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Explain OS CPU Scheduling')">⚙️ CPU Scheduling</button>
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Campus placement aptitude tips')">💼 Placement Prep</button>
+                    {% elif session.get('workspace_category') in ['exams', 'government'] %}
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('UPSC Polity key topics')">🏛️ UPSC Polity</button>
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('TNPSC Samacheer notes')">📚 TNPSC Notes</button>
+                    {% else %}
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Generate Part A question paper outline')">📝 Question Generator</button>
+                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('NAAC Criteria 3 summary')">📊 NAAC Criteria</button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <form id="kinto-right-chatbot-form" onsubmit="sendRightChat(event)" class="d-flex gap-2">
+                <input type="text" id="kinto-right-chatbot-input" class="form-control form-control-sm rounded-pill px-3 py-2" placeholder="Ask AI a question..." required autocomplete="off" style="font-size: 0.82rem;">
+                <button type="submit" id="kinto-right-chatbot-btn" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; flex-shrink: 0;">
+                    <i class="fa-solid fa-paper-plane" style="font-size: 0.8rem;"></i>
+                </button>
+            </form>
+        </div>
+    </aside>
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const toggleBtn = document.getElementById('kinto-widget-toggle');
-            const panel = document.getElementById('kinto-widget-panel');
-            const closeBtn = document.getElementById('kinto-widget-close');
-            const form = document.getElementById('kinto-widget-form');
-            const input = document.getElementById('kinto-widget-input');
-            const messagesArea = document.getElementById('kinto-widget-messages');
-            const icon = document.getElementById('kinto-widget-icon');
+        window.sendRightChat = function(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('kinto-right-chatbot-input');
+            const msgArea = document.getElementById('kinto-right-chatbot-messages');
+            const sendBtn = document.getElementById('kinto-right-chatbot-btn');
+            if (!input || !msgArea) return;
 
-            toggleBtn.addEventListener('click', () => {
-                if(panel.classList.contains('d-none')) {
-                    panel.classList.remove('d-none');
-                    icon.className = 'fa-solid fa-comments fs-4 text-white';
-                } else {
-                    panel.classList.add('d-none');
-                    icon.className = 'fa-solid fa-brain fs-4 text-white';
+            const question = input.value.trim();
+            if (!question) return;
+
+            // Add User Bubble
+            const userMsg = document.createElement('div');
+            userMsg.className = 'p-3 rounded-4 text-white align-self-end shadow-sm';
+            userMsg.style.background = '#2563eb';
+            userMsg.style.borderRadius = '14px 14px 0px 14px';
+            userMsg.style.maxWidth = '88%';
+            userMsg.style.fontSize = '0.84rem';
+            userMsg.textContent = question;
+            msgArea.appendChild(userMsg);
+            input.value = '';
+            msgArea.scrollTop = msgArea.scrollHeight;
+
+            // Add Loading Indicator
+            if (sendBtn) {
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            }
+
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'p-3 rounded-4 text-dark bg-white border align-self-start shadow-sm';
+            loadingMsg.style.borderRadius = '14px 14px 14px 0px';
+            loadingMsg.style.fontSize = '0.82rem';
+            loadingMsg.innerHTML = '<i class="fa-solid fa-robot fa-spin me-2 text-primary"></i>Analyzing context...';
+            msgArea.appendChild(loadingMsg);
+            msgArea.scrollTop = msgArea.scrollHeight;
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: question, page_title: document.title, page_url: window.location.pathname })
+            })
+            .then(res => res.json())
+            .then(data => {
+                loadingMsg.remove();
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'p-3 rounded-4 bg-white border text-dark align-self-start shadow-sm';
+                aiMsg.style.borderRadius = '14px 14px 14px 0px';
+                aiMsg.style.maxWidth = '92%';
+                aiMsg.style.fontSize = '0.84rem';
+                aiMsg.style.lineHeight = '1.55';
+                aiMsg.innerHTML = data.answer || data.response || 'I have analyzed your request.';
+                msgArea.appendChild(aiMsg);
+                msgArea.scrollTop = msgArea.scrollHeight;
+            })
+            .catch(err => {
+                loadingMsg.remove();
+                const errMsg = document.createElement('div');
+                errMsg.className = 'p-2 rounded-4 text-danger bg-danger-subtle align-self-start';
+                errMsg.style.fontSize = '0.82rem';
+                errMsg.textContent = 'Connection timeout or network failure.';
+                msgArea.appendChild(errMsg);
+                msgArea.scrollTop = msgArea.scrollHeight;
+            })
+            .finally(() => {
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
                 }
             });
+        };
 
-            closeBtn.addEventListener('click', () => {
-                panel.classList.add('d-none');
-                icon.className = 'fa-solid fa-brain fs-4 text-white';
-            });
-
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const text = input.value.trim();
-                if(!text) return;
-
-                // Add User Message
-                const userMsg = document.createElement('div');
-                userMsg.className = 'p-3 rounded-4 bg-dark text-white';
-                userMsg.style.borderRadius = '12px 12px 0px 12px';
-                userMsg.style.maxWidth = '85%';
-                userMsg.style.alignSelf = 'flex-end';
-                userMsg.textContent = text;
-                messagesArea.appendChild(userMsg);
-                input.value = '';
-                messagesArea.scrollTop = messagesArea.scrollHeight;
-
-                // Add Loading Message
-                const loadingMsg = document.createElement('div');
-                loadingMsg.className = 'p-3 rounded-4 text-secondary italic';
-                loadingMsg.style.borderRadius = '12px 12px 12px 0px';
-                loadingMsg.style.maxWidth = '85%';
-                loadingMsg.style.alignSelf = 'flex-start';
-                loadingMsg.style.background = 'rgba(28, 25, 23, 0.03)';
-                loadingMsg.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Analyzing context...';
-                messagesArea.appendChild(loadingMsg);
-                messagesArea.scrollTop = messagesArea.scrollHeight;
-
-                // Send request with page context
-                fetch('/api/chat-widget', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: text,
-                        page_title: document.title,
-                        page_url: window.location.pathname
-                    })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    loadingMsg.remove();
-                    const aiMsg = document.createElement('div');
-                    aiMsg.className = 'p-3 rounded-4';
-                    aiMsg.style.background = 'rgba(28, 25, 23, 0.05)';
-                    aiMsg.style.color = '#1c1917';
-                    aiMsg.style.borderRadius = '12px 12px 12px 0px';
-                    aiMsg.style.maxWidth = '85%';
-                    aiMsg.style.alignSelf = 'flex-start';
-                    aiMsg.innerHTML = data.answer || 'Sorry, could not analyze page details.';
-                    messagesArea.appendChild(aiMsg);
-                    messagesArea.scrollTop = messagesArea.scrollHeight;
-                })
-                .catch(err => {
-                    loadingMsg.remove();
-                    const errMsg = document.createElement('div');
-                    errMsg.className = 'p-3 rounded-4 text-danger small';
-                    errMsg.style.background = '#fef2f2';
-                    errMsg.style.borderRadius = '12px 12px 12px 0px';
-                    errMsg.style.maxWidth = '85%';
-                    errMsg.style.alignSelf = 'flex-start';
-                    errMsg.textContent = 'Connection timeout or network failure.';
-                    messagesArea.appendChild(errMsg);
-                    messagesArea.scrollTop = messagesArea.scrollHeight;
-                });
-            });
-        });
+        window.promptRightChat = function(promptText) {
+            const input = document.getElementById('kinto-right-chatbot-input');
+            if (input) {
+                input.value = promptText;
+                const form = document.getElementById('kinto-right-chatbot-form');
+                if (form) {
+                    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+                }
+            }
+        };
     </script>
     {% block extra_js %}{% endblock %}
 </body>
