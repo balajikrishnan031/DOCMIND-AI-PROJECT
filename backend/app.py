@@ -117,55 +117,84 @@ def set_workspace(category_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
     
-    valid_categories = ['school', 'college', 'research', 'exams', 'skills', 'admin', 'all']
-    if category_id in valid_categories:
-        session['workspace_category'] = category_id
-        flash(f"Workspace context switched successfully!", "success")
-    return redirect(url_for('dashboard'))
+    mapping = {
+        'school': 'school',
+        'college': 'engineering',
+        'engineering': 'engineering',
+        'exams': 'exams',
+        'government': 'exams',
+        'admin': 'professor',
+        'professor': 'professor',
+        'research': 'engineering',
+        'skills': 'engineering'
+    }
+    target = mapping.get(category_id, 'school')
+    session['workspace_category'] = target
+    flash(f"Switched to {target.capitalize()} Category Dashboard!", "success")
+    return redirect(url_for(f'{target}_dashboard'))
 
 @app.route('/dashboard')
 def dashboard():
     if 'user_id' not in session:
         return redirect(url_for('login'))
         
-    if not session.get('workspace_category'):
+    cat = session.get('workspace_category')
+    if not cat:
         return redirect(url_for('select_workspace'))
         
-    user_id = session['user_id']
+    if cat in ['college', 'engineering', 'research', 'skills']:
+        return redirect(url_for('engineering_dashboard'))
+    elif cat in ['exams', 'government']:
+        return redirect(url_for('exams_dashboard'))
+    elif cat in ['admin', 'professor']:
+        return redirect(url_for('professor_dashboard'))
+    else:
+        return redirect(url_for('school_dashboard'))
+
+def _get_dashboard_data(user_id):
     documents = Document.get_by_user(user_id)
     history = QAHistory.get_by_user(user_id)
-    
     total_docs = len(documents)
     processed_docs = len([d for d in documents if d['status'] == 'completed'])
     total_queries = len(history)
-    
-    all_keywords = {}
-    for d in documents:
-        features = Document.get_features(d['id'])
-        if features and features.get('keywords'):
-            for kw_item in features['keywords']:
-                if isinstance(kw_item, dict):
-                    kw = kw_item.get('keyword')
-                else:
-                    kw = kw_item
-                if kw:
-                    all_keywords[kw] = all_keywords.get(kw, 0) + 1
-                    
-    sorted_keywords = sorted(all_keywords.items(), key=lambda x: x[1], reverse=True)[:15]
-    
-    # Filter content or display categories
-    active_cat = session.get('workspace_category')
-    
-    return render_template(
-        'dashboard.html', 
-        active_page='dashboard', 
-        workspace_category=active_cat,
-        documents=documents[:5],  # Recent docs
-        total_docs=total_docs,
-        processed_docs=processed_docs,
-        total_queries=total_queries,
-        top_keywords=sorted_keywords
-    )
+    return {
+        'documents': documents[:5],
+        'total_docs': total_docs,
+        'processed_docs': processed_docs,
+        'total_queries': total_queries
+    }
+
+@app.route('/dashboard/school')
+def school_dashboard():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    session['workspace_category'] = 'school'
+    data = _get_dashboard_data(session['user_id'])
+    return render_template('dashboard.html', active_page='dashboard', workspace_category='school', **data)
+
+@app.route('/dashboard/engineering')
+def engineering_dashboard():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    session['workspace_category'] = 'engineering'
+    data = _get_dashboard_data(session['user_id'])
+    return render_template('dashboard.html', active_page='dashboard', workspace_category='engineering', **data)
+
+@app.route('/dashboard/exams')
+def exams_dashboard():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    session['workspace_category'] = 'exams'
+    data = _get_dashboard_data(session['user_id'])
+    return render_template('dashboard.html', active_page='dashboard', workspace_category='exams', **data)
+
+@app.route('/dashboard/professor')
+def professor_dashboard():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+    session['workspace_category'] = 'professor'
+    data = _get_dashboard_data(session['user_id'])
+    return render_template('dashboard.html', active_page='dashboard', workspace_category='professor', **data)
 
 @app.route('/upload')
 def upload_page():

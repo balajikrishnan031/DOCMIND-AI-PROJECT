@@ -6,31 +6,6 @@
 {% block content %}
 <div class="container-fluid p-0">
 
-    <!-- Category Dashboard Navigation Ribbon -->
-    <div class="p-2 bg-white rounded-4 border shadow-sm mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
-        <div class="d-flex align-items-center gap-2 overflow-auto py-1" style="white-space: nowrap;">
-            <span class="text-secondary small fw-bold font-monospace me-2 ps-2"><i class="fa-solid fa-gauge-high me-1 text-primary"></i>CATEGORY DASHBOARDS:</span>
-            
-            <a href="/workspace/set/school" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'school' %}btn-warning text-dark{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-school me-1"></i>01. School Zone
-            </a>
-            <a href="/workspace/set/college" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'college' %}btn-success text-white{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-laptop-code me-1"></i>02. B.E &amp; M.E Engineering
-            </a>
-            <a href="/workspace/set/exams" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'exams' %}btn-info text-dark{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-landmark me-1"></i>03. Government Exams
-            </a>
-            <a href="/workspace/set/admin" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'admin' %}btn-purple text-white{% else %}btn-light text-secondary border{% endif %}" style="{% if workspace_category == 'admin' %}background: #a855f7; border-color: #a855f7;{% endif %}">
-                <i class="fa-solid fa-chalkboard-user me-1"></i>04. Professor Reading Desk
-            </a>
-        </div>
-        <div class="pe-2">
-            <a href="/workspace/select" class="text-secondary small fw-bold text-decoration-none hover-text-dark">
-                <i class="fa-solid fa-up-right-from-square me-1"></i>Switch Category Gateway
-            </a>
-        </div>
-    </div>
-
     <!-- Header Banner Card (Dynamic based on selected Category) -->
     <div class="p-4 rounded-4 mb-4" style="background: var(--kinto-card-sand); border: 1px solid var(--border-kinto-sand);">
         <div class="row align-items-center">
@@ -39,19 +14,18 @@
                     <span class="badge bg-warning text-dark rounded-pill px-3 py-1 font-monospace small mb-2">School Zone Active</span>
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">School Student & Parent Portal</h1>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access CBSE/State syllabus notes, solve homework step-by-step, and track study duration charts.</p>
-                {% elif workspace_category == 'college' %}
+                {% elif workspace_category in ['college', 'engineering'] %}
                     <span class="badge bg-success text-white rounded-pill px-3 py-1 font-monospace small mb-2">B.E &amp; M.E Zone Active</span>
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">B.E &amp; M.E Engineering Workspace</h1>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access Anna University B.E/M.E semester subject vaults (Sem 1-8), debug lab codes, and practice placements aptitudes.</p>
-                {% elif workspace_category == 'exams' %}
+                {% elif workspace_category in ['exams', 'government'] %}
                     <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-monospace small mb-2">Govt Exams Active</span>
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">Government &amp; Competitive Exams Portal</h1>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Track UPSC civil services, Samacheer Kalvi TNPSC state books, and IBPS bank mock exams using custom calendars.</p>
-                {% elif workspace_category == 'admin' %}
+                {% elif workspace_category in ['admin', 'professor'] %}
                     <span class="badge bg-purple text-white rounded-pill px-3 py-1 font-monospace small mb-2" style="background: #a855f7;">Professor Desk Active</span>
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">Professor Reading &amp; Faculty Desk</h1>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate automated Part A/B exam question papers, review HOD analytics, and audit NAAC compliance logs.</p>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate exam question drafts, audit compliance lists, and analyze classroom resource sheets.</p>
                 {% else %}
                     <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace small mb-2">General Overview</span>
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">Intellectual Knowledge Panel</h1>
@@ -135,48 +109,28 @@
                         <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track children study hours log records and review quiz assessment scores.</p>
                     </a>
                 </div>
-            {% elif workspace_category == 'college' %}
-                <!-- College Zone Tools -->
+            {% elif workspace_category in ['college', 'engineering'] %}
+                <!-- College & B.E Engineering Zone Tools -->
                 <div class="col-md-4">
                     <a href="/portal/semester_vault" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
                         <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-vault me-2"></i>Semester Subject Vault</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Browse Anna University reference book links and syllabus lists for semesters 1-8.</p>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Browse Anna University B.E/M.E reference book links and syllabus lists for semesters 1-8.</p>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a href="/portal/lab_manual_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
                         <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-code me-2"></i>Lab &amp; Code Solver</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Input circuit derivations, lab guides, or debug programming code compile errors.</p>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Input C/Python lab guides, circuit derivations, or debug programming compile errors.</p>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a href="/portal/ug_placement" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
                         <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-briefcase me-2"></i>Placement AI Trainer</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Solve aptitude mocks, practice resumes formatting and tech corporate patterns.</p>
+                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Solve technical aptitude mocks, practice resumes formatting and corporate patterns.</p>
                     </a>
                 </div>
-            {% elif workspace_category == 'research' %}
-                <!-- Research & Alumni PG Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/research_rag" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-microscope me-2"></i>Thesis &amp; RAG Analyzer</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Upload long IEEE journal articles to extract literature reviews and citations.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/project_ai_ideator" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-lightbulb me-2"></i>Patent &amp; Project Ideator</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Generate final year projects, IoT architectures, or paper flow ideas drafts.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/alumni_network" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-danger mb-1"><i class="fa-solid fa-users-line me-2"></i>Alumni Mentorship</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Connect with college seniors and passouts to explore career avenues.</p>
-                    </a>
-                </div>
-            {% elif workspace_category == 'exams' %}
-                <!-- Competitive Exams Tools -->
+            {% elif workspace_category in ['exams', 'government'] %}
+                <!-- Government & Competitive Exams Tools -->
                 <div class="col-md-4">
                     <a href="/portal/competitive_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
                         <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-calendar-days me-2"></i>Aspirant Study Tracker</h6>
@@ -195,50 +149,27 @@
                         <p class="text-muted small mb-0" style="font-size: 0.76rem;">Upload mock answer sheets to highlight weak areas and correct answers.</p>
                     </a>
                 </div>
-            {% elif workspace_category == 'skills' %}
-                <!-- Skill Development Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/coding_hub" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-keyboard me-2"></i>Coding &amp; Hackathons</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Practice DSA coding challenges, compile logic, and debug problems.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/interview_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-user-check me-2"></i>AI Interview Simulator</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Try interactive mock technical &amp; HR interview questions with score cards.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/student_gig_hub" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-laptop-code me-2"></i>Student Gig Portal</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Find listings for verified freelancing coding, writing, and proofing opportunities.</p>
-                    </a>
-                </div>
-            {% elif workspace_category == 'admin' %}
-                <!-- Faculty Admin Tools -->
+            {% elif workspace_category in ['admin', 'professor'] %}
+                <!-- Professor Reading & Faculty Desk Tools -->
                 <div class="col-md-4">
                     <a href="/portal/ai_question_maker" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-note-sticky me-2"></i>Question Maker</h6>
+                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-note-sticky me-2"></i>Question Maker</h6>
                         <p class="text-muted small mb-0" style="font-size: 0.76rem;">Generate term examination Part A &amp; B question paper drafts instantly from syllabus.</p>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a href="/portal/dean_auditor" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit</h6>
+                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit</h6>
                         <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track NBA, NAAC self-assessment checklist status audits logs.</p>
                     </a>
                 </div>
                 <div class="col-md-4">
                     <a href="/portal/hod_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1"><i class="fa-solid fa-chart-pie me-2"></i>HOD Analytics</h6>
+                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-chart-pie me-2"></i>HOD Analytics</h6>
                         <p class="text-muted small mb-0" style="font-size: 0.76rem;">Review department syllabus completion levels and resource alerts charts.</p>
                     </a>
                 </div>
             {% endif %}
-        </div>
-    </div>
-
         </div>
     </div>
 
@@ -302,7 +233,7 @@
             </div>
         </div>
 
-    {% elif workspace_category == 'college' %}
+    {% elif workspace_category in ['college', 'engineering'] %}
         <!-- College Workspace Custom Panel -->
         <div class="row g-4 mb-4">
             <div class="col-md-7">
@@ -406,7 +337,7 @@
             </div>
         </div>
 
-    {% elif workspace_category == 'exams' %}
+    {% elif workspace_category in ['exams', 'government'] %}
         <!-- Competitive Exams Custom Panel -->
         <div class="row g-4 mb-4">
             <div class="col-md-6">
@@ -479,7 +410,7 @@
             </div>
         </div>
 
-    {% elif workspace_category == 'admin' %}
+    {% elif workspace_category in ['admin', 'professor'] %}
         <!-- Admin & Faculty Custom Panel -->
         <div class="row g-4 mb-4">
             <div class="col-md-6">

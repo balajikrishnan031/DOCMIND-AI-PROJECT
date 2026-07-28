@@ -295,51 +295,31 @@
                 </div>
                 {% endif %}
 
-                <!-- Category 3: College Zone -->
-                {% if session.get('workspace_category') == 'college' %}
+                <!-- Category 3: College & B.E Engineering Zone -->
+                {% if session.get('workspace_category') in ['college', 'engineering'] %}
                 <div class="mb-1">
                     <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUG">
-                        <span><i class="fa-solid fa-building-columns me-2 text-success"></i>3. COLLEGE ZONE</span>
+                        <span><i class="fa-solid fa-laptop-code me-2 text-success"></i>3. B.E &amp; M.E ENGINEERING</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
                     <div class="collapse show" id="collapseUG">
                         <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/ug_onboarding" class="py-1 px-2 {% if active_page == 'ug_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-building-columns me-2"></i><span>UG Onboarding</span></a></li>
                             <li><a href="/portal/engineering_hub" class="py-1 px-2 {% if active_page == 'engineering_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-gears me-2"></i><span>Engineering Hub</span></a></li>
-                            <li><a href="/portal/arts_science_hub" class="py-1 px-2 {% if active_page == 'arts_science_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-flask me-2"></i><span>Arts &amp; Science</span></a></li>
-                            <li><a href="/portal/diploma_hub" class="py-1 px-2 {% if active_page == 'diploma_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-wrench me-2"></i><span>Diploma Hub</span></a></li>
                             <li><a href="/portal/semester_vault" class="py-1 px-2 {% if active_page == 'semester_vault' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-vault me-2"></i><span>Semester Vault</span></a></li>
                             <li><a href="/portal/lab_manual_ai" class="py-1 px-2 {% if active_page == 'lab_manual_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-code me-2"></i><span>Lab &amp; Code AI</span></a></li>
                             <li><a href="/portal/ug_placement" class="py-1 px-2 {% if active_page == 'ug_placement' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-briefcase me-2"></i><span>Placements AI</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-                {% endif %}
-
-                <!-- Category 4: Research & Alumni -->
-                {% if session.get('workspace_category') == 'research' %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePG">
-                        <span><i class="fa-solid fa-microscope me-2 text-danger"></i>4. RESEARCH &amp; ALUMNI</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapsePG">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/pg_onboarding" class="py-1 px-2 {% if active_page == 'pg_onboarding' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-user-tie me-2"></i><span>PG Onboarding</span></a></li>
-                            <li><a href="/portal/research_rag" class="py-1 px-2 {% if active_page == 'research_rag' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-microscope me-2"></i><span>Thesis Analyzer</span></a></li>
-                            <li><a href="/portal/journal_links" class="py-1 px-2 {% if active_page == 'journal_links' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-newspaper me-2"></i><span>Journal Vault</span></a></li>
+                            <li><a href="/portal/research_rag" class="py-1 px-2 {% if active_page == 'research_rag' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-microscope me-2"></i><span>Thesis RAG</span></a></li>
                             <li><a href="/portal/project_ai_ideator" class="py-1 px-2 {% if active_page == 'project_ai_ideator' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-lightbulb me-2"></i><span>Project Ideator</span></a></li>
-                            <li><a href="/portal/alumni_network" class="py-1 px-2 {% if active_page == 'alumni_network' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-users-line me-2"></i><span>Alumni Network</span></a></li>
                         </ul>
                     </div>
                 </div>
                 {% endif %}
 
-                <!-- Category 5: Competitive Exams -->
-                {% if session.get('workspace_category') == 'exams' %}
+                <!-- Category 4: Government & Competitive Exams -->
+                {% if session.get('workspace_category') in ['exams', 'government'] %}
                 <div class="mb-1">
                     <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExams">
-                        <span><i class="fa-solid fa-trophy me-2 text-info"></i>5. COMPETITIVE EXAMS</span>
+                        <span><i class="fa-solid fa-landmark me-2 text-info"></i>4. GOVERNMENT EXAMS</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
                     <div class="collapse show" id="collapseExams">
@@ -354,41 +334,21 @@
                 </div>
                 {% endif %}
 
-                <!-- Category 6: Skill & Creator Hub -->
-                {% if session.get('workspace_category') == 'skills' %}
-                <div class="mb-1">
-                    <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSkillCreator">
-                        <span><i class="fa-solid fa-laptop-code me-2" style="color: #6366f1;"></i>6. SKILL &amp; CREATOR</span>
-                        <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
-                    </button>
-                    <div class="collapse show" id="collapseSkillCreator">
-                        <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/coding_hub" class="py-1 px-2 {% if active_page == 'coding_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-keyboard me-2"></i><span>Coding Hub</span></a></li>
-                            <li><a href="/portal/language_ai" class="py-1 px-2 {% if active_page == 'language_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-language me-2"></i><span>Language AI</span></a></li>
-                            <li><a href="/portal/interview_ai" class="py-1 px-2 {% if active_page == 'interview_ai' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-user-check me-2"></i><span>AI Simulator</span></a></li>
-                            <li><a href="/portal/student_gig_hub" class="py-1 px-2 {% if active_page == 'student_gig_hub' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-laptop-code me-2"></i><span>Student Gigs</span></a></li>
-                            <li><a href="/portal/creator_market" class="py-1 px-2 {% if active_page == 'creator_market' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-cart-shopping me-2"></i><span>Creator Market</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-                {% endif %}
-
-                <!-- Category 7: Admin & Faculty -->
-                {% if session.get('workspace_category') == 'admin' %}
+                <!-- Category 5: Professor Reading & Faculty Desk -->
+                {% if session.get('workspace_category') in ['admin', 'professor'] %}
                 <div class="mb-1">
                     <button class="btn btn-link text-decoration-none text-dark w-100 text-start d-flex align-items-center justify-content-between p-1 fw-bold" style="font-size: 0.76rem; box-shadow: none;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFaculty">
-                        <span><i class="fa-solid fa-user-shield me-2 text-purple" style="color: purple;"></i>7. ADMIN &amp; FACULTY</span>
+                        <span><i class="fa-solid fa-chalkboard-user me-2 text-purple" style="color: purple;"></i>5. PROFESSOR DESK</span>
                         <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
                     </button>
                     <div class="collapse show" id="collapseFaculty">
                         <ul class="kinto-sidebar-nav ps-2">
-                            <li><a href="/portal/professor_desk" class="py-1 px-2 {% if active_page == 'professor_desk' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chalkboard-user me-2"></i><span>Staff Desk</span></a></li>
-                            <li><a href="/portal/ai_question_maker" class="py-1 px-2 {% if active_page == 'ai_question_maker' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-note-sticky me-2"></i><span>Question Gen</span></a></li>
+                            <li><a href="/portal/professor_desk" class="py-1 px-2 {% if active_page == 'professor_desk' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chalkboard-user me-2"></i><span>Professor Desk</span></a></li>
+                            <li><a href="/portal/ai_question_maker" class="py-1 px-2 {% if active_page == 'ai_question_maker' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-note-sticky me-2"></i><span>Question Generator</span></a></li>
                             <li><a href="/portal/hod_dashboard" class="py-1 px-2 {% if active_page == 'hod_dashboard' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-chart-pie me-2"></i><span>HOD Console</span></a></li>
                             <li><a href="/portal/dean_auditor" class="py-1 px-2 {% if active_page == 'dean_auditor' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-building-circle-check me-2"></i><span>Dean Auditor</span></a></li>
                             <li><a href="/portal/resource_manager" class="py-1 px-2 {% if active_page == 'resource_manager' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-file-circle-plus me-2"></i><span>Resource Mgr</span></a></li>
                             <li><a href="/portal/ai_notice_board" class="py-1 px-2 {% if active_page == 'ai_notice_board' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-bullhorn me-2"></i><span>Notice Board</span></a></li>
-                            <li><a href="/portal/system_admin" class="py-1 px-2 {% if active_page == 'system_admin' %}active{% endif %}" style="font-size: 0.82rem;"><i class="fa-solid fa-heart-pulse me-2"></i><span>System Health</span></a></li>
                         </ul>
                     </div>
                 </div>
