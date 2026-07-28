@@ -51,7 +51,7 @@ def inject_user_settings():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if 'user_id' in session:
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('select_workspace'))
         
     if request.method == 'POST':
         username_or_email = request.form.get('username_or_email')
@@ -62,8 +62,9 @@ def login():
             session['user_id'] = user['id']
             session['username'] = user['username']
             session['email'] = user['email']
-            flash("Welcome back, logged in successfully!", "success")
-            return redirect(url_for('dashboard'))
+            session.pop('workspace_category', None)
+            flash("Welcome back! Select your target category dashboard to proceed.", "success")
+            return redirect(url_for('select_workspace'))
         else:
             flash("Invalid credentials, please try again.", "danger")
             
@@ -88,8 +89,9 @@ def register():
         session['user_id'] = user_id
         session['username'] = username
         session['email'] = email
-        flash("Registration successful! Welcome to DocMind AI.", "success")
-        return redirect(url_for('dashboard'))
+        session.pop('workspace_category', None)
+        flash("Registration successful! Select your target category dashboard to proceed.", "success")
+        return redirect(url_for('select_workspace'))
     else:
         flash("Error creating account. Please try again.", "danger")
         return redirect(url_for('login'))
