@@ -1026,6 +1026,9 @@
         <main class="kinto-hero-section" id="about">
             <div class="text-center mx-auto" style="max-width: 850px; padding: 3rem 1rem;">
                 <span class="kinto-badge-sub mx-auto d-inline-block hero-animate-1">Intelligent Document Organizer &amp; Educational Assistant</span>
+                <div class="mt-2 text-secondary small font-monospace hero-animate-1" style="font-size: 0.76rem; letter-spacing: 0.02em; transition: opacity 0.3s ease; min-height: 20px;">
+                    <i class="fa-solid fa-circle-notch fa-spin text-primary me-2"></i>System Status: <span id="dynamic-activity-text">AI tutor workspace connected successfully.</span>
+                </div>
                 <h1 class="kinto-hero-title text-center mt-3 hero-animate-2" style="font-size: 3.5rem; line-height: 1.15; margin-bottom: 1.5rem;">
                     Making Academic Intelligence Accessible.
                 </h1>
@@ -1455,27 +1458,28 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const statusText = document.getElementById("dynamic-activity-text");
-            if (!statusText) return;
-            const messages = [
-                "Initializing semantic vector chunks...",
-                "Indexing B.E_CSE_Operating_Systems.pdf [Page 42]...",
-                "Mapping Anna Univ Regulation 2021 Syllabus...",
-                "Generating 3D Flashcards for Std 10 Board exam...",
-                "Debugging program memory leak pointers...",
-                "Scanning Samacheer Kalvi science booklet units...",
-                "Analyzing mock test UPSC PYQ answer sheets...",
-                "AI tutor workspace connected successfully."
-            ];
-            let idx = 0;
-            
-            setInterval(() => {
-                statusText.style.opacity = 0;
-                setTimeout(() => {
-                    statusText.innerText = messages[idx];
-                    statusText.style.opacity = 1;
-                    idx = (idx + 1) % messages.length;
-                }, 300);
-            }, 3200);
+            if (statusText) {
+                const messages = [
+                    "Initializing semantic vector chunks...",
+                    "Indexing B.E_CSE_Operating_Systems.pdf [Page 42]...",
+                    "Mapping Anna Univ Regulation 2021 Syllabus...",
+                    "Generating 3D Flashcards for Std 10 Board exam...",
+                    "Debugging program memory leak pointers...",
+                    "Scanning Samacheer Kalvi science booklet units...",
+                    "Analyzing mock test UPSC PYQ answer sheets...",
+                    "AI tutor workspace connected successfully."
+                ];
+                let idx = 0;
+                
+                setInterval(() => {
+                    statusText.style.opacity = 0;
+                    setTimeout(() => {
+                        statusText.innerText = messages[idx];
+                        statusText.style.opacity = 1;
+                        idx = (idx + 1) % messages.length;
+                    }, 300);
+                }, 3200);
+            }
 
             // Navbar scrolled blur state behavior
             const navWrapper = document.querySelector('.kinto-floating-nav-wrapper');
