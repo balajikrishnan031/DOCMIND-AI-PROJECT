@@ -117,7 +117,7 @@ def set_workspace(category_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
     
-    valid_categories = ['school', 'college', 'research', 'exams', 'skills', 'admin']
+    valid_categories = ['school', 'college', 'research', 'exams', 'skills', 'admin', 'all']
     if category_id in valid_categories:
         session['workspace_category'] = category_id
         flash(f"Workspace context switched successfully!", "success")
@@ -821,11 +821,33 @@ def study_planner_page():
 
 @app.route('/project-report')
 def project_report_page():
-    return render_template('project_report_print.html')
+    mock_doc = {
+        'id': 0,
+        'filename': 'DocMind_AI_Project_Report.pdf',
+        'file_type': 'pdf',
+        'file_size': 1048576,
+        'status': 'completed',
+        'uploaded_at': '2026-07-28 10:00:00',
+        'summary': 'DocMind AI Project Technical Specifications and Architecture Document.',
+        'keywords': ['Artificial Intelligence', 'RAG Engine', 'Vector Search', 'Flask', 'Turso DB'],
+        'highlights': ['Implemented 3D Active Recall Flashcards', 'Mapped syllabus unit boundaries']
+    }
+    return render_template('report.html', doc=mock_doc)
 
 @app.route('/internship-report')
 def internship_report_page():
-    return render_template('internship_report_print.html')
+    mock_doc = {
+        'id': 0,
+        'filename': 'DocMind_AI_Internship_Report.pdf',
+        'file_type': 'pdf',
+        'file_size': 1048576,
+        'status': 'completed',
+        'uploaded_at': '2026-07-28 10:00:00',
+        'summary': 'Full-Stack & AI Engineering Internship Training & Project Report.',
+        'keywords': ['Internship', 'Full-Stack Architecture', 'LLM Integration', 'Web Development'],
+        'highlights': ['Designed 30 Universal Academic Portals', 'Integrated Groq Llama 3.1 70B AI engine']
+    }
+    return render_template('report.html', doc=mock_doc)
 
 # ----------------- School Education Portal (Std 1 - 12) Routes -----------------
 

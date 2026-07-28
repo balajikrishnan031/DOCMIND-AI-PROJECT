@@ -6,6 +6,40 @@
 {% block content %}
 <div class="container-fluid p-0">
 
+    <!-- Category Dashboard Navigation Ribbon -->
+    <div class="p-2 bg-white rounded-4 border shadow-sm mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2 overflow-auto py-1" style="white-space: nowrap;">
+            <span class="text-secondary small fw-bold font-monospace me-2 ps-2"><i class="fa-solid fa-gauge-high me-1 text-primary"></i>CATEGORY DASHBOARDS:</span>
+            
+            <a href="/workspace/set/school" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'school' %}btn-warning text-dark{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-school me-1"></i>School Zone
+            </a>
+            <a href="/workspace/set/college" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'college' %}btn-success text-white{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-building-columns me-1"></i>College Zone
+            </a>
+            <a href="/workspace/set/research" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'research' %}btn-danger text-white{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-microscope me-1"></i>Research &amp; PG
+            </a>
+            <a href="/workspace/set/exams" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'exams' %}btn-info text-dark{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-trophy me-1"></i>Exams Prep
+            </a>
+            <a href="/workspace/set/skills" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'skills' %}btn-primary text-white{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-laptop-code me-1"></i>Skill &amp; Creator
+            </a>
+            <a href="/workspace/set/admin" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'admin' %}btn-purple text-white{% else %}btn-light text-secondary border{% endif %}" style="{% if workspace_category == 'admin' %}background: #a855f7; border-color: #a855f7;{% endif %}">
+                <i class="fa-solid fa-user-shield me-1"></i>Admin Desk
+            </a>
+            <a href="/workspace/set/all" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'all' or not workspace_category %}btn-dark text-white{% else %}btn-light text-secondary border{% endif %}">
+                <i class="fa-solid fa-border-all me-1"></i>Master Panel
+            </a>
+        </div>
+        <div class="pe-2">
+            <a href="/workspace/select" class="text-secondary small fw-bold text-decoration-none hover-text-dark">
+                <i class="fa-solid fa-up-right-from-square me-1"></i>Select Card View
+            </a>
+        </div>
+    </div>
+
     <!-- Header Banner Card (Dynamic based on selected Category) -->
     <div class="p-4 rounded-4 mb-4" style="background: var(--kinto-card-sand); border: 1px solid var(--border-kinto-sand);">
         <div class="row align-items-center">
