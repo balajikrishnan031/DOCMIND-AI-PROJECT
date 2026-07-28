@@ -12,30 +12,21 @@
             <span class="text-secondary small fw-bold font-monospace me-2 ps-2"><i class="fa-solid fa-gauge-high me-1 text-primary"></i>CATEGORY DASHBOARDS:</span>
             
             <a href="/workspace/set/school" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'school' %}btn-warning text-dark{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-school me-1"></i>School Zone
+                <i class="fa-solid fa-school me-1"></i>01. School Zone
             </a>
             <a href="/workspace/set/college" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'college' %}btn-success text-white{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-building-columns me-1"></i>College Zone
-            </a>
-            <a href="/workspace/set/research" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'research' %}btn-danger text-white{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-microscope me-1"></i>Research &amp; PG
+                <i class="fa-solid fa-laptop-code me-1"></i>02. B.E &amp; M.E Engineering
             </a>
             <a href="/workspace/set/exams" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'exams' %}btn-info text-dark{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-trophy me-1"></i>Exams Prep
-            </a>
-            <a href="/workspace/set/skills" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'skills' %}btn-primary text-white{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-laptop-code me-1"></i>Skill &amp; Creator
+                <i class="fa-solid fa-landmark me-1"></i>03. Government Exams
             </a>
             <a href="/workspace/set/admin" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'admin' %}btn-purple text-white{% else %}btn-light text-secondary border{% endif %}" style="{% if workspace_category == 'admin' %}background: #a855f7; border-color: #a855f7;{% endif %}">
-                <i class="fa-solid fa-user-shield me-1"></i>Admin Desk
-            </a>
-            <a href="/workspace/set/all" class="btn btn-sm rounded-pill px-3 fw-bold {% if workspace_category == 'all' or not workspace_category %}btn-dark text-white{% else %}btn-light text-secondary border{% endif %}">
-                <i class="fa-solid fa-border-all me-1"></i>Master Panel
+                <i class="fa-solid fa-chalkboard-user me-1"></i>04. Professor Reading Desk
             </a>
         </div>
         <div class="pe-2">
             <a href="/workspace/select" class="text-secondary small fw-bold text-decoration-none hover-text-dark">
-                <i class="fa-solid fa-up-right-from-square me-1"></i>Select Card View
+                <i class="fa-solid fa-up-right-from-square me-1"></i>Switch Category Gateway
             </a>
         </div>
     </div>
@@ -49,24 +40,17 @@
                     <h1 class="font-serif display-6 fw-bold text-dark mb-2">School Student & Parent Portal</h1>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access CBSE/State syllabus notes, solve homework step-by-step, and track study duration charts.</p>
                 {% elif workspace_category == 'college' %}
-                    <span class="badge bg-success text-white rounded-pill px-3 py-1 font-monospace small mb-2">College Zone Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Undergraduate College Workspace</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Explore engineering B.E branch guides, debug programming lab codes, and practice placements aptitudes.</p>
-                {% elif workspace_category == 'research' %}
-                    <span class="badge bg-danger text-white rounded-pill px-3 py-1 font-monospace small mb-2">Research Desk Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Postgraduate &amp; Thesis Workspace</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Extract summaries from 50+ page IEEE publications, explore patents, and chat with alumni networks.</p>
+                    <span class="badge bg-success text-white rounded-pill px-3 py-1 font-monospace small mb-2">B.E &amp; M.E Zone Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">B.E &amp; M.E Engineering Workspace</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access Anna University B.E/M.E semester subject vaults (Sem 1-8), debug lab codes, and practice placements aptitudes.</p>
                 {% elif workspace_category == 'exams' %}
-                    <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-monospace small mb-2">Exams Prep Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Aspirant Competitive Portal</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Track UPSC, TNPSC Samacheer Kalvi, and IBPS bank mock exams using custom study calendars.</p>
-                {% elif workspace_category == 'skills' %}
-                    <span class="badge bg-primary text-white rounded-pill px-3 py-1 font-monospace small mb-2">Skill Hub Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Skill Development &amp; Student Gigs</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Practice programming DSA code compilers, simulate mock HR interviews, and find remote gigs.</p>
+                    <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-monospace small mb-2">Govt Exams Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Government &amp; Competitive Exams Portal</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Track UPSC civil services, Samacheer Kalvi TNPSC state books, and IBPS bank mock exams using custom calendars.</p>
                 {% elif workspace_category == 'admin' %}
-                    <span class="badge bg-purple text-white rounded-pill px-3 py-1 font-monospace small mb-2">Admin Operations Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Faculty &amp; Administration Desk</h1>
+                    <span class="badge bg-purple text-white rounded-pill px-3 py-1 font-monospace small mb-2" style="background: #a855f7;">Professor Desk Active</span>
+                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Professor Reading &amp; Faculty Desk</h1>
+                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate automated Part A/B exam question papers, review HOD analytics, and audit NAAC compliance logs.</p>
                     <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate exam question drafts, audit compliance lists, and analyze classroom resource sheets.</p>
                 {% else %}
                     <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace small mb-2">General Overview</span>

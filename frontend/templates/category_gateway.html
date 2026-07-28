@@ -48,172 +48,89 @@
 
         .workspace-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.75rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
         }
 
-        @media (max-width: 992px) {
-            .workspace-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (max-width: 576px) {
+        @media (max-width: 768px) {
             .workspace-grid {
                 grid-template-columns: 1fr;
             }
-        }
-
-        .workspace-card {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 24px;
-            padding: 2.5rem 2rem;
-            text-align: left;
-            text-decoration: none;
-            color: inherit;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 280px;
-        }
-
-        .workspace-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
-            border-color: #0284c7;
-        }
-
-        .card-icon-wrapper {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .card-title {
-            font-size: 1.28rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 0.6rem;
-        }
-
-        .card-desc {
-            font-size: 0.88rem;
-            color: #57534e;
-            line-height: 1.6;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .card-action-arrow {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.82rem;
-            font-weight: 800;
-            margin-top: 1.25rem;
-            transition: transform 0.3s ease;
-        }
-
-        .workspace-card:hover .card-action-arrow {
-            transform: translateX(5px);
         }
     </style>
 </head>
 <body>
 
     <div class="gateway-container">
-        <h1 class="gateway-title">Choose Your Workspace</h1>
-        <p class="gateway-subtitle">Select an educational context. DocMind AI will configure the dashboard, reference catalogs, and assistant prompts specifically for your needs.</p>
+        <h1 class="gateway-title">Choose Your Category Dashboard</h1>
+        <p class="gateway-subtitle">Select your educational category context. DocMind AI will configure an isolated dashboard, reference catalog, and AI prompt workspace tailored specifically for your target domain.</p>
 
         <div class="workspace-grid">
-            <!-- 1. School Zone -->
-            <a href="/workspace/set/school" class="workspace-card">
+            <!-- 1. School Category -->
+            <a href="/workspace/set/school" class="workspace-card" style="border-top: 5px solid #f59e0b;">
                 <div>
-                    <div class="card-icon-wrapper" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
-                        <i class="fa-solid fa-school"></i>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="card-icon-wrapper mb-0" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <span class="badge bg-warning text-dark font-monospace rounded-pill px-3 py-1">CATEGORY 01</span>
                     </div>
-                    <h3 class="card-title">School Zone</h3>
-                    <p class="card-desc">Syllabus mapping, homework solvers, and progress metrics for Std 1-12 students & parents.</p>
+                    <h3 class="card-title">School Education (Std 1 - 12)</h3>
+                    <p class="card-desc">CBSE &amp; State Board syllabus mapping, step-by-step homework solvers, parent duration monitors, and NCERT formula flashcard decks.</p>
                 </div>
                 <div class="card-action-arrow" style="color: #f59e0b;">
-                    Enter School Workspace <i class="fa-solid fa-arrow-right"></i>
+                    Open School Dashboard <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </a>
 
-            <!-- 2. College Zone -->
-            <a href="/workspace/set/college" class="workspace-card">
+            <!-- 2. B.E & M.E Engineering Category -->
+            <a href="/workspace/set/college" class="workspace-card" style="border-top: 5px solid #10b981;">
                 <div>
-                    <div class="card-icon-wrapper" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
-                        <i class="fa-solid fa-building-columns"></i>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="card-icon-wrapper mb-0" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="badge bg-success text-white font-monospace rounded-pill px-3 py-1">CATEGORY 02</span>
                     </div>
-                    <h3 class="card-title">College Zone</h3>
-                    <p class="card-desc">Undergraduate engineering & science curriculum databases, lab solvers, and semesters 1-8.</p>
+                    <h3 class="card-title">B.E &amp; M.E Engineering Workspace</h3>
+                    <p class="card-desc">Anna University semester subject vaults (Semesters 1-8), C/Python lab manual code debugger, IEEE thesis RAG analyzers, and placement aptitude trainers.</p>
                 </div>
                 <div class="card-action-arrow" style="color: #10b981;">
-                    Enter College Workspace <i class="fa-solid fa-arrow-right"></i>
+                    Open Engineering Dashboard <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </a>
 
-            <!-- 3. Research & Alumni -->
-            <a href="/workspace/set/research" class="workspace-card">
+            <!-- 3. Government Exams Category -->
+            <a href="/workspace/set/exams" class="workspace-card" style="border-top: 5px solid #0ea5e9;">
                 <div>
-                    <div class="card-icon-wrapper" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
-                        <i class="fa-solid fa-microscope"></i>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="card-icon-wrapper mb-0" style="background: rgba(14, 165, 233, 0.1); color: #0ea5e9;">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <span class="badge bg-info text-dark font-monospace rounded-pill px-3 py-1">CATEGORY 03</span>
                     </div>
-                    <h3 class="card-title">Research &amp; PG</h3>
-                    <p class="card-desc">IEEE transaction papers RAG summaries, capstone project ideators, and mentorship boards.</p>
-                </div>
-                <div class="card-action-arrow" style="color: #ef4444;">
-                    Enter Research Workspace <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
-
-            <!-- 4. Competitive Exams -->
-            <a href="/workspace/set/exams" class="workspace-card">
-                <div>
-                    <div class="card-icon-wrapper" style="background: rgba(14, 165, 233, 0.1); color: #0ea5e9;">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                    <h3 class="card-title">Competitive Exams</h3>
-                    <p class="card-desc">UPSC civil services guides, Samacheer TNPSC state modules, and bank PO aptitude prep vault.</p>
+                    <h3 class="card-title">Government &amp; Competitive Exams</h3>
+                    <p class="card-desc">UPSC civil archives, Samacheer Kalvi TNPSC state books vault, SSC &amp; Bank PO aptitude prep calendars, and AI mock scorecards analyzer.</p>
                 </div>
                 <div class="card-action-arrow" style="color: #0ea5e9;">
-                    Enter Exams Workspace <i class="fa-solid fa-arrow-right"></i>
+                    Open Government Exams Dashboard <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </a>
 
-            <!-- 5. Skill & Creator Hub -->
-            <a href="/workspace/set/skills" class="workspace-card">
+            <!-- 4. Professor Reading / Faculty Desk Category -->
+            <a href="/workspace/set/admin" class="workspace-card" style="border-top: 5px solid #a855f7;">
                 <div>
-                    <div class="card-icon-wrapper" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
-                        <i class="fa-solid fa-laptop-code"></i>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="card-icon-wrapper mb-0" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <span class="badge bg-purple text-white font-monospace rounded-pill px-3 py-1" style="background: #a855f7;">CATEGORY 04</span>
                     </div>
-                    <h3 class="card-title">Skill &amp; Creator</h3>
-                    <p class="card-desc">DSA practice terminals, AI mock interview simulators, student gigs, and creator marketplace.</p>
-                </div>
-                <div class="card-action-arrow" style="color: #6366f1;">
-                    Enter Skills Workspace <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </a>
-
-            <!-- 6. Admin & Faculty -->
-            <a href="/workspace/set/admin" class="workspace-card">
-                <div>
-                    <div class="card-icon-wrapper" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <h3 class="card-title">Admin &amp; Faculty</h3>
-                    <p class="card-desc">Automated Part A/B exam generators, HOD analytical consoles, NAAC logs, and notice board bulletins.</p>
+                    <h3 class="card-title">Professor Reading &amp; Faculty Desk</h3>
+                    <p class="card-desc">Teaching desk, auto Part A/B exam paper generator, HOD department analytics, NAAC/NBA compliance auditor, and circular bulletin summarizer.</p>
                 </div>
                 <div class="card-action-arrow" style="color: #a855f7;">
-                    Enter Admin Desk <i class="fa-solid fa-arrow-right"></i>
+                    Open Professor Reading Dashboard <i class="fa-solid fa-arrow-right"></i>
                 </div>
             </a>
         </div>

@@ -183,22 +183,16 @@
                 <div class="d-flex align-items-center gap-2">
                     {% if session.get('workspace_category') == 'school' %}
                         <span style="display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">School Workspace</span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">01. School Zone</span>
                     {% elif session.get('workspace_category') == 'college' %}
                         <span style="display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">College Workspace</span>
-                    {% elif session.get('workspace_category') == 'research' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Research &amp; PG</span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">02. B.E &amp; M.E Workspace</span>
                     {% elif session.get('workspace_category') == 'exams' %}
                         <span style="display: inline-block; width: 8px; height: 8px; background: #0ea5e9; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Exams Workspace</span>
-                    {% elif session.get('workspace_category') == 'skills' %}
-                        <span style="display: inline-block; width: 8px; height: 8px; background: #6366f1; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Skills &amp; Creator</span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">03. Govt Exams Portal</span>
                     {% elif session.get('workspace_category') == 'admin' %}
                         <span style="display: inline-block; width: 8px; height: 8px; background: #a855f7; border-radius: 50%;"></span>
-                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">Admin Desk</span>
+                        <span class="fw-bold text-dark" style="font-size: 0.76rem;">04. Professor Reading Desk</span>
                     {% endif %}
                 </div>
                 <a href="/workspace/select" class="btn btn-sm btn-link p-0 text-decoration-none text-primary" style="font-size: 0.72rem; font-weight: 800; border: none; box-shadow: none;">Switch</a>
