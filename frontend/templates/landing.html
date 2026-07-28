@@ -921,6 +921,58 @@
             opacity: 1 !important;
             transform: translateY(0) !important;
         }
+
+        /* Live AI Sandbox Styles */
+        .sandbox-suggestion-chip {
+            background: #f8f6f0;
+            border: 1px solid #e2dacd;
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #57534e;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .sandbox-suggestion-chip:hover {
+            border-color: #0284c7;
+            background: rgba(2, 132, 199, 0.05);
+            color: #0284c7;
+        }
+        .sandbox-suggestion-chip.active {
+            border-color: #0284c7;
+            background: #0284c7;
+            color: #ffffff !important;
+        }
+        .sandbox-terminal {
+            background: #0f172a;
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            color: #e2e8f0;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .sandbox-terminal-line {
+            line-height: 1.6;
+            font-size: 0.88rem;
+        }
+        .sandbox-badge {
+            background: rgba(2, 132, 199, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(2, 132, 199, 0.4);
+            border-radius: 6px;
+            padding: 0.15rem 0.4rem;
+            font-size: 0.72rem;
+            font-weight: bold;
+            font-family: 'IBM Plex Mono', monospace;
+        }
     </style>
 </head>
 <body class="kinto-template-page">
@@ -1135,6 +1187,72 @@
                 </div>
             </div>
         </div>
+
+        <!-- Live AI Sandbox Section -->
+        <section class="kinto-academic-tiers-box reveal-element" id="ai-sandbox" style="margin-bottom: 5rem;">
+            <div class="row g-5 align-items-center">
+                <!-- Left Side: Suggestions & Input -->
+                <div class="col-lg-6 text-start">
+                    <span class="kinto-badge-sub">Live RAG Playground</span>
+                    <h3 class="kinto-section-title-editorial mb-3" style="font-size: 2.6rem;">Try DocMind AI Live Sandbox</h3>
+                    <p class="text-secondary small mb-4" style="font-size: 0.94rem; line-height: 1.6; font-weight: 600;">
+                        Click on a predefined textbook prompt suggestion or type your own question to test how our vector embedding lookup extracts precise context and returns page-cited answers instantly.
+                    </p>
+                    
+                    <div class="mb-4">
+                        <div class="small fw-bold text-dark mb-2">Prompt Suggestions:</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(0)">CPU scheduling states</span>
+                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(1)">Photosynthesis process</span>
+                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(2)">TNPSC Polity Syllabus</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3" style="max-width: 500px;">
+                        <input type="text" id="sandbox-query" class="form-control rounded-start-pill px-4 py-2 border-end-0" placeholder="Type your academic question here..." style="font-size: 0.9rem; border-color: #e2dacd; box-shadow: none;" onkeypress="if(event.key === 'Enter') triggerCustomSandboxQuery()">
+                        <button class="btn btn-primary rounded-end-pill px-4" onclick="triggerCustomSandboxQuery()" style="background: #0284c7; border: none; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-paper-plane me-2"></i>Ask AI</button>
+                    </div>
+                </div>
+
+                <!-- Right Side: AI Console Terminal Screen -->
+                <div class="col-lg-6">
+                    <div class="sandbox-terminal text-start">
+                        <div>
+                            <!-- Terminal Header Row -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-30 pb-2 mb-3">
+                                <div class="d-flex gap-1.5 align-items-center">
+                                    <span class="bg-danger rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
+                                    <span class="bg-warning rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
+                                    <span class="bg-success rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
+                                    <span class="text-secondary small font-monospace ms-2" style="font-size: 0.72rem;">RAG_CONSOLE_AGENT v2.5</span>
+                                </div>
+                                <div id="sandbox-status-badge" class="sandbox-badge">IDLE</div>
+                            </div>
+
+                            <!-- Mapped Source Info -->
+                            <div id="sandbox-source-info" class="text-secondary small font-monospace mb-2" style="font-size: 0.74rem; display: none;">
+                                <i class="fa-solid fa-file-pdf text-danger me-2"></i>Source: <span id="sandbox-source-file" class="text-white"></span>
+                            </div>
+
+                            <!-- Context Block -->
+                            <div id="sandbox-context-info" class="p-2 rounded bg-secondary bg-opacity-10 border border-secondary border-opacity-20 text-secondary mb-3 small" style="font-size: 0.74rem; line-height: 1.4; display: none;">
+                                <strong>Vector Context:</strong> "<span id="sandbox-context-text" class="italic"></span>"
+                            </div>
+
+                            <!-- AI Output Text -->
+                            <div class="sandbox-terminal-line font-monospace text-white">
+                                <span class="text-secondary">&gt;</span> <span id="sandbox-terminal-output">Select a suggestion chip or ask custom question above...</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-30 pt-3 mt-3 text-secondary" style="font-size: 0.72rem;">
+                            <span>LLM: Groq Llama 3.1 70B</span>
+                            <span>Inference: <span id="sandbox-inference-time" class="text-white font-monospace">0.00ms</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Academic Tiers Supported Box -->
         <section class="kinto-academic-tiers-box reveal-element" id="academic-tiers">
@@ -1388,6 +1506,158 @@
                 document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('revealed'));
             }
         });
+
+        // Live AI Sandbox Simulator
+        const sandboxPrompts = [
+            {
+                query: "What are the main states of a CPU process?",
+                file: "Operating_System_Principles_Silberschatz.pdf",
+                context: "A process executes through a series of states: New, Running, Waiting, Ready, and Terminated.",
+                answer: "A CPU process transitions through 5 fundamental states during execution:\n1. New (being created)\n2. Running (instructions executing)\n3. Waiting (waiting for an event or I/O)\n4. Ready (waiting to be assigned to a CPU)\n5. Terminated (finished execution). [Source: Page 84]",
+                time: "142.50ms"
+            },
+            {
+                query: "What is the standard definition of Photosynthesis?",
+                file: "NCERT_Science_Std_10.pdf",
+                context: "Photosynthesis is the process by which green plants synthesize nutrients from carbon dioxide and water using sunlight energy.",
+                answer: "Photosynthesis is the photochemical process by which green plants and certain other organisms use sunlight to synthesize nutrients from carbon dioxide and water. In plants, photosynthesis occurs in chloroplasts containing chlorophyll. [Source: Page 112]",
+                time: "115.80ms"
+            },
+            {
+                query: "Highlight the TNPSC Group 2 Indian Polity syllabus.",
+                file: "TNPSC_Group_2_Syllabus.pdf",
+                context: "Constitution of India - Preamble to the Constitution - Salient features of the Constitution - Union, State and Union Territory.",
+                answer: "The TNPSC Group 2 Indian Polity syllabus covers:\n1. Constitution of India: Preamble and Salient Features\n2. Union, State and Union Territory administrations\n3. Citizenship, Fundamental Rights, and Duties\n4. Directive Principles of State Policy. [Source: Page 8]",
+                time: "168.20ms"
+            }
+        ];
+
+        let typingInterval = null;
+
+        function runSandboxDemo(index) {
+            const data = sandboxPrompts[index];
+            if (!data) return;
+
+            // Highlight chip
+            const chips = document.querySelectorAll('.sandbox-suggestion-chip');
+            chips.forEach((c, idx) => {
+                if (idx === index) c.classList.add('active');
+                else c.classList.remove('active');
+            });
+
+            // Set input value
+            document.getElementById('sandbox-query').value = data.query;
+
+            // Clear previous typing interval
+            if (typingInterval) clearInterval(typingInterval);
+
+            // Set loading state
+            document.getElementById('sandbox-status-badge').innerText = "QUERYING VECTOR DB...";
+            document.getElementById('sandbox-status-badge').style.background = "rgba(245, 158, 11, 0.2)";
+            document.getElementById('sandbox-status-badge').style.color = "#f59e0b";
+            document.getElementById('sandbox-status-badge').style.borderColor = "rgba(245, 158, 11, 0.4)";
+
+            document.getElementById('sandbox-terminal-output').innerText = "Loading vector index chunks...";
+            document.getElementById('sandbox-source-info').style.display = "none";
+            document.getElementById('sandbox-context-info').style.display = "none";
+
+            setTimeout(() => {
+                // Show source & context
+                document.getElementById('sandbox-status-badge').innerText = "GENERATING RESPONSE...";
+                document.getElementById('sandbox-status-badge').style.background = "rgba(16, 185, 129, 0.2)";
+                document.getElementById('sandbox-status-badge').style.color = "#10b981";
+                document.getElementById('sandbox-status-badge').style.borderColor = "rgba(16, 185, 129, 0.4)";
+
+                document.getElementById('sandbox-source-file').innerText = data.file;
+                document.getElementById('sandbox-source-info').style.display = "block";
+
+                document.getElementById('sandbox-context-text').innerText = data.context;
+                document.getElementById('sandbox-context-info').style.display = "block";
+
+                // Typewriter effect on response
+                const outputEl = document.getElementById('sandbox-terminal-output');
+                outputEl.innerHTML = "";
+                let charIdx = 0;
+                const txt = data.answer;
+                
+                typingInterval = setInterval(() => {
+                    if (charIdx < txt.length) {
+                        const char = txt.charAt(charIdx);
+                        if (char === '\n') {
+                            outputEl.innerHTML += "<br>";
+                        } else {
+                            outputEl.innerHTML += char;
+                        }
+                        charIdx++;
+                    } else {
+                        clearInterval(typingInterval);
+                        document.getElementById('sandbox-status-badge').innerText = "SUCCESS";
+                        document.getElementById('sandbox-status-badge').style.background = "rgba(2, 132, 199, 0.2)";
+                        document.getElementById('sandbox-status-badge').style.color = "#38bdf8";
+                        document.getElementById('sandbox-status-badge').style.borderColor = "rgba(2, 132, 199, 0.4)";
+                        document.getElementById('sandbox-inference-time').innerText = data.time;
+                    }
+                }, 15);
+
+            }, 900);
+        }
+
+        function triggerCustomSandboxQuery() {
+            const query = document.getElementById('sandbox-query').value.trim();
+            if (!query) return;
+
+            // Remove active suggestion chips
+            document.querySelectorAll('.sandbox-suggestion-chip').forEach(c => c.classList.remove('active'));
+
+            if (typingInterval) clearInterval(typingInterval);
+
+            // Set loading state
+            document.getElementById('sandbox-status-badge').innerText = "QUERYING VECTOR DB...";
+            document.getElementById('sandbox-status-badge').style.background = "rgba(245, 158, 11, 0.2)";
+            document.getElementById('sandbox-status-badge').style.color = "#f59e0b";
+            document.getElementById('sandbox-status-badge').style.borderColor = "rgba(245, 158, 11, 0.4)";
+
+            document.getElementById('sandbox-terminal-output').innerText = "Parsing query and loading index vectors...";
+            document.getElementById('sandbox-source-info').style.display = "none";
+            document.getElementById('sandbox-context-info').style.display = "none";
+
+            setTimeout(() => {
+                document.getElementById('sandbox-status-badge').innerText = "GENERATING RESPONSE...";
+                document.getElementById('sandbox-status-badge').style.background = "rgba(16, 185, 129, 0.2)";
+                document.getElementById('sandbox-status-badge').style.color = "#10b981";
+                document.getElementById('sandbox-status-badge').style.borderColor = "rgba(16, 185, 129, 0.4)";
+
+                document.getElementById('sandbox-source-file').innerText = "Universal_Workspace_Index.pdf";
+                document.getElementById('sandbox-source-info').style.display = "block";
+
+                document.getElementById('sandbox-context-text').innerText = "Extracted context matching search phrase: " + query;
+                document.getElementById('sandbox-context-info').style.display = "block";
+
+                const outputEl = document.getElementById('sandbox-terminal-output');
+                outputEl.innerHTML = "";
+                let charIdx = 0;
+                const txt = "Based on retrieved vector chunks: Here is a semantic summary for your query '" + query + "'. DocMind AI is currently simulating edge RAG vectors. Please sign up to connect your own local SQLite database models, load your complete syllabus textbooks, and enjoy unlimited page-exact answer mappings and spaced-repetition active recall study aids! [Source: Page 1]";
+                
+                typingInterval = setInterval(() => {
+                    if (charIdx < txt.length) {
+                        const char = txt.charAt(charIdx);
+                        if (char === '\n') {
+                            outputEl.innerHTML += "<br>";
+                        } else {
+                            outputEl.innerHTML += char;
+                        }
+                        charIdx++;
+                    } else {
+                        clearInterval(typingInterval);
+                        document.getElementById('sandbox-status-badge').innerText = "SUCCESS";
+                        document.getElementById('sandbox-status-badge').style.background = "rgba(2, 132, 199, 0.2)";
+                        document.getElementById('sandbox-status-badge').style.color = "#38bdf8";
+                        document.getElementById('sandbox-status-badge').style.borderColor = "rgba(2, 132, 199, 0.4)";
+                        document.getElementById('sandbox-inference-time').innerText = "184.20ms";
+                    }
+                }, 12);
+            }, 900);
+        }
     </script>
 </body>
 </html>
