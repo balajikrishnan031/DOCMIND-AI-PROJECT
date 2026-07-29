@@ -913,13 +913,40 @@ h1.display-6, .cursive-h1 {
 }
 
 /* Scroll Reveal and Dynamic Entrance Motion Styles */
+.inview-rise {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inview-rise.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.clip-reveal {
+    overflow: hidden;
+    padding-bottom: 0.14em;
+}
+
+.clip-reveal > * {
+    opacity: 0;
+    transform: translateY(115%);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clip-reveal.is-revealed > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .kinto-glass-card, .list-group-item, .kinto-portal-hero, .ai-result-panel {
     opacity: 0;
     transform: translateY(25px);
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.kinto-glass-card.in-view, .list-group-item.in-view, .kinto-portal-hero.in-view, .ai-result-panel.in-view {
+.kinto-glass-card.in-view, .list-group-item.in-view, .kinto-portal-hero.in-view, .ai-result-panel.in-view, .kinto-glass-card.is-revealed {
     opacity: 1;
     transform: translateY(0);
 }

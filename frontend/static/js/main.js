@@ -1,17 +1,56 @@
-// DocMind AI - Custom Javascript & Micro-Interactions
+// DocMind AI - Premium Editorial Micro-Interactions & Spring Motion Engine
+
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("DocMind AI UI Engine initialized successfully.");
-    
-    // Auto-dismiss Toast notifications after 4 seconds
-    const toastElList = document.querySelectorAll('.toast');
-    [...toastElList].forEach(toastEl => {
-        setTimeout(() => {
-            const bsToast = bootstrap.Toast.getInstance(toastEl) || new bootstrap.Toast(toastEl);
-            bsToast.hide();
-        }, 4000);
+    console.log("DocMind AI Modern Academic Motion Engine Active.");
+
+    // 1. Adaptive Rem Grid Scaler (Scales up above 1920px, responsive below 1920px)
+    function handleAdaptiveScaling() {
+        const FONT_BASE = 16;
+        const BASE_W = 1920;
+        const COEF = 0.6666;
+        const width = window.innerWidth;
+        const html = document.documentElement;
+
+        if (width > BASE_W) {
+            const reduction = ((BASE_W - width) / BASE_W) * 100 * COEF;
+            const size = FONT_BASE - (FONT_BASE * reduction) / 100;
+            html.style.fontSize = size + "px";
+        } else {
+            html.style.removeProperty("font-size");
+        }
+    }
+    handleAdaptiveScaling();
+    window.addEventListener('resize', handleAdaptiveScaling);
+
+    // 2. In-View IntersectionObserver Reveal Engine (Clip-Mask & Fade-Rise)
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
     });
 
-    // Smooth Scroll for Navigation Anchor Links
+    document.querySelectorAll('.inview-rise, .clip-reveal, .animate-fade-in-up, .glass-card-base, .kinto-glass-card').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // 3. Hover Micro-Interaction Spring Effects for Cards and Action Buttons
+    document.querySelectorAll('.hover-spring, .btn-primary, .kinto-portal-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            el.style.transform = 'translateY(-4px) scale(1.01)';
+            el.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        });
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // 4. Smooth Anchor Link Scrolling
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -19,45 +58,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     e.preventDefault();
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
         });
     });
-
-    // Landing Page FAQ Accordion Toggles
-    const faqItems = document.querySelectorAll('.faq-accordion-header');
-    faqItems.forEach(header => {
-        header.addEventListener('click', () => {
-            const parent = header.parentElement;
-            parent.classList.toggle('active');
-        });
-    });
-
-    // 1. Intersection Observer Scroll Reveal Animation Engine
-    const scrollObserverOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, scrollObserverOptions);
-
-    document.querySelectorAll('.animate-fade-in-up, .glass-card-base, .glass-panel, .kinto-glass-card, .list-group-item, .kinto-portal-hero, .ai-result-panel').forEach(el => {
-        scrollObserver.observe(el);
-    });
-
-    // 2. Interactive Cursor Particle Glow Follower
-    const cursorGlow = document.createElement('div');
+});
     cursorGlow.className = 'cursor-particle-glow';
     cursorGlow.style.cssText = `
         position: fixed;
