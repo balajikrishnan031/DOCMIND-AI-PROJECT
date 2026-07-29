@@ -52,23 +52,9 @@
             left: -100px;
         }
 
-        .orb-2 {
-            width: 480px;
-            height: 480px;
-            background: rgba(16, 185, 129, 0.22);
-            bottom: -150px;
-            right: -120px;
-            animation-delay: -5s;
-        }
-
-        .orb-3 {
-            width: 380px;
-            height: 380px;
-            background: rgba(168, 85, 247, 0.2);
-            top: 35%;
-            left: 20%;
-            animation-delay: -9s;
-        }
+        .orb-1 { top: -10%; left: -10%; width: 40vw; height: 40vw; background: rgba(6, 78, 59, 0.2); animation-delay: 0s; }
+        .orb-2 { bottom: -10%; right: -10%; width: 35vw; height: 35vw; background: rgba(241, 225, 195, 0.4); animation-delay: -5s; }
+        .orb-3 { top: 40%; left: 30%; width: 30vw; height: 30vw; background: rgba(6, 78, 59, 0.25); animation-delay: -10s; }
 
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
@@ -158,15 +144,14 @@
             transition: height 0.3s ease;
         }
 
-        .card-school::before { background: #f59e0b; }
-        .card-engineering::before { background: #10b981; }
-        .card-exams::before { background: #0ea5e9; }
-        .card-professor::before { background: #a855f7; }
+        .card-school::before, .card-engineering::before, .card-exams::before, .card-professor::before { 
+            background: #064e3b; 
+        }
 
         .workspace-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.09);
-            border-color: rgba(2, 132, 199, 0.3);
+            box-shadow: 0 25px 50px rgba(6, 78, 59, 0.12);
+            border-color: #064e3b;
         }
 
         .workspace-card:hover::before {
@@ -226,44 +211,18 @@
             text-align: center;
         }
 
-        .btn-action-school {
-            background: rgba(245, 158, 11, 0.1);
-            color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.25);
-        }
-        .workspace-card:hover .btn-action-school {
-            background: #f59e0b;
+        .btn-action-school, .btn-action-engineering, .btn-action-exams, .btn-action-professor {
+            background: #064e3b;
             color: #ffffff;
+            border: 1px solid #064e3b;
         }
-
-        .btn-action-engineering {
-            background: rgba(16, 185, 129, 0.1);
-            color: #059669;
-            border: 1px solid rgba(16, 185, 129, 0.25);
-        }
-        .workspace-card:hover .btn-action-engineering {
-            background: #10b981;
-            color: #ffffff;
-        }
-
-        .btn-action-exams {
-            background: rgba(14, 165, 233, 0.1);
-            color: #0284c7;
-            border: 1px solid rgba(14, 165, 233, 0.25);
-        }
-        .workspace-card:hover .btn-action-exams {
-            background: #0ea5e9;
-            color: #ffffff;
-        }
-
-        .btn-action-professor {
-            background: rgba(168, 85, 247, 0.1);
-            color: #7e22ce;
-            border: 1px solid rgba(168, 85, 247, 0.25);
-        }
+        .workspace-card:hover .btn-action-school,
+        .workspace-card:hover .btn-action-engineering,
+        .workspace-card:hover .btn-action-exams,
         .workspace-card:hover .btn-action-professor {
-            background: #a855f7;
-            color: #ffffff;
+            background: #022c22;
+            color: #f8e7c9;
+            border-color: #022c22;
         }
 
         .card-action-btn i {
@@ -287,16 +246,16 @@
         <p class="gateway-subtitle">Select your educational category context. DocMind AI will configure an isolated dashboard, reference catalog, and AI prompt workspace tailored specifically for your target domain.</p>
 
         <div class="workspace-grid">
-            <!-- 1. School Category -->
+            <!-- 1. School Education Category -->
             <a href="/workspace/set/school" class="workspace-card card-school">
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
+                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
                             <i class="fa-solid fa-school"></i>
                         </div>
-                        <span class="badge bg-warning text-dark font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 01</span>
+                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 01</span>
                     </div>
-                    <h3 class="card-title">School Education (Std 1 - 12)</h3>
+                    <h3 class="card-title">School Education (Std 1 – 12)</h3>
                     <p class="card-desc">Comprehensive CBSE and State Board curriculum portal featuring step-by-step math homework solvers, NCERT formula flashcards, primary school activity modules, and parent duration monitors.</p>
                 </div>
                 <div class="card-action-btn-wrapper">
@@ -311,13 +270,13 @@
             <a href="/workspace/set/college" class="workspace-card card-engineering">
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
+                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
                             <i class="fa-solid fa-laptop-code"></i>
                         </div>
-                        <span class="badge bg-success text-white font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 02</span>
+                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 02</span>
                     </div>
                     <h3 class="card-title">B.E &amp; M.E Engineering Workspace</h3>
-                    <p class="card-desc">Anna University semester subject vaults (Semesters 1-8), C/Python lab manual code debuggers, IEEE thesis RAG literature analyzers, project ideators, and placement aptitude trainers.</p>
+                    <p class="card-desc">Anna University semester subject vaults (Semesters 1–8), C/Python lab manual code debuggers, IEEE thesis RAG literature analyzers, project ideators, and placement aptitude trainers.</p>
                 </div>
                 <div class="card-action-btn-wrapper">
                     <div class="card-action-btn btn-action-engineering">
@@ -331,10 +290,10 @@
             <a href="/workspace/set/exams" class="workspace-card card-exams">
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: rgba(14, 165, 233, 0.12); color: #0ea5e9;">
+                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
                             <i class="fa-solid fa-landmark"></i>
                         </div>
-                        <span class="badge bg-info text-dark font-monospace rounded-pill px-3 py-1 fw-bold" style="font-size: 0.72rem;">CATEGORY 03</span>
+                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 03</span>
                     </div>
                     <h3 class="card-title">Government &amp; Competitive Exams</h3>
                     <p class="card-desc">UPSC Civil Services archives, Samacheer Kalvi TNPSC state book vaults, SSC and Bank PO quantitative aptitude calendars, and AI mock scorecard performance analytics.</p>
@@ -351,10 +310,10 @@
             <a href="/workspace/set/admin" class="workspace-card card-professor">
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: rgba(168, 85, 247, 0.12); color: #a855f7;">
+                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
                             <i class="fa-solid fa-chalkboard-user"></i>
                         </div>
-                        <span class="badge text-white font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #a855f7; font-size: 0.72rem;">CATEGORY 04</span>
+                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 04</span>
                     </div>
                     <h3 class="card-title">Professor Reading &amp; Faculty Desk</h3>
                     <p class="card-desc">Teaching desk suite, automated Part A/B exam question paper generators, HOD department metrics, NAAC/NBA accreditation auditors, and circular bulletin summarizers.</p>

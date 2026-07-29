@@ -24,6 +24,8 @@ app = Flask(
     static_folder=os.path.abspath(os.path.join(Config.BASE_DIR, '..', 'frontend', 'static'))
 )
 app.config.from_object(Config)
+app.config['TEMPLATES_AUTO_RELOAD'] = True
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
 # Register Database hooks
 db.init_app(app)

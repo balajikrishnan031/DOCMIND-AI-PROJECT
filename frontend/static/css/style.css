@@ -999,23 +999,76 @@ h1.display-6, .cursive-h1 {
 
 /* Global Font Overrides - Small Words to Inter, Numbers to Space Grotesk */
 body, p, span, li, a, td, th, div, label, input, select, textarea {
-    font-family: 'AppNumbersFont', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'AppNumbersFont', 'Hanken Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Headings use Playfair Display/Outfit for letters, but AppNumbersFont for digits */
+/* Headings use Source Serif 4/Playfair Display for letters, but AppNumbersFont for digits */
 h1, h2, h3, h4, h5, h6, .display-6, .kinto-hero-title, .gateway-title {
-    font-family: 'AppNumbersFont', 'Playfair Display', 'Outfit', serif !important;
+    font-family: 'AppNumbersFont', 'Source Serif 4', 'Playfair Display', serif !important;
 }
 
 /* Premium animated logo styles */
 @keyframes logo-pulse {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.2)); }
-    50% { transform: scale(1.06) rotate(3deg); filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.5)); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(6, 78, 59, 0.2)); }
+    50% { transform: scale(1.06) rotate(3deg); filter: drop-shadow(0 0 8px rgba(6, 78, 59, 0.4)); }
 }
 
 .animate-logo-pulse {
     animation: logo-pulse 4s infinite ease-in-out;
     transform-origin: center;
     transition: all 0.3s ease;
+}
+
+/* 100% Unified Emerald Ink (#064e3b) & Champagne (#f8e7c9) Global Overrides */
+.btn-primary, .bg-primary, .btn-primary-custom, #kinto-right-chatbot-btn, .btn-dark {
+    background-color: #064e3b !important;
+    border-color: #064e3b !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover, .btn-primary-custom:hover, #kinto-right-chatbot-btn:hover, .btn-dark:hover {
+    background-color: #022c22 !important;
+    border-color: #022c22 !important;
+    color: #f8e7c9 !important;
+}
+
+.btn-outline-dark, .btn-outline-primary {
+    border-color: #064e3b !important;
+    color: #064e3b !important;
+}
+
+.btn-outline-dark:hover, .btn-outline-primary:hover {
+    background-color: #064e3b !important;
+    color: #f8e7c9 !important;
+}
+
+.text-primary, .text-info, .text-cyan, .text-purple, .text-warning, .text-success {
+    color: #064e3b !important;
+}
+
+.bg-primary-subtle, .bg-info-subtle, .bg-purple-subtle, .bg-light {
+    background-color: #f8e7c9 !important;
+    color: #064e3b !important;
+}
+
+.badge-primary, .badge-info, .bg-info, .bg-purple, .bg-warning, .bg-success {
+    background-color: #064e3b !important;
+    color: #ffffff !important;
+}
+
+.kinto-app-sidebar a.active {
+    background: #f8e7c9 !important;
+    color: #064e3b !important;
+    font-weight: 700 !important;
+}
+
+.kinto-app-sidebar a.active i {
+    color: #064e3b !important;
+}
+
+.kinto-glass-card:hover {
+    transform: translateY(-5px) scale(1.01) !important;
+    box-shadow: 0 16px 40px rgba(6, 78, 59, 0.12) !important;
+    border-color: #064e3b !important;
 }
 
