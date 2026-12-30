@@ -1,120 +1,112 @@
 {% extends 'base.html' %}
 
 {% block title %}Profile & Settings — DocMind AI{% endblock %}
+{% block header_title %}Settings{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4" style="max-width: 950px; margin-left: 0;">
-    <div class="row mb-4">
-        <div class="col-12">
-            <span class="text-uppercase text-muted font-monospace small fw-bold tracking-wide">SYSTEM PREFERENCES</span>
-            <h1 class="font-serif display-5 fw-bold text-dark mb-2">Profile & AI Configurations</h1>
-            <p class="text-secondary">Manage academic credentials, toggle themes, and configure your preferred Groq or Gemini AI provider.</p>
-        </div>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">System Preferences</div>
+        <h1 class="dm-page-title">Profile &amp; Settings</h1>
+        <p class="dm-page-sub">Manage your account info, configure your preferred LLM provider, and adjust interface preferences.</p>
     </div>
+</div>
 
-    <div class="row g-4">
-        <div class="col-12">
-            <div class="p-4 rounded-4 bg-white border shadow-sm">
-                <form action="{{ url_for('profile_page') }}" method="POST">
-                    
-                    <!-- Account Details -->
-                    <div class="mb-5">
-                        <h4 class="font-serif fw-bold text-dark border-bottom pb-3 mb-4"><i class="fa-solid fa-user me-2 text-primary"></i>Account Details</h4>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label text-secondary small fw-bold">Username</label>
-                                <input type="text" class="form-control form-control-kinto" value="{{ session.get('username') }}" disabled>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label text-secondary small fw-bold">Email Address</label>
-                                <input type="email" class="form-control form-control-kinto" value="{{ session.get('email') }}" disabled>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AI Processing Engine -->
-                    <div class="mb-5">
-                        <h4 class="font-serif fw-bold text-dark border-bottom pb-3 mb-4"><i class="fa-solid fa-microchip me-2 text-info"></i>AI Processing Engine</h4>
-                        <p class="text-secondary small mb-4">Select which LLM provider will synthesize answers for natural language Q&A and document summaries.</p>
-                        
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <label class="form-label text-secondary small fw-bold">LLM Provider</label>
-                                <select name="api_provider" id="api_provider" class="form-select form-control-kinto">
-                                    <option value="groq" {% if settings.api_provider == 'groq' %}selected{% endif %}>Groq API (Llama 3.1 70B - Lightning Fast Q&A)</option>
-                                    <option value="local" {% if settings.api_provider == 'local' %}selected{% endif %}>Local CPU Fallback (Extractive AI - No Key Needed)</option>
-                                    <option value="gemini" {% if settings.api_provider == 'gemini' %}selected{% endif %}>Google Gemini API (Generative Q&A)</option>
-                                    <option value="openai" {% if settings.api_provider == 'openai' %}selected{% endif %}>OpenAI GPT-4o API (Generative Q&A)</option>
-                                    <option value="ollama" {% if settings.api_provider == 'ollama' %}selected{% endif %}>Ollama Local Server (Generative Q&A)</option>
-                                </select>
-                            </div>
-                            
-                            <div class="col-md-6" id="api_key_group">
-                                <label class="form-label text-secondary small fw-bold" id="key_label">API Key / Endpoint URL</label>
-                                <input type="password" name="api_key" id="api_key" class="form-control form-control-kinto" value="{{ settings.api_key }}" placeholder="Paste API key here">
-                                <div class="form-text text-muted small mt-1" id="key_help">Settings encrypt API keys securely.</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Preferences Section -->
-                    <div class="mb-4">
-                        <h4 class="font-serif fw-bold text-dark border-bottom pb-3 mb-4"><i class="fa-solid fa-sliders me-2 text-purple"></i>Visual & Academic Preferences</h4>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label class="form-label text-secondary small fw-bold">App Theme</label>
-                                <select name="theme" class="form-select form-control-kinto">
-                                    <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Kinto Warm Sand Mode (Default)</option>
-                                    <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>Cyber Dark Mode</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="text-end border-top pt-4 mt-4">
-                        <button type="submit" class="btn btn-dark px-4 py-2 font-weight-bold rounded-3">
-                            Save System Settings <i class="fa-solid fa-save ms-2"></i>
-                        </button>
-                    </div>
-                </form>
+<div class="dm-card" style="max-width: 820px;">
+    <form action="{{ url_for('profile_page') }}" method="POST">
+        <!-- Account -->
+        <div class="mb-4 pb-4 border-bottom" style="border-color: var(--dm-border) !important;">
+            <h2 class="dm-card-title mb-3">Account Details</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="dm-label">Username</label>
+                    <input type="text" class="dm-input" value="{{ session.get('username') }}" disabled>
+                </div>
+                <div class="col-md-6">
+                    <label class="dm-label">Email Address</label>
+                    <input type="email" class="dm-input" value="{{ session.get('email') }}" disabled>
+                </div>
             </div>
         </div>
-    </div>
+
+        <!-- AI Engine -->
+        <div class="mb-4 pb-4 border-bottom" style="border-color: var(--dm-border) !important;">
+            <h2 class="dm-card-title mb-1">AI Processing Engine</h2>
+            <p class="small mb-3" style="color: var(--dm-text-secondary);">Choose which provider powers natural language Q&amp;A and summarization.</p>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="dm-label" for="api_provider">LLM Provider</label>
+                    <select name="api_provider" id="api_provider" class="dm-select">
+                        <option value="groq" {% if settings.api_provider == 'groq' %}selected{% endif %}>Groq (Llama 3.1 70B)</option>
+                        <option value="local" {% if settings.api_provider == 'local' %}selected{% endif %}>Local CPU Fallback (No Key Needed)</option>
+                        <option value="gemini" {% if settings.api_provider == 'gemini' %}selected{% endif %}>Google Gemini API</option>
+                        <option value="openai" {% if settings.api_provider == 'openai' %}selected{% endif %}>OpenAI GPT-4o</option>
+                        <option value="ollama" {% if settings.api_provider == 'ollama' %}selected{% endif %}>Ollama Local Server</option>
+                    </select>
+                </div>
+                <div class="col-md-6" id="api_key_group">
+                    <label class="dm-label" for="api_key" id="key_label">API Key / Endpoint URL</label>
+                    <input type="password" name="api_key" id="api_key" class="dm-input" value="{{ settings.api_key or '' }}" placeholder="Paste API key">
+                    <div class="small mt-1" id="key_help" style="color: var(--dm-text-muted); font-size: 0.74rem;">Stored in your local SQLite settings table.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theme -->
+        <div class="mb-4">
+            <h2 class="dm-card-title mb-3">Visual Preferences</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="dm-label" for="theme">Interface Theme</label>
+                    <select name="theme" id="theme" class="dm-select">
+                        <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Emerald &amp; Cream (Default)</option>
+                        <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>High-Contrast Focus</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 pt-3 border-top" style="border-color: var(--dm-border) !important;">
+            <a href="{{ url_for('dashboard') }}" class="dm-btn dm-btn-secondary">Cancel</a>
+            <button type="submit" class="dm-btn dm-btn-primary">
+                <i class="fa-solid fa-check"></i>Save Settings
+            </button>
+        </div>
+    </form>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const providerSelect = document.getElementById('api_provider');
-        const keyGroup = document.getElementById('api_key_group');
-        const keyLabel = document.getElementById('key_label');
-        const keyInput = document.getElementById('api_key');
-        const keyHelp = document.getElementById('key_help');
+document.addEventListener('DOMContentLoaded', () => {
+    const providerSelect = document.getElementById('api_provider');
+    const keyGroup = document.getElementById('api_key_group');
+    const keyLabel = document.getElementById('key_label');
+    const keyInput = document.getElementById('api_key');
+    const keyHelp = document.getElementById('key_help');
 
-        function toggleFields() {
-            const provider = providerSelect.value;
-            if (provider === 'local') {
-                keyGroup.style.display = 'none';
-                keyInput.required = false;
-            } else if (provider === 'ollama') {
-                keyGroup.style.display = 'block';
-                keyLabel.textContent = 'Ollama Endpoint Base URL';
-                keyInput.placeholder = 'http://localhost:11434';
-                keyHelp.textContent = 'Enter base URL where your local Ollama server is running.';
-                keyInput.required = true;
-            } else {
-                keyGroup.style.display = 'block';
-                keyLabel.textContent = `${provider.toUpperCase()} API Key`;
-                keyInput.placeholder = `Paste your ${provider.toUpperCase()} API Key`;
-                keyHelp.textContent = 'API keys are stored securely in local SQLite / Turso database.';
-                keyInput.required = true;
-            }
+    function toggleFields() {
+        const p = providerSelect.value;
+        if (p === 'local') {
+            keyGroup.style.display = 'none';
+            keyInput.required = false;
+        } else if (p === 'ollama') {
+            keyGroup.style.display = 'block';
+            keyLabel.textContent = 'Ollama Base URL';
+            keyInput.placeholder = 'http://localhost:11434';
+            keyHelp.textContent = 'Local endpoint where Ollama is running.';
+            keyInput.required = true;
+        } else {
+            keyGroup.style.display = 'block';
+            keyLabel.textContent = `${p.toUpperCase()} API Key`;
+            keyInput.placeholder = `Paste your ${p.toUpperCase()} API key`;
+            keyHelp.textContent = 'Stored in your local SQLite settings table.';
+            keyInput.required = true;
         }
+    }
 
-        providerSelect.addEventListener('change', toggleFields);
-        toggleFields();
-    });
+    providerSelect.addEventListener('change', toggleFields);
+    toggleFields();
+});
 </script>
 {% endblock %}

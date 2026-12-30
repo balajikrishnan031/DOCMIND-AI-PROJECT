@@ -1,88 +1,98 @@
 {% extends 'base.html' %}
 
-{% block title %}Upload Documents - DocMind AI{% endblock %}
+{% block title %}Upload Documents — DocMind AI{% endblock %}
+{% block header_title %}Upload Documents{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4" style="max-width: 900px; margin-left: 0;">
-    <div class="row mb-5">
-        <div class="col-12">
-            <h1 class="display-6 text-white mb-2 font-weight-bold">Knowledge Ingestion Center</h1>
-            <p class="text-secondary">Drag and drop PDFs or DOCX files here to index them into your semantic knowledge base.</p>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">Ingestion Pipeline</div>
+        <h1 class="dm-page-title">Upload Documents</h1>
+        <p class="dm-page-sub">Add PDF, DOCX, or TXT study materials to extract text chunks, build vector embeddings, and generate AI insights.</p>
+    </div>
+    <a href="{{ url_for('library_page') }}" class="dm-btn dm-btn-secondary">
+        <i class="fa-solid fa-folder-open"></i>My Library
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="dm-card">
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="dm-label" for="targetGrade">Target Academic Level</label>
+                    <select id="targetGrade" class="dm-select">
+                        <option value="Primary (1st-5th)">Primary (1st to 5th Standard)</option>
+                        <option value="Secondary (6th-10th)">Secondary (6th to 10th Standard)</option>
+                        <option value="Higher Secondary (11th-12th)">Higher Secondary (11th &amp; 12th Standard)</option>
+                        <option value="College" selected>College &amp; Higher Education</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="dm-label" for="targetRole">Target Role Access</label>
+                    <select id="targetRole" class="dm-select">
+                        <option value="Student" selected>Student</option>
+                        <option value="Staff">Staff / Teacher</option>
+                        <option value="Professor">Professor</option>
+                        <option value="HOD">HOD (Head of Dept.)</option>
+                        <option value="Dean">Dean / Admin</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="dropzone" class="dm-dropzone" onclick="document.getElementById('fileInput').click()">
+                <div class="dm-empty-icon mb-3"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3 class="dm-serif mb-1" style="font-size: 1.35rem;">Drop your document here</h3>
+                <p class="small mb-3" style="color: var(--dm-text-secondary);">Supports <strong>PDF, DOCX, TXT</strong> · Maximum size 32 MB</p>
+                <button type="button" class="dm-btn dm-btn-primary" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+                    Browse Files
+                </button>
+                <input type="file" id="fileInput" class="d-none" accept=".pdf,.docx,.txt">
+            </div>
+
+            <!-- Processing Panel -->
+            <div id="processingPanel" class="p-4 rounded-3" style="display: none; background: var(--dm-cream); border: 1px solid var(--dm-border);">
+                <div class="d-flex align-items-center justify-content-between mb-3 gap-2 flex-wrap">
+                    <h4 class="dm-serif mb-0" style="font-size: 1.15rem;">
+                        <i class="fa-solid fa-circle-notch fa-spin me-2" style="color: var(--dm-emerald);"></i>
+                        Processing: <span id="fileNameDisplay" class="dm-mono" style="font-size: 0.9rem;">document.pdf</span>
+                    </h4>
+                </div>
+
+                <div class="dm-progress mb-4" style="height: 8px;">
+                    <div id="progressBar" class="dm-progress-bar" role="progressbar" style="width: 0%;"></div>
+                </div>
+
+                <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-white rounded-2 border" style="border-color: var(--dm-border) !important;" id="step-upload">
+                        <span class="small"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Uploading raw file to storage</span>
+                        <span class="dm-badge dm-badge-neutral status-val">0%</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-white rounded-2 border" style="border-color: var(--dm-border) !important;" id="step-extract">
+                        <span class="small"><i class="fa-regular fa-circle me-2"></i>Extracting pages &amp; chunking text</span>
+                        <span class="dm-badge dm-badge-neutral status-val">Pending</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-white rounded-2 border" style="border-color: var(--dm-border) !important;" id="step-embed">
+                        <span class="small"><i class="fa-regular fa-circle me-2"></i>Computing semantic vector embeddings</span>
+                        <span class="dm-badge dm-badge-neutral status-val">Pending</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between p-2 px-3 bg-white rounded-2 border" style="border-color: var(--dm-border) !important;" id="step-features">
+                        <span class="small"><i class="fa-regular fa-circle me-2"></i>Generating summaries, keywords &amp; highlights</span>
+                        <span class="dm-badge dm-badge-neutral status-val">Pending</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-12">
-            <!-- Drag and Drop Area -->
-            <div class="glass-panel p-5 text-center" style="position: relative;">
-                
-                <!-- Target Metadata Fields -->
-                <div class="row mb-5 text-start g-3">
-                    <div class="col-md-6">
-                        <label class="form-label text-secondary small font-weight-bold"><i class="fa-solid fa-graduation-cap text-cyan me-1"></i>Target Grade Level</label>
-                        <select id="targetGrade" class="form-select form-control-custom">
-                            <option value="Primary (1st-5th)">Primary (1st to 5th Standard)</option>
-                            <option value="Secondary (6th-10th)">Secondary (6th to 10th Standard)</option>
-                            <option value="Higher Secondary (11th-12th)">Higher Secondary (11th & 12th Standard)</option>
-                            <option value="College" selected>College & Higher Education</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label text-secondary small font-weight-bold"><i class="fa-solid fa-user-shield text-primary me-1"></i>Target Role Access</label>
-                        <select id="targetRole" class="form-select form-control-custom">
-                            <option value="Student" selected>Student</option>
-                            <option value="Staff">Staff / Teacher</option>
-                            <option value="Professor">Professor</option>
-                            <option value="HOD">HOD (Head of Dept.)</option>
-                            <option value="Dean">Dean / Admin</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="dropzone" class="dropzone-container">
-                    <div class="dropzone-icon">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <h4 class="text-white mb-2 font-weight-semibold">Drag & Drop Document</h4>
-                    <p class="text-secondary mb-3 small">Supported formats: <strong>PDF, DOCX, TXT</strong> (Max 32MB)</p>
-                    <button type="button" class="btn btn-primary-custom" onclick="document.getElementById('fileInput').click()">
-                        Browse Files
-                    </button>
-                    <input type="file" id="fileInput" class="d-none" accept=".pdf,.docx,.txt">
-                </div>
-
-                <!-- Processing States Panel (Hidden initially) -->
-                <div id="processingPanel" class="mt-4 p-4 border-glass-glow rounded text-start" style="display: none;">
-                    <h5 class="text-white mb-3 d-flex align-items-center">
-                        <i class="fa-solid fa-gear fa-spin text-primary me-2"></i>
-                        Ingestion In Progress: <span id="fileNameDisplay" class="ms-1 text-cyan font-weight-semibold">document.pdf</span>
-                    </h5>
-                    
-                    <!-- Progress Bar -->
-                    <div class="progress mb-4" style="height: 6px; background: rgba(255,255,255,0.05);">
-                        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%; background: var(--primary-gradient);" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    
-                    <!-- Progress Checklists -->
-                    <div class="d-flex flex-column gap-3">
-                        <div class="d-flex align-items-center justify-content-between" id="step-upload">
-                            <span class="text-secondary"><i class="fa-solid fa-circle-notch fa-spin me-2 text-muted"></i>Uploading raw file to storage...</span>
-                            <span class="badge bg-dark text-secondary status-val">0%</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between text-muted" id="step-extract">
-                            <span><i class="fa-solid fa-circle me-2 text-muted"></i>Parsing structure and text extraction...</span>
-                            <span class="badge bg-dark text-secondary status-val">Pending</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between text-muted" id="step-embed">
-                            <span><i class="fa-solid fa-circle me-2 text-muted"></i>Vectorizing chunks & indexing embeddings...</span>
-                            <span class="badge bg-dark text-secondary status-val">Pending</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between text-muted" id="step-features">
-                            <span><i class="fa-solid fa-circle me-2 text-muted"></i>AI summarizing, keyword & insight extraction...</span>
-                            <span class="badge bg-dark text-secondary status-val">Pending</span>
-                        </div>
-                    </div>
-                </div>
+    <div class="col-lg-4">
+        <div class="dm-card h-100">
+            <h3 class="dm-card-title mb-3">What happens next</h3>
+            <div class="d-flex flex-column gap-3 small" style="color: var(--dm-text-secondary);">
+                <div class="d-flex gap-2"><span class="dm-badge dm-badge-champagne">01</span><span>Page-aware extraction preserves exact citation page numbers.</span></div>
+                <div class="d-flex gap-2"><span class="dm-badge dm-badge-champagne">02</span><span>Overlapping 700-char chunks are embedded with <code>all-MiniLM-L6-v2</code>.</span></div>
+                <div class="d-flex gap-2"><span class="dm-badge dm-badge-champagne">03</span><span>Automatic summaries, keywords, definitions, and formulas are indexed.</span></div>
+                <div class="d-flex gap-2"><span class="dm-badge dm-badge-champagne">04</span><span>Ready immediately for AI Chat, Flashcards, Quiz &amp; Mindmaps.</span></div>
             </div>
         </div>
     </div>
@@ -91,185 +101,142 @@
 
 {% block extra_js %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const dropzone = document.getElementById('dropzone');
-        const fileInput = document.getElementById('fileInput');
-        const processingPanel = document.getElementById('processingPanel');
-        const fileNameDisplay = document.getElementById('fileNameDisplay');
-        const progressBar = document.getElementById('progressBar');
-        
-        const stepUpload = document.getElementById('step-upload');
-        const stepExtract = document.getElementById('step-extract');
-        const stepEmbed = document.getElementById('step-embed');
-        const stepFeatures = document.getElementById('step-features');
+document.addEventListener('DOMContentLoaded', () => {
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const processingPanel = document.getElementById('processingPanel');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const progressBar = document.getElementById('progressBar');
 
-        // Drag events
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropzone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                dropzone.classList.add('dragover');
-            }, false);
-        });
+    const stepUpload = document.getElementById('step-upload');
+    const stepExtract = document.getElementById('step-extract');
+    const stepEmbed = document.getElementById('step-embed');
+    const stepFeatures = document.getElementById('step-features');
 
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropzone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                dropzone.classList.remove('dragover');
-            }, false);
-        });
-
-        dropzone.addEventListener('drop', (e) => {
-            const files = e.dataTransfer.files;
-            if (files.length) handleUpload(files[0]);
-        });
-
-        fileInput.addEventListener('change', () => {
-            if (fileInput.files.length) handleUpload(fileInput.files[0]);
-        });
-
-        function updateStep(element, status, text, badgeText) {
-            element.classList.remove('text-muted', 'text-white', 'text-success', 'text-danger');
-            const icon = element.querySelector('i');
-            icon.className = '';
-            
-            if (status === 'pending') {
-                element.classList.add('text-muted');
-                icon.className = 'fa-solid fa-circle me-2 text-muted';
-            } else if (status === 'active') {
-                element.classList.add('text-white');
-                icon.className = 'fa-solid fa-circle-notch fa-spin me-2 text-primary';
-            } else if (status === 'success') {
-                element.classList.add('text-success');
-                icon.className = 'fa-solid fa-circle-check me-2 text-success';
-            } else if (status === 'failed') {
-                element.classList.add('text-danger');
-                icon.className = 'fa-solid fa-circle-xmark me-2 text-danger';
-            }
-            
-            if (badgeText) {
-                element.querySelector('.status-val').innerText = badgeText;
-            }
-        }
-
-        function handleUpload(file) {
-            // Validation
-            const allowedExtensions = /(\.pdf|\.docx|\.txt)$/i;
-            if (!allowedExtensions.exec(file.name)) {
-                alert('Please upload PDF, DOCX or TXT files only.');
-                return;
-            }
-
-            // UI Setup
-            dropzone.style.display = 'none';
-            processingPanel.style.display = 'block';
-            fileNameDisplay.innerText = file.name;
-            progressBar.style.width = '0%';
-            
-            updateStep(stepUpload, 'active', null, '0%');
-            updateStep(stepExtract, 'pending', null, 'Pending');
-            updateStep(stepEmbed, 'pending', null, 'Pending');
-            updateStep(stepFeatures, 'pending', null, 'Pending');
-
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('target_grade', document.getElementById('targetGrade').value);
-            formData.append('target_role', document.getElementById('targetRole').value);
-
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/upload', true);
-
-            // Progress callback for file upload
-            xhr.upload.onprogress = (e) => {
-                if (e.lengthComputable) {
-                    const percentage = Math.round((e.loaded / e.total) * 100);
-                    progressBar.style.width = (percentage * 0.25) + '%';
-                    updateStep(stepUpload, 'active', null, percentage + '%');
-                }
-            };
-
-            xhr.onload = () => {
-                if (xhr.status === 200) {
-                    const response = JSON.parse(xhr.responseText);
-                    progressBar.style.width = '25%';
-                    updateStep(stepUpload, 'success', null, 'Completed');
-                    
-                    // Trigger the server-side indexing/processing
-                    processDocument(response.doc_id);
-                } else {
-                    const response = JSON.parse(xhr.responseText);
-                    updateStep(stepUpload, 'failed', null, 'Failed');
-                    alert(response.error || 'Upload failed.');
-                    resetUpload();
-                }
-            };
-
-            xhr.onerror = () => {
-                updateStep(stepUpload, 'failed', null, 'Failed');
-                alert('An error occurred during file upload.');
-                resetUpload();
-            };
-
-            xhr.send(formData);
-        }
-
-        function processDocument(docId) {
-            progressBar.style.width = '30%';
-            updateStep(stepExtract, 'active', null, 'Processing');
-            
-            // Call the parsing API
-            fetch(`/api/process/${docId}/extract`, { method: 'POST' })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        progressBar.style.width = '60%';
-                        updateStep(stepExtract, 'success', null, 'Completed');
-                        updateStep(stepEmbed, 'active', null, 'Processing');
-                        
-                        // Proceed to embedding & indexing
-                        return fetch(`/api/process/${docId}/embed`, { method: 'POST' });
-                    } else {
-                        throw new Error(data.error || 'Extraction failed');
-                    }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        progressBar.style.width = '80%';
-                        updateStep(stepEmbed, 'success', null, 'Completed');
-                        updateStep(stepFeatures, 'active', null, 'Processing');
-                        
-                        // Proceed to feature summaries
-                        return fetch(`/api/process/${docId}/features`, { method: 'POST' });
-                    } else {
-                        throw new Error(data.error || 'Vector indexing failed');
-                    }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        progressBar.style.width = '100%';
-                        updateStep(stepFeatures, 'success', null, 'Completed');
-                        
-                        setTimeout(() => {
-                            alert('Ingestion completed successfully! Your document is now AI Ready.');
-                            window.location.href = '/library';
-                        }, 800);
-                    } else {
-                        throw new Error(data.error || 'AI features extraction failed');
-                    }
-                })
-                .catch(err => {
-                    alert(err.message || 'An error occurred during ingestion.');
-                    resetUpload();
-                });
-        }
-
-        function resetUpload() {
-            setTimeout(() => {
-                dropzone.style.display = 'block';
-                processingPanel.style.display = 'none';
-            }, 3000);
-        }
+    ['dragenter', 'dragover'].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
     });
+    ['dragleave', 'drop'].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+    });
+    dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files.length) handleUpload(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) handleUpload(fileInput.files[0]);
+    });
+
+    function updateStep(el, status, badgeText) {
+        const icon = el.querySelector('i');
+        const badge = el.querySelector('.status-val');
+        if (status === 'pending') {
+            icon.className = 'fa-regular fa-circle me-2';
+            badge.className = 'dm-badge dm-badge-neutral status-val';
+        } else if (status === 'active') {
+            icon.className = 'fa-solid fa-circle-notch fa-spin me-2';
+            icon.style.color = 'var(--dm-emerald)';
+            badge.className = 'dm-badge dm-badge-champagne status-val';
+        } else if (status === 'success') {
+            icon.className = 'fa-solid fa-circle-check me-2';
+            icon.style.color = 'var(--dm-success)';
+            badge.className = 'dm-badge dm-badge-success status-val';
+        } else if (status === 'failed') {
+            icon.className = 'fa-solid fa-circle-xmark me-2';
+            icon.style.color = 'var(--dm-danger)';
+            badge.className = 'dm-badge dm-badge-danger status-val';
+        }
+        if (badgeText) badge.innerText = badgeText;
+    }
+
+    function handleUpload(file) {
+        if (!/(\.pdf|\.docx|\.txt)$/i.exec(file.name)) {
+            alert('Please upload PDF, DOCX, or TXT files only.');
+            return;
+        }
+        dropzone.style.display = 'none';
+        processingPanel.style.display = 'block';
+        fileNameDisplay.innerText = file.name;
+        progressBar.style.width = '0%';
+
+        updateStep(stepUpload, 'active', '0%');
+        updateStep(stepExtract, 'pending', 'Pending');
+        updateStep(stepEmbed, 'pending', 'Pending');
+        updateStep(stepFeatures, 'pending', 'Pending');
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('target_grade', document.getElementById('targetGrade').value);
+        formData.append('target_role', document.getElementById('targetRole').value);
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/upload', true);
+        xhr.upload.onprogress = (e) => {
+            if (e.lengthComputable) {
+                const pct = Math.round((e.loaded / e.total) * 100);
+                progressBar.style.width = (pct * 0.25) + '%';
+                updateStep(stepUpload, 'active', pct + '%');
+            }
+        };
+        xhr.onload = () => {
+            const res = JSON.parse(xhr.responseText || '{}');
+            if (xhr.status === 200 && res.doc_id) {
+                progressBar.style.width = '25%';
+                updateStep(stepUpload, 'success', 'Done');
+                processDocument(res.doc_id);
+            } else {
+                updateStep(stepUpload, 'failed', 'Failed');
+                alert(res.error || 'Upload failed.');
+                resetUpload();
+            }
+        };
+        xhr.onerror = () => {
+            updateStep(stepUpload, 'failed', 'Failed');
+            alert('An error occurred during file upload.');
+            resetUpload();
+        };
+        xhr.send(formData);
+    }
+
+    function processDocument(docId) {
+        progressBar.style.width = '30%';
+        updateStep(stepExtract, 'active', 'Running');
+
+        fetch(`/api/process/${docId}/extract`, { method: 'POST' })
+            .then(r => r.json())
+            .then(d => {
+                if (!d.success) throw new Error(d.error || 'Extraction failed');
+                progressBar.style.width = '58%';
+                updateStep(stepExtract, 'success', 'Done');
+                updateStep(stepEmbed, 'active', 'Running');
+                return fetch(`/api/process/${docId}/embed`, { method: 'POST' });
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (!d.success) throw new Error(d.error || 'Vector indexing failed');
+                progressBar.style.width = '82%';
+                updateStep(stepEmbed, 'success', 'Done');
+                updateStep(stepFeatures, 'active', 'Running');
+                return fetch(`/api/process/${docId}/features`, { method: 'POST' });
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (!d.success) throw new Error(d.error || 'Feature extraction failed');
+                progressBar.style.width = '100%';
+                updateStep(stepFeatures, 'success', 'Done');
+                setTimeout(() => { window.location.href = '/library'; }, 700);
+            })
+            .catch(err => {
+                alert(err.message || 'An error occurred during ingestion.');
+                resetUpload();
+            });
+    }
+
+    function resetUpload() {
+        setTimeout(() => {
+            dropzone.style.display = 'block';
+            processingPanel.style.display = 'none';
+        }, 2500);
+    }
+});
 </script>
 {% endblock %}

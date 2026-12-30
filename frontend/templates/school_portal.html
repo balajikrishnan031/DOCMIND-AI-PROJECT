@@ -1,112 +1,103 @@
 {% extends 'base.html' %}
 
-{% block title %}School Education Portal (Std 1 - 12) — DocMind AI{% endblock %}
-{% block header_title %}School Portal (Std 1 to 12){% endblock %}
+{% block title %}School Portal (Std 1–12) — DocMind AI{% endblock %}
+{% block header_title %}School Portal{% endblock %}
 
 {% block content %}
-<div class="container-fluid p-0">
-
-    <!-- Header Banner Card (Kinto Editorial Style) -->
-    <div class="p-4 rounded-4 mb-4" style="background: var(--kinto-card-sand); border: 1px solid var(--border-kinto-sand);">
-        <div class="row align-items-center">
-            <div class="col-md-8">
-                <span class="badge bg-warning bg-opacity-20 text-dark border border-warning rounded-pill px-3 py-1 font-monospace small mb-2 fw-bold">Std 1 to 12 Curriculum Engine</span>
-                <h1 class="font-serif display-6 fw-bold text-dark mb-2">School Education Portal</h1>
-                <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Instant AI Step-by-Step Problem Solver, Homework Tutor & Grade-Tailored Quizzes.</p>
-            </div>
-            <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                <span class="badge bg-dark text-white p-2 px-3 fs-6 rounded-pill fw-bold">
-                    <i class="fa-solid fa-graduation-cap me-1 text-warning"></i> Std 1 - 12 All Subjects
-                </span>
-            </div>
+<div class="dm-banner dm-banner-champagne">
+    <div class="row align-items-center g-3">
+        <div class="col-md-8">
+            <span class="dm-badge dm-badge-solid mb-2">Std 1–12 Curriculum Engine</span>
+            <h1 class="mb-2" style="font-size: 1.95rem;">School Education Portal</h1>
+            <p class="mb-0">Step-by-step AI homework tutor and subject curriculum explorer tailored for every standard.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <span class="dm-badge dm-badge-emerald px-3 py-2">Selected: Std {{ selected_grade }}</span>
         </div>
     </div>
+</div>
 
-    <!-- Grade Standard Selector Bar -->
-    <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
-        <label class="text-secondary small d-block mb-3 fw-bold"><i class="fa-solid fa-layer-group text-primary me-2"></i>Select Target Standard / Class (Std 1 to 12):</label>
-        <div class="d-flex flex-wrap gap-2">
-            {% for g in range(1, 13) %}
-            <a href="{{ url_for('school_portal_page', grade=g) }}" class="btn btn-sm {% if selected_grade == g %}btn-dark{% else %}btn-outline-dark{% endif %} rounded-pill px-3 py-2 fw-bold">
-                Std {{ g }} {% if g <= 5 %}(Primary){% elif g <= 8 %}(Middle){% elif g <= 10 %}(High){% else %}(Higher Sec){% endif %}
+<!-- Grade Selector -->
+<div class="dm-card mb-4">
+    <div class="dm-label mb-2">Select Standard / Grade</div>
+    <div class="d-flex flex-wrap gap-2">
+        {% for g in range(1, 13) %}
+            <a href="{{ url_for('school_portal_page', grade=g) }}" class="dm-btn dm-btn-sm {% if selected_grade == g %}dm-btn-primary{% else %}dm-btn-secondary{% endif %}">
+                Std {{ g }}
             </a>
-            {% endfor %}
-        </div>
+        {% endfor %}
     </div>
+</div>
 
-    <!-- AI Step-by-Step Question & Homework Solver Box -->
-    <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm mb-4">
-        <h4 class="font-serif fw-bold text-dark mb-2"><i class="fa-solid fa-wand-magic-sparkles text-warning me-2"></i>AI Step-by-Step Problem Solver (Std {{ selected_grade }})</h4>
-        <p class="text-secondary small mb-4">Type any question, math equation, physics problem, or science concept for Std {{ selected_grade }} to get easy step-by-step solutions:</p>
+<!-- Step-by-Step Solver -->
+<div class="dm-card mb-4">
+    <h2 class="dm-card-title mb-1">AI Step-by-Step Problem Solver (Std {{ selected_grade }})</h2>
+    <p class="small mb-3" style="color: var(--dm-text-secondary);">Enter any math equation, science question, or concept for a structured explanation.</p>
 
-        <form action="{{ url_for('school_portal_page', grade=selected_grade) }}" method="POST" class="mb-4">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-3">
-                    <select name="subject" class="form-select form-control-kinto">
-                        {% for subj in subjects %}
+    <form action="{{ url_for('school_portal_page', grade=selected_grade) }}" method="POST" class="mb-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="dm-label">Subject</label>
+                <select name="subject" class="dm-select">
+                    {% for subj in subjects %}
                         <option value="{{ subj.subject }}">{{ subj.subject }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div class="col-md-7">
-                    <input type="text" name="question_text" class="form-control form-control-kinto" placeholder="e.g., Explain Newton's Second Law with formula F=ma or Solve 3x + 5 = 20..." required>
-                </div>
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-dark w-100 py-2 rounded-3 fw-bold">
-                        Solve Step-by-Step <i class="fa-solid fa-bolt ms-1"></i>
-                    </button>
-                </div>
+                    {% endfor %}
+                </select>
             </div>
-        </form>
-
-        <!-- Solution Display Card if Solved -->
-        {% if solution %}
-        <div class="p-4 rounded-3 bg-light border">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="badge bg-success text-white font-monospace">Step-by-Step Solution Ready</span>
-                <span class="text-muted small">Grade: Std {{ solution.grade }} | Subject: {{ solution.subject }}</span>
+            <div class="col-md-7">
+                <label class="dm-label">Question</label>
+                <input type="text" name="question_text" class="dm-input" placeholder="e.g. Solve 3x + 5 = 20 or explain Newton's Second Law..." required>
             </div>
+            <div class="col-md-2">
+                <button type="submit" class="dm-btn dm-btn-primary w-100" style="padding: 0.62rem;">
+                    Solve <i class="fa-solid fa-bolt"></i>
+                </button>
+            </div>
+        </div>
+    </form>
 
-            <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-circle-question text-info me-2"></i>{{ solution.question }}</h5>
-
-            <div class="p-3 bg-white rounded border mb-3">
-                <div class="fw-bold text-dark small mb-2"><i class="fa-solid fa-list-check text-primary me-2"></i>Structured Steps:</div>
-                <ol class="mb-0 ps-3 text-secondary">
+    {% if solution %}
+        <div class="p-4 rounded-3 border mt-4" style="background: var(--dm-cream); border-color: var(--dm-border-strong) !important;">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <span class="dm-badge dm-badge-success">Solution Ready</span>
+                <span class="dm-mono small" style="color: var(--dm-text-secondary); font-size: 0.72rem;">Std {{ solution.grade }} · {{ solution.subject }}</span>
+            </div>
+            <h3 class="dm-serif mb-3" style="font-size: 1.2rem;">{{ solution.question }}</h3>
+            <div class="p-3 bg-white rounded-3 border mb-3" style="border-color: var(--dm-border) !important;">
+                <div class="dm-mono small fw-semibold mb-2" style="color: var(--dm-emerald); font-size: 0.7rem;">STRUCTURED STEPS</div>
+                <ol class="mb-0 ps-3 small" style="color: var(--dm-text); line-height: 1.7;">
                     {% for step in solution.steps %}
-                    <li class="mb-2">{{ step }}</li>
+                        <li class="mb-1">{{ step }}</li>
                     {% endfor %}
                 </ol>
             </div>
-
-            <div class="p-3 bg-dark text-white rounded border">
-                <div class="fw-bold text-warning small mb-1"><i class="fa-solid fa-star me-2"></i>Final Answer & Summary:</div>
-                <p class="mb-0 text-white font-weight-bold">{{ solution.final_answer }}</p>
+            <div class="p-3 rounded-3" style="background: var(--dm-emerald-deep); color: #FFFFFF;">
+                <div class="dm-mono small mb-1" style="color: var(--dm-champagne); font-size: 0.68rem;">FINAL ANSWER</div>
+                <div class="fw-semibold">{{ solution.final_answer }}</div>
             </div>
         </div>
-        {% endif %}
-    </div>
+    {% endif %}
+</div>
 
-    <!-- Available Subjects & Topics Grid -->
-    <div class="p-4 bg-white rounded-4 border shadow-sm">
-        <h4 class="font-serif fw-bold text-dark mb-3"><i class="fa-solid fa-books text-primary me-2"></i>Std {{ selected_grade }} Subject Curriculums</h4>
-        <div class="row g-4">
-            {% for subj in subjects %}
+<!-- Subject Curriculums -->
+<div class="dm-card">
+    <h2 class="dm-card-title mb-3">Std {{ selected_grade }} Subjects &amp; Units</h2>
+    <div class="row g-3">
+        {% for subj in subjects %}
             <div class="col-md-6">
-                <div class="p-3 bg-light rounded-3 border">
+                <div class="p-3 rounded-3 border h-100" style="background: var(--dm-cream); border-color: var(--dm-border) !important;">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h6 class="fw-bold text-dark mb-0"><i class="fa-solid fa-book text-warning me-2"></i>{{ subj.subject }}</h6>
-                        <span class="badge bg-secondary text-white">{{ subj.topics|length }} Units</span>
+                        <div class="fw-semibold">{{ subj.subject }}</div>
+                        <span class="dm-badge dm-badge-champagne">{{ subj.topics|length }} Units</span>
                     </div>
-                    <ul class="list-unstyled mb-0 text-secondary small ps-2">
+                    <ul class="list-unstyled mb-0 small" style="color: var(--dm-text-secondary);">
                         {% for topic in subj.topics %}
-                        <li class="mb-1">• {{ topic }}</li>
+                            <li class="mb-1">• {{ topic }}</li>
                         {% endfor %}
                     </ul>
                 </div>
             </div>
-            {% endfor %}
-        </div>
+        {% endfor %}
     </div>
-
 </div>
 {% endblock %}

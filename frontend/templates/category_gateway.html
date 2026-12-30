@@ -1,332 +1,126 @@
+{% from '_folders.html' import folder_icon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Workspace Category | DocMind AI</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>Choose Workspace — DocMind AI</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
-        :root {
-            --bg-sand: #f8f6f0;
-            --text-dark: #0f172a;
-            --text-secondary: #57534e;
-            --border-sand: #e2dacd;
-        }
-
-        body {
-            background-color: var(--bg-sand);
-            background-image: radial-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-            background-size: 28px 28px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--text-dark);
-            min-height: 100vh;
+        .gw-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+        .gw-nav {
+            height: 70px;
+            padding: 0 2rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 3rem 1.5rem;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Floating Background Animated Orbs */
-        .bg-animated-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.35;
-            z-index: -1;
-            animation: floatOrb 14s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-
-        .orb-1 {
-            width: 420px;
-            height: 420px;
-            background: rgba(245, 158, 11, 0.25);
-            top: -120px;
-            left: -100px;
-        }
-
-        .orb-1 { top: -10%; left: -10%; width: 40vw; height: 40vw; background: rgba(6, 78, 59, 0.2); animation-delay: 0s; }
-        .orb-2 { bottom: -10%; right: -10%; width: 35vw; height: 35vw; background: rgba(241, 225, 195, 0.4); animation-delay: -5s; }
-        .orb-3 { top: 40%; left: 30%; width: 30vw; height: 30vw; background: rgba(6, 78, 59, 0.25); animation-delay: -10s; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(45px, 55px) scale(1.08); }
-            100% { transform: translate(-35px, -45px) scale(0.95); }
-        }
-
-        .gateway-container {
-            width: 100%;
-            max-width: 1120px;
-            text-align: center;
-            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .gateway-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.4rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 0.85rem;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-        }
-
-        .gateway-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 680px;
-            margin: 0 auto 3.5rem auto;
-            font-weight: 600;
-            line-height: 1.65;
-        }
-
-        .workspace-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            text-align: left;
-        }
-
-        @media (max-width: 840px) {
-            .workspace-grid {
-                grid-template-columns: 1fr;
-            }
-            .gateway-title {
-                font-size: 2.5rem;
-            }
-        }
-
-        .workspace-card {
-            background: #ffffff;
-            border: 1px solid var(--border-sand);
-            border-radius: 24px;
-            padding: 2.25rem;
-            text-decoration: none !important;
-            color: inherit !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            min-height: 290px;
         }
-
-        .workspace-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            transition: height 0.3s ease;
-        }
-
-        .card-school::before, .card-engineering::before, .card-exams::before, .card-professor::before { 
-            background: #064e3b; 
-        }
-
-        .workspace-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(6, 78, 59, 0.12);
-            border-color: #064e3b;
-        }
-
-        .workspace-card:hover::before {
-            height: 7px;
-        }
-
-        .card-icon-wrapper {
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            transition: transform 0.3s ease;
-        }
-
-        .workspace-card:hover .card-icon-wrapper {
-            transform: scale(1.08) rotate(-4deg);
-        }
-
-        .card-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 0.6rem;
-            letter-spacing: -0.01em;
-        }
-
-        .card-desc {
-            font-size: 0.9rem;
-            color: #57534e;
-            line-height: 1.65;
-            margin-bottom: 1.75rem;
-            font-weight: 500;
-        }
-
-        .card-action-btn-wrapper {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .card-action-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            font-size: 0.88rem;
-            font-weight: 800;
-            padding: 0.7rem 1.6rem;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            margin: 0 auto;
-            width: fit-content;
-            text-align: center;
-        }
-
-        .btn-action-school, .btn-action-engineering, .btn-action-exams, .btn-action-professor {
-            background: #064e3b;
-            color: #ffffff;
-            border: 1px solid #064e3b;
-        }
-        .workspace-card:hover .btn-action-school,
-        .workspace-card:hover .btn-action-engineering,
-        .workspace-card:hover .btn-action-exams,
-        .workspace-card:hover .btn-action-professor {
-            background: #022c22;
-            color: #f8e7c9;
-            border-color: #022c22;
-        }
-
-        .card-action-btn i {
-            transition: transform 0.3s ease;
-        }
-
-        .workspace-card:hover .card-action-btn i {
-            transform: translateX(5px);
-        }
+        .gw-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3.5rem 1.5rem; }
+        .gw-inner { width: 100%; max-width: 1060px; }
     </style>
 </head>
 <body>
-
-    <!-- Background Floating Orbs Animation -->
-    <div class="bg-animated-orb orb-1"></div>
-    <div class="bg-animated-orb orb-2"></div>
-    <div class="bg-animated-orb orb-3"></div>
-
-    <div class="gateway-container">
-        <h1 class="gateway-title">Choose Your Category Dashboard</h1>
-        <p class="gateway-subtitle">Select your educational category context. DocMind AI will configure an isolated dashboard, reference catalog, and AI prompt workspace tailored specifically for your target domain.</p>
-
-        <div class="workspace-grid">
-            <!-- 1. School Education Category -->
-            <a href="/workspace/set/school" class="workspace-card card-school">
-                <div>
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
-                            <i class="fa-solid fa-school"></i>
-                        </div>
-                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 01</span>
-                    </div>
-                    <h3 class="card-title">School Education (Std 1 – 12)</h3>
-                    <p class="card-desc">Comprehensive CBSE and State Board curriculum portal featuring step-by-step math homework solvers, NCERT formula flashcards, primary school activity modules, and parent duration monitors.</p>
-                </div>
-                <div class="card-action-btn-wrapper">
-                    <div class="card-action-btn btn-action-school">
-                        <span>Enter School Dashboard</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 2. B.E & M.E Engineering Category -->
-            <a href="/workspace/set/college" class="workspace-card card-engineering">
-                <div>
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 02</span>
-                    </div>
-                    <h3 class="card-title">B.E &amp; M.E Engineering Workspace</h3>
-                    <p class="card-desc">Anna University semester subject vaults (Semesters 1–8), C/Python lab manual code debuggers, IEEE thesis RAG literature analyzers, project ideators, and placement aptitude trainers.</p>
-                </div>
-                <div class="card-action-btn-wrapper">
-                    <div class="card-action-btn btn-action-engineering">
-                        <span>Enter Engineering Dashboard</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 3. Government Exams Category -->
-            <a href="/workspace/set/exams" class="workspace-card card-exams">
-                <div>
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 03</span>
-                    </div>
-                    <h3 class="card-title">Government &amp; Competitive Exams</h3>
-                    <p class="card-desc">UPSC Civil Services archives, Samacheer Kalvi TNPSC state book vaults, SSC and Bank PO quantitative aptitude calendars, and AI mock scorecard performance analytics.</p>
-                </div>
-                <div class="card-action-btn-wrapper">
-                    <div class="card-action-btn btn-action-exams">
-                        <span>Enter Government Exams Dashboard</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 4. Professor Reading / Faculty Desk Category -->
-            <a href="/workspace/set/admin" class="workspace-card card-professor">
-                <div>
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="card-icon-wrapper" style="background: #f8e7c9; color: #064e3b;">
-                            <i class="fa-solid fa-chalkboard-user"></i>
-                        </div>
-                        <span class="badge font-monospace rounded-pill px-3 py-1 fw-bold" style="background: #064e3b; color: #f8e7c9; font-size: 0.72rem;">CATEGORY 04</span>
-                    </div>
-                    <h3 class="card-title">Professor Reading &amp; Faculty Desk</h3>
-                    <p class="card-desc">Teaching desk suite, automated Part A/B exam question paper generators, HOD department metrics, NAAC/NBA accreditation auditors, and circular bulletin summarizers.</p>
-                </div>
-                <div class="card-action-btn-wrapper">
-                    <div class="card-action-btn btn-action-professor">
-                        <span>Enter Professor Dashboard</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </div>
-            </a>
+<div class="gw-wrap">
+    <header class="gw-nav">
+        <a href="/" class="dm-brand-link">
+            <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" class="dm-brand-logo">
+            <span class="dm-brand-name">DocMind <span>AI</span></span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <span class="small d-none d-sm-inline" style="color: var(--text-secondary);">Signed in as <strong style="color: var(--text-primary);">{{ session.get('username', 'Scholar') }}</strong></span>
+            <a href="{{ url_for('logout') }}" class="dm-btn dm-btn-secondary dm-btn-sm">Sign Out</a>
         </div>
-    </div>
+    </header>
 
+    <main class="gw-main">
+        <div class="gw-inner">
+            <div class="text-center mb-5">
+                <div class="dm-eyebrow justify-content-center">Workspace Folders</div>
+                <h1 class="dm-serif mb-2" style="font-size: clamp(2rem, 3.6vw, 2.95rem);">Open your academic workspace</h1>
+                <p class="mx-auto mb-0" style="max-width: 580px; color: var(--text-secondary);">
+                    Each workspace opens a tailored folder structure, AI assistant context, syllabus tracker, and resource vault.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 dm-reveal">
+                    <a href="/workspace/set/school" class="dm-folder-card dm-tilt h-100 p-4">
+                        <div class="d-flex align-items-start justify-content-between">
+                            {{ folder_icon('school', 72) }}
+                            <span class="dm-badge dm-badge-champagne">01 · SCHOOL</span>
+                        </div>
+                        <h3 class="dm-serif mb-1" style="font-size: 1.5rem;">School Education (Std 1–12)</h3>
+                        <p class="small mb-3" style="color: var(--text-secondary); line-height: 1.6;">
+                            CBSE and State Board curriculum portals, step-by-step homework solvers, NCERT formula cards, and parent monitoring dashboards.
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between pt-3 mt-auto" style="border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                            <span>Open School Folder</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 dm-reveal">
+                    <a href="/workspace/set/college" class="dm-folder-card dm-tilt h-100 p-4">
+                        <div class="d-flex align-items-start justify-content-between">
+                            {{ folder_icon('engineering', 72) }}
+                            <span class="dm-badge dm-badge-solid">02 · ENGINEERING</span>
+                        </div>
+                        <h3 class="dm-serif mb-1" style="font-size: 1.5rem;">B.E. &amp; M.E. Engineering</h3>
+                        <p class="small mb-3" style="color: var(--text-secondary); line-height: 1.6;">
+                            Semester 1–8 subject vaults, C/Python lab debugging, IEEE thesis RAG analysis, project ideation, and placement training.
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between pt-3 mt-auto" style="border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                            <span>Open Engineering Folder</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 dm-reveal">
+                    <a href="/workspace/set/exams" class="dm-folder-card dm-tilt h-100 p-4">
+                        <div class="d-flex align-items-start justify-content-between">
+                            {{ folder_icon('exams', 72) }}
+                            <span class="dm-badge dm-badge-emerald">03 · EXAMS</span>
+                        </div>
+                        <h3 class="dm-serif mb-1" style="font-size: 1.5rem;">Government &amp; Competitive Exams</h3>
+                        <p class="small mb-3" style="color: var(--text-secondary); line-height: 1.6;">
+                            UPSC Civil Services archives, TNPSC Samacheer Kalvi vaults, SSC &amp; Bank PO trackers, and mock test weakness diagnostics.
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between pt-3 mt-auto" style="border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                            <span>Open Exams Folder</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 dm-reveal">
+                    <a href="/workspace/set/admin" class="dm-folder-card dm-tilt h-100 p-4">
+                        <div class="d-flex align-items-start justify-content-between">
+                            {{ folder_icon('research', 72) }}
+                            <span class="dm-badge dm-badge-champagne">04 · FACULTY</span>
+                        </div>
+                        <h3 class="dm-serif mb-1" style="font-size: 1.5rem;">Professor &amp; Faculty Desk</h3>
+                        <p class="small mb-3" style="color: var(--text-secondary); line-height: 1.6;">
+                            Automated Part A/B question paper drafts, HOD department analytics, NAAC/NBA accreditation auditors, and circular summaries.
+                        </p>
+                        <div class="d-flex align-items-center justify-content-between pt-3 mt-auto" style="border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                            <span>Open Faculty Folder</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

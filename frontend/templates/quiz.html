@@ -1,237 +1,192 @@
 {% extends 'base.html' %}
 
-{% block title %}Practice Quiz - DocMind AI{% endblock %}
+{% block title %}Practice Quiz — DocMind AI{% endblock %}
+{% block header_title %}Quiz{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4" style="max-width: 950px; margin-left: 0;">
-    <!-- Header -->
-    <div class="row mb-5">
-        <div class="col-12">
-            <h1 class="display-6 text-white mb-2 font-weight-bold">Practice Exams & Quizzes</h1>
-            <p class="text-secondary">Take AI-generated multiple choice question quizzes to evaluate your learning progress and review logs.</p>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">Assessment Engine</div>
+        <h1 class="dm-page-title">Practice Quiz</h1>
+        <p class="dm-page-sub">Test comprehension with auto-generated MCQs, instant explanations, and score tracking.</p>
+    </div>
+</div>
+
+<div class="dm-card mb-4">
+    <div class="row align-items-center g-2">
+        <div class="col-md-3"><label class="dm-label mb-md-0" for="docSelect">Active Document</label></div>
+        <div class="col-md-9">
+            <select class="dm-select" id="docSelect" onchange="loadQuiz(this.value)">
+                <option value="">— Select a completed document —</option>
+                {% for doc in documents %}
+                    <option value="{{ doc.id }}" {% if selected_doc and selected_doc.id == doc.id %}selected{% endif %}>{{ doc.filename }}</option>
+                {% endfor %}
+            </select>
         </div>
     </div>
+</div>
 
-    <!-- Active Document Selection -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="glass-panel p-3 d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="fa-solid fa-filter text-primary"></i>
-                    <span class="text-secondary small font-weight-semibold">Active Document:</span>
-                </div>
-                <div class="flex-grow-1" style="max-width: 500px;">
-                    <select class="form-select form-control-custom" id="docSelect" onchange="loadQuiz(this.value)">
-                        <option value="">-- Select a completed document --</option>
-                        {% for doc in documents %}
-                            <option value="{{ doc.id }}" {% if selected_doc and selected_doc.id == doc.id %}selected{% endif %}>{{ doc.filename }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div></div>
-            </div>
-        </div>
-    </div>
-
+{% if selected_doc %}
     <div class="row g-4">
-        {% if selected_doc %}
-            <!-- Left Quiz Workspace -->
-            <div class="col-lg-8">
-                {% if quizzes %}
-                    <div class="glass-panel p-4" id="quizWorkspace">
-                        <form id="quizForm" onsubmit="submitExam(event)">
-                            <div class="d-flex flex-column gap-4">
-                                {% for q in quizzes %}
-                                    <div class="p-3 rounded border-glass question-card" id="q-card-{{ loop.index0 }}" style="background: rgba(255,255,255,0.01);">
-                                        <h6 class="text-white mb-3 d-flex align-items-start gap-2">
-                                            <span class="badge bg-dark text-secondary mt-1" style="font-size: 11px;">Q{{ loop.index }}</span>
-                                            <span class="text-break">{{ q.question }}</span>
-                                        </h6>
-                                        
-                                        <div class="d-flex flex-column gap-2 ps-3">
-                                            {% for option in q.options %}
-                                                <div class="form-check">
-                                                    <input class="form-check-input option-input" type="radio" name="question-{{ parent_loop_index0 if parent_loop_index0 is defined else loop.index0 - 1 if loop.index0 > 0 else 0 }}" id="q-{{ parent_loop_index0 if parent_loop_index0 is defined else loop.index0 - 1 if loop.index0 > 0 else 0 }}-opt-{{ loop.index0 }}" value="{{ loop.index0 }}" required>
-                                                    <label class="form-check-label text-secondary small text-break" for="q-{{ parent_loop_index0 if parent_loop_index0 is defined else loop.index0 - 1 if loop.index0 > 0 else 0 }}-opt-{{ loop.index0 }}">
-                                                        {{ option }}
-                                                    </label>
-                                                </div>
-                                            {% endfor %}
-                                        </div>
-                                        
-                                        <!-- Feedback explanation text (Hidden initially) -->
-                                        <div class="explanation-box mt-3 p-3 bg-dark border-glass rounded small text-secondary" style="display: none;">
-                                            <strong class="text-white d-block mb-1"><i class="fa-solid fa-circle-info text-cyan me-1"></i>Explanation:</strong>
-                                            <span>{{ q.explanation }}</span>
-                                        </div>
-                                    </div>
-                                {% endfor %}
-                            </div>
-                            
-                            <div class="text-end border-top border-glass pt-4 mt-4">
-                                <button type="submit" class="btn btn-primary-custom" id="submitBtn">
-                                    Submit Exam <i class="fa-solid fa-paper-plane ms-2"></i>
-                                </button>
-                            </div>
-                        </form>
+        <div class="col-lg-8">
+            {% if quizzes %}
+                <div class="dm-card">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-3 border-bottom" style="border-color: var(--border) !important;">
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for q in quizzes %}
+                                <a href="#q-card-{{ loop.index0 }}" class="dm-badge dm-badge-neutral q-nav-pill" id="q-pill-{{ loop.index0 }}" style="cursor: pointer;">Q{{ loop.index }}</a>
+                            {% endfor %}
+                        </div>
+                        <span class="dm-badge dm-badge-champagne"><i class="fa-regular fa-clock"></i><span id="quizTimer">00:00</span></span>
                     </div>
-                {% else %}
-                    <!-- Show Generate Quiz button -->
-                    <div class="glass-panel text-center p-5 border-glass-glow">
-                        <i class="fa-solid fa-graduation-cap text-muted display-5 mb-3"></i>
-                        <h4 class="text-white mb-2">No Practice Exams Generated</h4>
-                        <p class="text-secondary small max-width-600 mx-auto mb-4">Click below to parse the document chapters and generate mock exam questions automatically using AI.</p>
-                        <button onclick="generateMaterials('{{ selected_doc.id }}')" id="genBtn" class="btn btn-primary-custom">
-                            <i class="fa-solid fa-bolt me-2"></i> Generate Practice Quiz
-                        </button>
-                    </div>
-                {% endif %}
-            </div>
 
-            <!-- Right Attempt History Logs -->
-            <div class="col-lg-4">
-                <div class="glass-panel p-4 h-100">
-                    <h5 class="text-white mb-4"><i class="fa-solid fa-chart-line text-accent me-2"></i>Score Board</h5>
-                    <p class="text-secondary small mb-4">Tracks your recent exam grades and grading metrics.</p>
-                    
-                    {% if attempts %}
-                        <div class="d-flex flex-column gap-3 overflow-y-auto" style="max-height: 450px;">
-                            {% for a in attempts %}
-                                <div class="p-3 rounded border-glass d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.01);">
-                                    <div>
-                                        <div class="text-white font-weight-semibold" style="font-size:0.9rem;">Attempt #{{ attempts|length - loop.index0 }}</div>
-                                        <div class="text-secondary small mt-1">{{ a.attempted_at.split(' ')[0] }}</div>
+                    <form id="quizForm" onsubmit="submitExam(event)">
+                        <div class="d-flex flex-column gap-3">
+                            {% for q in quizzes %}
+                                {% set q_idx = loop.index0 %}
+                                <div class="p-3 rounded-3 border question-card" id="q-card-{{ q_idx }}" style="border-color: var(--dm-border); background: var(--dm-cream);">
+                                    <div class="d-flex align-items-start gap-2 mb-3">
+                                        <span class="dm-badge dm-badge-emerald mt-1">Q{{ loop.index }}</span>
+                                        <span class="fw-semibold">{{ q.question }}</span>
                                     </div>
-                                    <div class="text-end">
-                                        <h4 class="mb-0 {% if (a.score / a.total) >= 0.7 %}text-success{% else %}text-warning{% endif %} font-weight-bold">{{ a.score }}/{{ a.total }}</h4>
-                                        <span class="text-secondary small">{{ ((a.score / a.total) * 100) | round | int }}%</span>
+                                    <div class="d-flex flex-column gap-2 ps-1">
+                                        {% for option in q.options %}
+                                            <label class="d-flex align-items-center gap-2 p-2 px-3 bg-white rounded-2 border" style="cursor: pointer; border-color: var(--dm-border) !important;">
+                                                <input class="form-check-input mt-0" type="radio" name="question-{{ q_idx }}" value="{{ loop.index0 }}" required>
+                                                <span class="small option-label">{{ option }}</span>
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="explanation-box mt-3 p-3 rounded-2 small" style="display: none; background: var(--dm-champagne-soft); border: 1px solid var(--dm-champagne-border);">
+                                        <strong style="color: var(--dm-emerald-deep);">Explanation:</strong> {{ q.explanation }}
                                     </div>
                                 </div>
                             {% endfor %}
                         </div>
-                    {% else %}
-                        <div class="text-center py-5 text-muted">
-                            <i class="fa-solid fa-history display-6 mb-3 opacity-25"></i>
-                            <p class="small mb-0">No attempts logged yet.</p>
+
+                        <div class="text-end mt-4 pt-3 border-top" style="border-color: var(--dm-border) !important;">
+                            <button type="submit" class="dm-btn dm-btn-primary" id="submitBtn">
+                                Submit Quiz <i class="fa-solid fa-paper-plane"></i>
+                            </button>
                         </div>
-                    {% endif %}
+                    </form>
                 </div>
-            </div>
-        {% else %}
-            <div class="col-12">
-                <div class="glass-panel text-center py-5 border-glass-glow">
-                    <i class="fa-solid fa-circle-question text-muted display-5 mb-3"></i>
-                    <h5 class="text-white">Select a document to begin</h5>
-                    <p class="text-secondary small px-3">Quizzes are auto-generated on demand. Select a textbook from the list above to view or generate questions.</p>
+            {% else %}
+                <div class="dm-empty">
+                    <div class="dm-empty-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <h4 class="dm-serif mb-2">No quiz generated yet</h4>
+                    <p class="small mx-auto mb-4" style="max-width: 420px; color: var(--dm-text-secondary);">Generate practice questions from <strong>{{ selected_doc.filename }}</strong>.</p>
+                    <button type="button" onclick="generateMaterials('{{ selected_doc.id }}')" id="genBtn" class="dm-btn dm-btn-primary">
+                        <i class="fa-solid fa-bolt"></i>Generate Practice Quiz
+                    </button>
                 </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="dm-card h-100">
+                <h2 class="dm-card-title mb-1">Score History</h2>
+                <p class="small mb-3" style="color: var(--dm-text-secondary);">Recent attempts for this document.</p>
+                {% if attempts %}
+                    <div class="d-flex flex-column gap-2">
+                        {% for a in attempts %}
+                            <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center" style="background: var(--dm-cream); border-color: var(--dm-border) !important;">
+                                <div>
+                                    <div class="fw-semibold small">Attempt #{{ attempts|length - loop.index0 }}</div>
+                                    <div class="dm-mono" style="font-size: 0.7rem; color: var(--dm-text-secondary);">{{ (a.attempted_at | string).split(' ')[0] }}</div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="dm-serif fw-bold" style="font-size: 1.25rem; color: {{ 'var(--dm-emerald)' if (a.score / a.total) >= 0.7 else 'var(--dm-warning)' }};">{{ a.score }}/{{ a.total }}</div>
+                                    <div class="dm-mono" style="font-size: 0.68rem; color: var(--dm-text-secondary);">{{ ((a.score / a.total) * 100) | round | int }}%</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 small" style="color: var(--dm-text-muted);">No attempts logged yet.</div>
+                {% endif %}
             </div>
-        {% endif %}
+        </div>
     </div>
-</div>
+{% else %}
+    <div class="dm-empty">
+        <div class="dm-empty-icon"><i class="fa-solid fa-circle-question"></i></div>
+        <h4 class="dm-serif mb-1">Select a document to begin</h4>
+        <p class="small mb-0" style="color: var(--dm-text-secondary);">Choose a completed document above to start or generate a quiz.</p>
+    </div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    function loadQuiz(docId) {
-        if (docId) {
-            window.location.href = `{{ url_for('quiz_page') }}?doc_id=${docId}`;
-        } else {
-            window.location.href = `{{ url_for('quiz_page') }}`;
-        }
+function loadQuiz(docId) {
+    window.location.href = docId ? `{{ url_for('quiz_page') }}?doc_id=${docId}` : `{{ url_for('quiz_page') }}`;
+}
+
+function generateMaterials(docId) {
+    const btn = document.getElementById('genBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>Generating...';
+    fetch(`/api/study/generate/${docId}`, { method: 'POST' })
+        .then(r => r.json())
+        .then(d => {
+            if (d.success) window.location.reload();
+            else { alert('Generation failed: ' + (d.error || 'Unknown error')); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-bolt"></i>Generate Practice Quiz'; }
+        })
+        .catch(() => { alert('Error generating quiz.'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-bolt"></i>Generate Practice Quiz'; });
+}
+
+{% if quizzes %}
+const examQuestions = {{ quizzes|tojson }};
+let quizSeconds = 0;
+const quizTimerEl = document.getElementById('quizTimer');
+const quizInterval = setInterval(() => {
+    quizSeconds++;
+    if (quizTimerEl) {
+        const m = String(Math.floor(quizSeconds / 60)).padStart(2, '0');
+        const s = String(quizSeconds % 60).padStart(2, '0');
+        quizTimerEl.innerText = `${m}:${s}`;
     }
+}, 1000);
 
-    function generateMaterials(docId) {
-        const btn = document.getElementById('genBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Generating...';
+document.querySelectorAll('#quizForm input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+        const idx = radio.name.replace('question-', '');
+        const pill = document.getElementById(`q-pill-${idx}`);
+        if (pill) { pill.className = 'dm-badge dm-badge-emerald q-nav-pill'; }
+    });
+});
 
-        fetch(`/api/study/generate/${docId}`, { method: 'POST' })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Practice quiz questions generated successfully!');
-                    window.location.reload();
-                } else {
-                    alert('Generation failed: ' + (data.error || 'Unknown error'));
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-bolt me-2"></i> Generate Practice Quiz';
-                }
-            })
-            .catch(err => {
-                alert('An error occurred during generation.');
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-bolt me-2"></i> Generate Practice Quiz';
-            });
-    }
+function submitExam(e) {
+    e.preventDefault();
+    clearInterval(quizInterval);
+    document.getElementById('submitBtn').disabled = true;
+    let score = 0;
+    const total = examQuestions.length;
 
-    {% if quizzes %}
-        const examQuestions = {{ quizzes|tojson }};
+    examQuestions.forEach((q, qIdx) => {
+        const inputs = document.getElementsByName(`question-${qIdx}`);
+        let chosen = -1;
+        for (let i = 0; i < inputs.length; i++) if (inputs[i].checked) chosen = parseInt(inputs[i].value);
 
-        function submitExam(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            
-            let score = 0;
-            const total = examQuestions.length;
+        const card = document.getElementById(`q-card-${qIdx}`);
+        card.querySelectorAll('.option-label').forEach((lbl, oIdx) => {
+            if (oIdx === q.correct_option) lbl.style.color = 'var(--dm-success)';
+            else if (oIdx === chosen) lbl.style.color = 'var(--dm-danger)';
+        });
+        card.style.borderColor = (chosen === q.correct_option) ? '#86EFAC' : '#FCA5A5';
+        if (chosen === q.correct_option) score++;
+        card.querySelector('.explanation-box').style.display = 'block';
+    });
 
-            examQuestions.forEach((q, qIdx) => {
-                // Find chosen option input selection
-                const inputs = document.getElementsByName(`question-${qIdx}`);
-                let chosenOpt = -1;
-                
-                for (let i = 0; i < inputs.length; i++) {
-                    if (inputs[i].checked) {
-                        chosenOpt = parseInt(inputs[i].value);
-                        break;
-                    }
-                }
-
-                const card = document.getElementById(`q-card-${qIdx}`);
-                const expBox = card.querySelector('.explanation-box');
-                const labels = card.querySelectorAll('.form-check-label');
-
-                // Color coding outputs
-                labels.forEach((lbl, oIdx) => {
-                    lbl.classList.remove('text-success', 'text-danger', 'font-weight-semibold');
-                    if (oIdx === q.correct_option) {
-                        lbl.classList.add('text-success', 'font-weight-semibold'); // correct is green
-                    } else if (oIdx === chosenOpt) {
-                        lbl.classList.add('text-danger', 'font-weight-semibold'); // incorrect is red
-                    }
-                });
-
-                if (chosenOpt === q.correct_option) {
-                    score++;
-                    card.style.borderColor = 'rgba(16, 185, 129, 0.4)'; // green border
-                } else {
-                    card.style.borderColor = 'rgba(239, 68, 68, 0.4)'; // red border
-                }
-
-                // Show feedback boxes
-                expBox.style.display = 'block';
-            });
-
-            // Log attempt to backend DB
-            fetch(`/api/study/quiz/submit/{{ selected_doc.id }}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ score: score, total: total })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert(`Quiz completed! You scored ${score} out of ${total}. View details below.`);
-                    // Refresh history sidebar after slight delay
-                    setTimeout(() => {
-                        window.location.reload();
-                    }, 2500);
-                } else {
-                    console.error("Failed to log score attempt:", data.error);
-                }
-            })
-            .catch(err => console.error(err));
-        }
-    {% endif %}
+    fetch(`/api/study/quiz/submit/{{ selected_doc.id }}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ score, total })
+    }).then(r => r.json()).then(d => {
+        if (d.success) setTimeout(() => window.location.reload(), 2600);
+    });
+}
+{% endif %}
 </script>
 {% endblock %}

@@ -1,514 +1,322 @@
 {% extends 'base.html' %}
+{% from '_folders.html' import folder_icon %}
 
-{% block title %}Dashboard — DocMind AI{% endblock %}
-{% block header_title %}Intellectual Dashboard{% endblock %}
+{% block title %}
+    {% if workspace_category == 'school' %}School Dashboard
+    {% elif workspace_category in ['college', 'engineering'] %}Engineering Dashboard
+    {% elif workspace_category in ['exams', 'government'] %}Competitive Exams Dashboard
+    {% elif workspace_category in ['admin', 'professor'] %}Faculty Dashboard
+    {% else %}Dashboard{% endif %} — DocMind AI
+{% endblock %}
+
+{% block header_title %}
+    {% if workspace_category == 'school' %}School Dashboard
+    {% elif workspace_category in ['college', 'engineering'] %}Engineering Dashboard
+    {% elif workspace_category in ['exams', 'government'] %}Competitive Exams
+    {% elif workspace_category in ['admin', 'professor'] %}Faculty Desk
+    {% else %}Dashboard{% endif %}
+{% endblock %}
 
 {% block content %}
-<div class="container-fluid p-0">
-
-    <!-- Header Banner Card (Dynamic based on selected Category) -->
-    <div class="p-4 rounded-4 mb-4" style="background: var(--kinto-card-sand); border: 1px solid var(--border-kinto-sand);">
-        <div class="row align-items-center">
-            <div class="col-md-8">
+<!-- Personalized Welcome Banner -->
+<section class="dm-banner">
+    <div class="row align-items-center g-3 position-relative" style="z-index: 2;">
+        <div class="col-lg-8">
+            <span class="dm-badge dm-badge-champagne mb-3">
+                {% if workspace_category == 'school' %}School Zone · Std 1–12
+                {% elif workspace_category in ['college', 'engineering'] %}B.E. &amp; M.E. Engineering Workspace
+                {% elif workspace_category in ['exams', 'government'] %}Competitive Examination Track
+                {% elif workspace_category in ['admin', 'professor'] %}Professor &amp; Faculty Desk
+                {% else %}Academic Overview{% endif %}
+            </span>
+            <h1 class="mb-2" style="font-size: clamp(1.65rem, 2.8vw, 2.25rem);">
+                Welcome back, {{ session.get('username', 'Scholar') }}.
+            </h1>
+            <p class="mb-0" style="font-size: 0.96rem; max-width: 580px;">
                 {% if workspace_category == 'school' %}
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 font-monospace small mb-2">School Zone Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">School Student & Parent Portal</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access CBSE/State syllabus notes, solve homework step-by-step, and track study duration charts.</p>
+                    Manage CBSE and State Board textbooks, review mapped chapters, and solve homework step-by-step.
                 {% elif workspace_category in ['college', 'engineering'] %}
-                    <span class="badge bg-success text-white rounded-pill px-3 py-1 font-monospace small mb-2">B.E &amp; M.E Zone Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">B.E &amp; M.E Engineering Workspace</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Access Anna University B.E/M.E semester subject vaults (Sem 1-8), debug lab codes, and practice placements aptitudes.</p>
+                    Access semester subject vaults, analyze lecture PDFs, debug lab code, and prepare for placements.
                 {% elif workspace_category in ['exams', 'government'] %}
-                    <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-monospace small mb-2">Govt Exams Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Government &amp; Competitive Exams Portal</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Track UPSC civil services, Samacheer Kalvi TNPSC state books, and IBPS bank mock exams using custom calendars.</p>
+                    Stay on top of UPSC, TNPSC, SSC, and Bank PO study plans with citation-grounded mock diagnostics.
                 {% elif workspace_category in ['admin', 'professor'] %}
-                    <span class="badge bg-purple text-white rounded-pill px-3 py-1 font-monospace small mb-2" style="background: #a855f7;">Professor Desk Active</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Professor Reading &amp; Faculty Desk</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Generate automated Part A/B exam question papers, review HOD analytics, and audit NAAC compliance logs.</p>
+                    Draft Part A/B question papers, track department syllabus completion, and audit NAAC/NBA compliance.
                 {% else %}
-                    <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace small mb-2">General Overview</span>
-                    <h1 class="font-serif display-6 fw-bold text-dark mb-2">Intellectual Knowledge Panel</h1>
-                    <p class="text-secondary lead mb-0" style="font-size: 1.05rem;">Manage documents, query semantic vectors, and solve multi-unit syllabi topics.</p>
+                    Organize academic documents, query semantic vectors, and accelerate revision from one calm workspace.
                 {% endif %}
-            </div>
-            <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                <a href="/workspace/select" class="btn btn-outline-dark rounded-pill px-3 me-2 fw-bold">
-                    <i class="fa-solid fa-layer-group me-1"></i>Switch Zone
-                </a>
-                <a href="{{ url_for('upload_page') }}" class="btn btn-dark rounded-pill px-3 fw-bold">
-                    <i class="fa-solid fa-cloud-arrow-up me-2"></i>Upload PDF
-                </a>
-            </div>
+            </p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="{{ url_for('upload_page') }}" class="dm-btn dm-btn-primary">
+                <i class="fa-solid fa-cloud-arrow-up"></i>Upload Document
+            </a>
+            <a href="{{ url_for('chat_page') }}" class="dm-btn dm-btn-secondary">
+                <i class="fa-solid fa-comments"></i>Ask AI
+            </a>
         </div>
     </div>
+</section>
 
-    <!-- Quick Metrics (Kinto Soft Linen Cards) -->
-    <div class="row g-4 mb-4">
-        <div class="col-md-4">
-            <div class="p-4 bg-white rounded-4 border shadow-sm d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-secondary small fw-bold text-uppercase tracking-wide">Total Documents</div>
-                    <h2 class="font-serif display-6 fw-bold text-dark mb-0">{{ total_docs }}</h2>
-                </div>
-                <div class="rounded-3 p-3 bg-light text-dark fs-3">
-                    <i class="fa-solid fa-file-pdf"></i>
-                </div>
+<!-- Document & Learning Statistics -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card h-100">
+            <div>
+                <div class="dm-stat-label">Total Documents</div>
+                <div class="dm-stat-value">{{ total_docs }}</div>
+                <div class="dm-stat-meta">Indexed in library</div>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="p-4 bg-white rounded-4 border shadow-sm d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-secondary small fw-bold text-uppercase tracking-wide">AI Vector Ready</div>
-                    <h2 class="font-serif display-6 fw-bold text-dark mb-0">{{ processed_docs }}</h2>
-                </div>
-                <div class="rounded-3 p-3 bg-light text-info fs-3">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="p-4 bg-white rounded-4 border shadow-sm d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-secondary small fw-bold text-uppercase tracking-wide">Knowledge Queries</div>
-                    <h2 class="font-serif display-6 fw-bold text-dark mb-0">{{ total_queries }}</h2>
-                </div>
-                <div class="rounded-3 p-3 bg-light text-purple fs-3">
-                    <i class="fa-solid fa-circle-question"></i>
-                </div>
-            </div>
+            <span class="dm-stat-icon"><i class="fa-solid fa-file-lines"></i></span>
         </div>
     </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card h-100">
+            <div>
+                <div class="dm-stat-label">AI Vector Ready</div>
+                <div class="dm-stat-value">{{ processed_docs }}</div>
+                <div class="dm-stat-meta">Ready for RAG Q&amp;A</div>
+            </div>
+            <span class="dm-stat-icon warm"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card h-100">
+            <div>
+                <div class="dm-stat-label">Knowledge Queries</div>
+                <div class="dm-stat-value">{{ total_queries }}</div>
+                <div class="dm-stat-meta">Citation lookups</div>
+            </div>
+            <span class="dm-stat-icon"><i class="fa-solid fa-comments"></i></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card h-100">
+            <div>
+                <div class="dm-stat-label">Readiness Index</div>
+                <div class="dm-stat-value">{% if processed_docs > 0 %}{{ ((processed_docs / (total_docs if total_docs > 0 else 1)) * 100) | round | int }}%{% else %}0%{% endif %}</div>
+                <div class="dm-stat-meta">Library completion</div>
+            </div>
+            <span class="dm-stat-icon warm"><i class="fa-solid fa-chart-line"></i></span>
+        </div>
+    </div>
+</div>
 
-    <!-- Category Specific Zone Tools & Dynamic Quick Links -->
-    <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
-        <h4 class="font-serif fw-bold text-dark mb-3">
-            <i class="fa-solid fa-screwdriver-wrench text-primary me-2"></i>Active Workspace Quick Access
-        </h4>
-        
-        <div class="row g-3">
+<!-- Folder-Based Navigation Grid -->
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h2 class="dm-card-title mb-0">Academic Folders</h2>
+            <p class="small mb-0" style="color: var(--text-secondary);">Jump directly into curated subject and study vaults</p>
+        </div>
+        <a href="{{ url_for('library_page') }}" class="dm-btn dm-btn-ghost dm-btn-sm">Manage All Folders <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-6">
+        <div class="col dm-reveal"><a href="/workspace/set/school" class="dm-folder-card h-100">{{ folder_icon('school', 50) }}<div><div class="dm-folder-name">School</div><div class="dm-folder-meta">Std 1–12</div></div></a></div>
+        <div class="col dm-reveal"><a href="/workspace/set/college" class="dm-folder-card h-100">{{ folder_icon('engineering', 50) }}<div><div class="dm-folder-name">Engineering</div><div class="dm-folder-meta">Sem 1–8</div></div></a></div>
+        <div class="col dm-reveal"><a href="/workspace/set/exams" class="dm-folder-card h-100">{{ folder_icon('exams', 50) }}<div><div class="dm-folder-name">Govt Exams</div><div class="dm-folder-meta">UPSC · TNPSC</div></div></a></div>
+        <div class="col dm-reveal"><a href="/portal/research_rag" class="dm-folder-card h-100">{{ folder_icon('research', 50) }}<div><div class="dm-folder-name">Research</div><div class="dm-folder-meta">IEEE · Thesis</div></div></a></div>
+        <div class="col dm-reveal"><a href="{{ url_for('summary_page') }}" class="dm-folder-card h-100">{{ folder_icon('ai_notes', 50) }}<div><div class="dm-folder-name">AI Notes</div><div class="dm-folder-meta">Summaries</div></div></a></div>
+        <div class="col dm-reveal"><a href="{{ url_for('library_page') }}" class="dm-folder-card h-100">{{ folder_icon('favorites', 50) }}<div><div class="dm-folder-name">Favorites</div><div class="dm-folder-meta">Pinned Docs</div></div></a></div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="dm-card mb-4">
+    <div class="dm-card-header">
+        <div>
+            <h2 class="dm-card-title">Quick Actions</h2>
+            <p class="small mb-0" style="color: var(--dm-text-secondary);">Tailored shortcuts for your active workspace</p>
+        </div>
+        <a href="{{ url_for('select_workspace') }}" class="dm-btn dm-btn-ghost dm-btn-sm">Switch Zone <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="row g-3">
+        {% if workspace_category == 'school' %}
+            <div class="col-md-4"><a href="/portal/homework_ai" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-lightbulb me-2" style="color: var(--dm-emerald);"></i>Homework AI Solver</div><div class="small" style="color: var(--dm-text-secondary);">Step-by-step guided clues for math and science doubts.</div></a></div>
+            <div class="col-md-4"><a href="{{ url_for('school_portal_page') }}" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-graduation-cap me-2" style="color: var(--dm-emerald);"></i>Std 1–12 Portal</div><div class="small" style="color: var(--dm-text-secondary);">Browse NCERT &amp; State Board subjects by grade.</div></a></div>
+            <div class="col-md-4"><a href="/portal/parent_dashboard" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-eye me-2" style="color: var(--dm-emerald);"></i>Parent Monitor</div><div class="small" style="color: var(--dm-text-secondary);">Review study hours and assessment progress.</div></a></div>
+        {% elif workspace_category in ['college', 'engineering'] %}
+            <div class="col-md-4"><a href="/portal/semester_vault" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-vault me-2" style="color: var(--dm-emerald);"></i>Semester Subject Vault</div><div class="small" style="color: var(--dm-text-secondary);">Reference books and syllabus guides for Sem 1–8.</div></a></div>
+            <div class="col-md-4"><a href="/portal/lab_manual_ai" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-code me-2" style="color: var(--dm-emerald);"></i>Lab &amp; Code Solver</div><div class="small" style="color: var(--dm-text-secondary);">Debug C, Python, Java programs and circuit logic.</div></a></div>
+            <div class="col-md-4"><a href="/portal/ug_placement" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-briefcase me-2" style="color: var(--dm-emerald);"></i>Placement AI Trainer</div><div class="small" style="color: var(--dm-text-secondary);">Practice aptitude patterns and interview prep.</div></a></div>
+        {% elif workspace_category in ['exams', 'government'] %}
+            <div class="col-md-4"><a href="/portal/central_exams" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-landmark me-2" style="color: var(--dm-emerald);"></i>UPSC &amp; Central Vault</div><div class="small" style="color: var(--dm-text-secondary);">NCERT indexes, PYQs, and study guides.</div></a></div>
+            <div class="col-md-4"><a href="/portal/state_exams" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-map-location-dot me-2" style="color: var(--dm-emerald);"></i>TNPSC State Vault</div><div class="small" style="color: var(--dm-text-secondary);">Samacheer Kalvi notes and Group 1/2/4 prep.</div></a></div>
+            <div class="col-md-4"><a href="/portal/mock_test_ai" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-square-poll-vertical me-2" style="color: var(--dm-emerald);"></i>Mock Test Analyzer</div><div class="small" style="color: var(--dm-text-secondary);">Spot weak areas and verify answer keys quickly.</div></a></div>
+        {% elif workspace_category in ['admin', 'professor'] %}
+            <div class="col-md-4"><a href="/portal/ai_question_maker" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-file-circle-plus me-2" style="color: var(--dm-emerald);"></i>Question Paper Maker</div><div class="small" style="color: var(--dm-text-secondary);">Draft Part A &amp; B exam papers from syllabus units.</div></a></div>
+            <div class="col-md-4"><a href="{{ url_for('syllabus_auditor_page') }}" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-clipboard-check me-2" style="color: var(--dm-emerald);"></i>Accreditation Auditor</div><div class="small" style="color: var(--dm-text-secondary);">Review NAAC/NBA syllabus compliance logs.</div></a></div>
+            <div class="col-md-4"><a href="/portal/hod_dashboard" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-chart-pie me-2" style="color: var(--dm-emerald);"></i>HOD Analytics Console</div><div class="small" style="color: var(--dm-text-secondary);">Track department coverage and resource health.</div></a></div>
+        {% else %}
+            <div class="col-md-4"><a href="{{ url_for('upload_page') }}" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-cloud-arrow-up me-2" style="color: var(--dm-emerald);"></i>Upload Textbook</div><div class="small" style="color: var(--dm-text-secondary);">Extract chunks, vectors, summaries, and formulas.</div></a></div>
+            <div class="col-md-4"><a href="{{ url_for('syllabus_page') }}" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-book-open me-2" style="color: var(--dm-emerald);"></i>Map Syllabus</div><div class="small" style="color: var(--dm-text-secondary);">Link Units I–V to exact reference pages.</div></a></div>
+            <div class="col-md-4"><a href="{{ url_for('flashcards_page') }}" class="dm-card dm-card-hover d-block h-100 p-3"><div class="fw-semibold mb-1"><i class="fa-solid fa-layer-group me-2" style="color: var(--dm-emerald);"></i>Active Recall Cards</div><div class="small" style="color: var(--dm-text-secondary);">Revise key concepts with 3D flip flashcards.</div></a></div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Learning Progress + Recent Activity -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="dm-card h-100">
+            <div class="dm-card-header">
+                <h2 class="dm-card-title">Learning Progress</h2>
+                <a href="{{ url_for('analytics_page') }}" class="dm-btn dm-btn-ghost dm-btn-sm">Analytics <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
             {% if workspace_category == 'school' %}
-                <!-- School Zone Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/homework_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-lightbulb me-2"></i>Doubt &amp; Homework AI</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Ask academic homework questions and get guided clue steps solver explanations.</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Std 10 Mathematics (CBSE)</span><span class="dm-mono" style="color: var(--dm-emerald);">80%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 80%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/school_onboarding" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-sliders me-2"></i>Syllabus Board Setup</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Select CBSE or State Board and map classes standard settings (Std 1 to 12).</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Std 10 Science (NCERT)</span><span class="dm-mono" style="color: var(--dm-emerald);">58%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 58%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/parent_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-warning mb-1"><i class="fa-solid fa-eye me-2"></i>Parent Monitor</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track children study hours log records and review quiz assessment scores.</p>
-                    </a>
+                <div class="p-3 rounded-3 mt-4" style="background: var(--dm-champagne-soft); border: 1px solid var(--dm-champagne-border);">
+                    <div class="small fw-semibold" style="color: var(--dm-emerald-deep);"><i class="fa-solid fa-bell me-2"></i>Next Spaced Recall Review</div>
+                    <div class="small mt-1" style="color: var(--dm-text-secondary);">Quadratic Equations · Unit II flashcards are scheduled for review today.</div>
                 </div>
             {% elif workspace_category in ['college', 'engineering'] %}
-                <!-- College & B.E Engineering Zone Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/semester_vault" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-vault me-2"></i>Semester Subject Vault</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Browse Anna University B.E/M.E reference book links and syllabus lists for semesters 1-8.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/lab_manual_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-code me-2"></i>Lab &amp; Code Solver</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Input C/Python lab guides, circuit derivations, or debug programming compile errors.</p>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="/portal/ug_placement" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-briefcase me-2"></i>Placement AI Trainer</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Solve technical aptitude mocks, practice resumes formatting and corporate patterns.</p>
-                    </a>
+                <div class="row g-2">
+                    <div class="col-sm-6"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="dm-badge dm-badge-emerald mb-2">CS8491</span><div class="fw-semibold small">Database Systems</div><div class="small mt-1" style="color: var(--dm-text-secondary);">Units 1–5 mapped to textbook pages.</div></div></div>
+                    <div class="col-sm-6"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="dm-badge dm-badge-emerald mb-2">CS8492</span><div class="fw-semibold small">Computer Networks</div><div class="small mt-1" style="color: var(--dm-text-secondary);">TCP/IP flashcards ready for recall.</div></div></div>
+                    <div class="col-sm-6"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="dm-badge dm-badge-champagne mb-2">CS8493</span><div class="fw-semibold small">Operating Systems</div><div class="small mt-1" style="color: var(--dm-text-secondary);">CPU scheduling notes vectorized.</div></div></div>
+                    <div class="col-sm-6"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="dm-badge dm-badge-emerald mb-2">CS8451</span><div class="fw-semibold small">Design of Algorithms</div><div class="small mt-1" style="color: var(--dm-text-secondary);">Dynamic programming quiz active.</div></div></div>
                 </div>
             {% elif workspace_category in ['exams', 'government'] %}
-                <!-- Government & Competitive Exams Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/competitive_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-calendar-days me-2"></i>Aspirant Study Tracker</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Log daily schedules, track goal coverage progress and calendar milestones.</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Indian Polity (Samacheer / Laxmikanth)</span><span class="dm-mono" style="color: var(--dm-emerald);">75%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 75%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/state_exams" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-map-location-dot me-2"></i>TNPSC State Vault</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Syllabus notes, Samacheer Kalvi school textbooks and regional mock papers.</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Quantitative Aptitude Practice</span><span class="dm-mono" style="color: var(--dm-emerald);">62%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 62%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/mock_test_ai" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-info mb-1"><i class="fa-solid fa-square-poll-vertical me-2"></i>Mock Test Analyzer</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Upload mock answer sheets to highlight weak areas and correct answers.</p>
-                    </a>
+                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mt-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;">
+                    <span class="small fw-medium">Focus Topic: Constitutional Amendments</span>
+                    <span class="dm-badge dm-badge-warning">Needs Review</span>
                 </div>
             {% elif workspace_category in ['admin', 'professor'] %}
-                <!-- Professor Reading & Faculty Desk Tools -->
-                <div class="col-md-4">
-                    <a href="/portal/ai_question_maker" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-note-sticky me-2"></i>Question Maker</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Generate term examination Part A &amp; B question paper drafts instantly from syllabus.</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">NAAC Criteria 3.2 Compliance</span><span class="dm-mono" style="color: var(--dm-emerald);">95%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 95%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/dean_auditor" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-building-circle-check me-2"></i>Accreditation Audit</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Track NBA, NAAC self-assessment checklist status audits logs.</p>
-                    </a>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">NBA Course File Mapping</span><span class="dm-mono" style="color: var(--dm-emerald);">68%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 68%;"></div></div>
                 </div>
-                <div class="col-md-4">
-                    <a href="/portal/hod_dashboard" class="p-3 bg-light rounded-3 border d-block text-decoration-none text-dark h-100">
-                        <h6 class="fw-bold text-purple mb-1" style="color: #a855f7;"><i class="fa-solid fa-chart-pie me-2"></i>HOD Analytics</h6>
-                        <p class="text-muted small mb-0" style="font-size: 0.76rem;">Review department syllabus completion levels and resource alerts charts.</p>
-                    </a>
+                <div class="mt-3">
+                    <a href="/portal/ai_question_maker" class="dm-btn dm-btn-primary dm-btn-sm"><i class="fa-solid fa-wand-magic-sparkles"></i>Generate Part A/B Paper</a>
+                </div>
+            {% else %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Syllabus Coverage</span><span class="dm-mono" style="color: var(--dm-emerald);">82%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 82%;"></div></div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Recall Retention</span><span class="dm-mono" style="color: var(--dm-emerald);">91%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 91%;"></div></div>
                 </div>
             {% endif %}
         </div>
     </div>
 
-    <!-- Dynamic Category Dashboard Workspace Panels -->
-    {% if workspace_category == 'school' %}
-        <!-- School Workspace Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-graduation-cap text-warning me-2"></i>Syllabus Mapped Progress</h5>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
-                            <span>Standard 10 Mathematics (CBSE)</span>
-                            <span>80% Mapped</span>
-                        </div>
-                        <div class="progress" style="height: 8px; border-radius: 4px; background: #e2dacd;">
-                            <div class="progress-bar bg-warning" role="progressbar" style="width: 80%; border-radius: 4px;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
-                            <span>Standard 10 Science (CBSE)</span>
-                            <span>45% Mapped</span>
-                        </div>
-                        <div class="progress" style="height: 8px; border-radius: 4px; background: #e2dacd;">
-                            <div class="progress-bar bg-warning" role="progressbar" style="width: 45%; border-radius: 4px;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="p-3 rounded-3 mt-4" style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2);">
-                        <div class="small fw-bold text-dark mb-1"><i class="fa-solid fa-bell me-2 text-warning"></i>Next Study Alert: Spaced Repetition</div>
-                        <p class="text-secondary small mb-0" style="font-size: 0.76rem;">Topic: "Quadratic Equations - Unit II" is scheduled for active recall review today.</p>
+    <div class="col-lg-5">
+        <div class="dm-card h-100">
+            <div class="dm-card-header">
+                <h2 class="dm-card-title">Recent Activity</h2>
+                <a href="{{ url_for('study_planner_page') }}" class="dm-btn dm-btn-ghost dm-btn-sm">Planner</a>
+            </div>
+            <div class="d-flex flex-column gap-3">
+                <div class="d-flex gap-3 align-items-start pb-3" style="border-bottom: 1px solid var(--dm-border);">
+                    <span class="dm-stat-icon" style="width: 34px; height: 34px; font-size: 0.82rem;"><i class="fa-solid fa-database"></i></span>
+                    <div>
+                        <div class="small fw-semibold">Vector index synced</div>
+                        <div class="small" style="color: var(--dm-text-secondary);">{{ processed_docs }} document(s) ready for page-cited retrieval.</div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-line text-warning me-2"></i>Parent Activity &amp; Time Log</h5>
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                        <div>
-                            <div class="fw-bold text-dark small">Total Study Duration</div>
-                            <span class="text-muted small">This week active sessions</span>
-                        </div>
-                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">12.5 Hours</span>
+                <div class="d-flex gap-3 align-items-start pb-3" style="border-bottom: 1px solid var(--dm-border);">
+                    <span class="dm-stat-icon warm" style="width: 34px; height: 34px; font-size: 0.82rem;"><i class="fa-solid fa-layer-group"></i></span>
+                    <div>
+                        <div class="small fw-semibold">Spaced repetition reminder</div>
+                        <div class="small" style="color: var(--dm-text-secondary);">Review your active flashcard deck to preserve retention.</div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                        <div>
-                            <div class="fw-bold text-dark small">Quiz Mock Performance</div>
-                            <span class="text-muted small">Bloom's Taxonomy Level 2 Quiz</span>
-                        </div>
-                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">88% Avg</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="fw-bold text-dark small">Homework Solved Requests</div>
-                            <span class="text-muted small">Guided clue-steps generated</span>
-                        </div>
-                        <span class="badge bg-warning bg-opacity-10 text-dark border border-warning rounded-pill px-3 py-1 font-monospace">18 Solved</span>
+                </div>
+                <div class="d-flex gap-3 align-items-start">
+                    <span class="dm-stat-icon" style="width: 34px; height: 34px; font-size: 0.82rem;"><i class="fa-solid fa-book-open"></i></span>
+                    <div>
+                        <div class="small fw-semibold">Syllabus mapping available</div>
+                        <div class="small" style="color: var(--dm-text-secondary);">Upload a syllabus PDF to match units directly to pages.</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-    {% elif workspace_category in ['college', 'engineering'] %}
-        <!-- College Workspace Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-7">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-list-check text-success me-2"></i>Semester Subject Mappings (Sem 1-8)</h5>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 border bg-light h-100">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8491</span>
-                                <h6 class="fw-bold text-dark mb-1">Database Systems</h6>
-                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Unit 1 to 5 mapped to reference textbook pages.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 border bg-light h-100">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8492</span>
-                                <h6 class="fw-bold text-dark mb-1">Computer Networks</h6>
-                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">3D Flashcards generated for TCP/IP network model.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 border bg-light h-100">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8493</span>
-                                <h6 class="fw-bold text-dark mb-1">Operating Systems</h6>
-                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Unit 3 scheduler algorithms simulation ready.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-3 rounded-3 border bg-light h-100">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1 font-monospace small mb-2">CS8451</span>
-                                <h6 class="fw-bold text-dark mb-1">Design of Algorithms</h6>
-                                <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Practice exams configured for dynamic programming.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-5">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-code text-success me-2"></i>Lab Manual &amp; Compiler Workspace</h5>
-                    <div class="p-3 rounded-3 bg-dark text-success font-monospace mb-3" style="font-size: 0.76rem; border: 1px solid #10b981; min-height: 120px;">
-                        <div>$ gcc stack_implementation.c -o stack</div>
-                        <div class="text-white">$ ./stack</div>
-                        <div class="text-secondary">&gt;&gt; Stack size: 5 elements initialized</div>
-                        <div class="text-secondary">&gt;&gt; Push: 42 pushed onto memory stack</div>
-                        <div class="text-warning">&gt;&gt; Warning: memory leak detected on line 18</div>
-                    </div>
-                    <div class="d-grid">
-                        <button class="btn btn-success btn-sm rounded-pill fw-bold" onclick="alert('Compiler simulator loaded!')">
-                            <i class="fa-solid fa-terminal me-2"></i>Launch Lab Solver Terminal
-                        </button>
-                    </div>
-                </div>
-            </div>
+<!-- Recent Documents Table -->
+<div class="dm-card">
+    <div class="dm-card-header">
+        <div>
+            <h2 class="dm-card-title">Recent Documents</h2>
+            <p class="small mb-0" style="color: var(--dm-text-secondary);">Your latest uploaded textbooks and notes</p>
         </div>
-
-    {% elif workspace_category == 'research' %}
-        <!-- PG & Research Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-8">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-newspaper text-danger me-2"></i>IEEE / Springer RAG Literature Index</h5>
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0 text-dark small" style="font-size: 0.8rem;">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Article Reference</th>
-                                    <th>Citations</th>
-                                    <th>Abstract summary status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="fw-bold">RAG_Architecture_2025_IEEE.pdf</td>
-                                    <td>12 Citation references</td>
-                                    <td><span class="badge bg-danger bg-opacity-10 text-danger border border-danger rounded-pill">Ready</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="fw-bold">IoT_SmartGrid_Security_Springer.pdf</td>
-                                    <td>18 Citation references</td>
-                                    <td><span class="badge bg-danger bg-opacity-10 text-danger border border-danger rounded-pill">Ready</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-lightbulb text-danger me-2"></i>Patent Idea Canvas</h5>
-                    <div class="p-3 rounded-3 border bg-light mb-3">
-                        <h6 class="fw-bold text-dark mb-1">Blockchain IoT Logistics Tracker</h6>
-                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Smart contracts flow map generated successfully.</p>
-                    </div>
-                    <a href="/portal/project_ai_ideator" class="btn btn-outline-danger btn-sm rounded-pill w-100 fw-bold">
-                        <i class="fa-solid fa-plus me-1"></i>Generate New Patent Concept
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    {% elif workspace_category in ['exams', 'government'] %}
-        <!-- Competitive Exams Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-calendar text-info me-2"></i>Aspirant Study Planner</h5>
-                    <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border mb-3">
-                        <div class="fs-2 text-info"><i class="fa-solid fa-clock-rotate-left"></i></div>
-                        <div>
-                            <h6 class="fw-bold text-dark mb-0">Daily Schedule Tracking</h6>
-                            <span class="text-muted small">Topic: Samacheer Indian Polity (Unit IV)</span>
-                        </div>
-                    </div>
-                    <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%; border-radius: 3px;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    <span class="text-muted small mt-1 d-block text-end">75% daily goals achieved</span>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-triangle-exclamation text-info me-2"></i>Weak Topics Diagnostics</h5>
-                    <div class="p-3 bg-light rounded-3 border mb-2 d-flex justify-content-between align-items-center">
-                        <span class="fw-bold text-dark small">Indian Constitution Amendments</span>
-                        <span class="badge bg-danger rounded-pill">Need Practice</span>
-                    </div>
-                    <div class="p-3 bg-light rounded-3 border d-flex justify-content-between align-items-center">
-                        <span class="fw-bold text-dark small">Quantitative Aptitude: Probability</span>
-                        <span class="badge bg-danger rounded-pill">Need Practice</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    {% elif workspace_category == 'skills' %}
-        <!-- Skill Hub Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-7">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-keyboard text-primary me-2"></i>DSA Coding Compiler Workspace</h5>
-                    <div class="p-3 rounded-3 bg-dark text-primary font-monospace mb-3" style="font-size: 0.76rem; border: 1px solid #064e3b; min-height: 110px;">
-                        <div># python3 dfs_traversal.py</div>
-                        <div class="text-secondary">&gt;&gt; Graph DFS nodes visited: [A, B, D, E, C, F]</div>
-                        <div class="text-success">&gt;&gt; All test cases passed successfully! (Runtime: 12ms)</div>
-                    </div>
-                    <button class="btn btn-primary btn-sm rounded-pill fw-bold w-100" onclick="alert('Coding compiler loaded!')">
-                        <i class="fa-solid fa-code me-2"></i>Open Practice Editor
-                    </button>
-                </div>
-            </div>
-
-            <div class="col-md-5">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-briefcase text-primary me-2"></i>Student Freelance Gigs Marketplace</h5>
-                    <div class="p-3 rounded-3 border bg-light mb-3">
-                        <div class="d-flex justify-content-between mb-1">
-                            <h6 class="fw-bold text-dark mb-0">React Web Application</h6>
-                            <span class="fw-bold text-primary small">$150</span>
-                        </div>
-                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Build a responsive student scheduler dashboard.</p>
-                    </div>
-                    <div class="p-3 rounded-3 border bg-light">
-                        <div class="d-flex justify-content-between mb-1">
-                            <h6 class="fw-bold text-dark mb-0">Python Data Parsing Script</h6>
-                            <span class="fw-bold text-primary small">$80</span>
-                        </div>
-                        <p class="text-secondary small mb-0" style="font-size: 0.74rem;">Extract citations references from text PDFs.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    {% elif workspace_category in ['admin', 'professor'] %}
-        <!-- Admin & Faculty Custom Panel -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-user-shield text-purple me-2"></i>Part A/B Exam Paper Generator</h5>
-                    <p class="text-secondary small">Instantly compile examination question drafts from mapped syllabus units:</p>
-                    
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold text-dark">Syllabus Input Reference</label>
-                        <select class="form-select form-select-sm rounded-pill">
-                            <option>CS8491 - Database Systems (Unit 1 to 5)</option>
-                            <option>CS8492 - Computer Networks (Unit 1 to 5)</option>
-                        </select>
-                    </div>
-                    <button class="btn btn-purple btn-sm rounded-pill fw-bold w-100" style="background: purple; border: none; color: white;" onclick="alert('Question paper generator active!')">
-                        <i class="fa-solid fa-magic me-2"></i>Draft Part A/B Questions
-                    </button>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
-                    <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie text-purple me-2"></i>HOD Accreditations &amp; NAAC Checklist</h5>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
-                            <span>NAAC Criteria 3.2 Audit Log</span>
-                            <span>95% Audited</span>
-                        </div>
-                        <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
-                            <div class="progress-bar bg-purple" role="progressbar" style="width: 95%; border-radius: 3px; background: purple;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between text-secondary small fw-bold mb-1">
-                            <span>NBA Syllabus Course Files</span>
-                            <span>60% Mapped</span>
-                        </div>
-                        <div class="progress" style="height: 6px; border-radius: 3px; background: #e2dacd;">
-                            <div class="progress-bar bg-purple" role="progressbar" style="width: 60%; border-radius: 3px; background: purple;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    {% endif %}
-
-    <!-- Recent Document Library -->
-    <div class="p-4 bg-white rounded-4 border shadow-sm">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="font-serif fw-bold text-dark mb-0"><i class="fa-solid fa-folder-open text-primary me-2"></i>Recent Document Library</h4>
-            <a href="{{ url_for('library_page') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">View All Documents</a>
-        </div>
-
-        {% if documents %}
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light text-uppercase small text-secondary">
-                        <tr>
-                            <th>Document Title</th>
-                            <th>Pages</th>
-                            <th>Status</th>
-                            <th>Uploaded</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for doc in documents %}
-                        <tr>
-                            <td class="fw-bold text-dark">
-                                <i class="fa-solid fa-file-pdf text-danger me-2"></i>{{ doc.original_filename }}
-                            </td>
-                            <td>{{ doc.total_pages or 'N/A' }}</td>
-                            <td>
-                                {% if doc.status == 'processed' %}
-                                    <span class="badge bg-success">Ready (RAG Active)</span>
-                                {% else %}
-                                    <span class="badge bg-warning text-dark">Processing...</span>
-                                {% endif %}
-                            </td>
-                            <td class="small text-muted">{{ doc.created_at }}</td>
-                            <td>
-                                <a href="{{ url_for('chat_page') }}?doc_id={{ doc.doc_id }}" class="btn btn-sm btn-dark rounded-pill px-3 me-1">Ask Q&A</a>
-                                <a href="{{ url_for('flashcards_page') }}?doc_id={{ doc.doc_id }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">Flashcards</a>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% else %}
-            <div class="text-center py-5">
-                <i class="fa-solid fa-cloud-arrow-up display-3 text-muted mb-3"></i>
-                <h5 class="fw-bold text-dark">No Documents Uploaded Yet</h5>
-                <p class="text-secondary small mb-3">Upload your textbook PDF to enable RAG Q&A, syllabus mapping, and 3D flashcards.</p>
-                <a href="{{ url_for('upload_page') }}" class="btn btn-dark rounded-pill px-4 py-2 fw-bold">Upload Your First PDF</a>
-            </div>
-        {% endif %}
+        <a href="{{ url_for('library_page') }}" class="dm-btn dm-btn-secondary dm-btn-sm">View All Library</a>
     </div>
 
+    {% if documents %}
+        <div class="dm-table-wrap">
+            <table class="dm-table">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Size</th>
+                        <th>Status</th>
+                        <th>Uploaded</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="dm-stat-icon" style="width: 32px; height: 32px; font-size: 0.82rem;">
+                                    <i class="fa-solid {% if doc.file_type == 'pdf' %}fa-file-pdf{% elif doc.file_type == 'docx' %}fa-file-word{% else %}fa-file-lines{% endif %}"></i>
+                                </span>
+                                <span class="fw-semibold">{{ doc.filename }}</span>
+                            </div>
+                        </td>
+                        <td class="dm-mono small" style="color: var(--dm-text-secondary);">{{ (doc.file_size / 1024) | round(1) }} KB</td>
+                        <td>
+                            {% if doc.status == 'completed' %}
+                                <span class="dm-badge dm-badge-success">Ready</span>
+                            {% elif doc.status == 'failed' %}
+                                <span class="dm-badge dm-badge-danger">Failed</span>
+                            {% else %}
+                                <span class="dm-badge dm-badge-warning">Processing</span>
+                            {% endif %}
+                        </td>
+                        <td class="dm-mono small" style="color: var(--dm-text-secondary);">{{ (doc.uploaded_at | string).split(' ')[0] if doc.uploaded_at else '—' }}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ url_for('chat_page') }}?doc_id={{ doc.id }}" class="dm-btn dm-btn-primary dm-btn-sm">Ask AI</a>
+                                <a href="{{ url_for('flashcards_page') }}?doc_id={{ doc.id }}" class="dm-btn dm-btn-secondary dm-btn-sm">Cards</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="dm-empty">
+            <div class="dm-empty-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h4 class="dm-serif mb-1">No documents uploaded yet</h4>
+            <p class="small mb-3" style="color: var(--dm-text-secondary);">Upload a PDF, DOCX, or TXT file to enable RAG chat, summaries, flashcards, and quizzes.</p>
+            <a href="{{ url_for('upload_page') }}" class="dm-btn dm-btn-primary">Upload Your First Document</a>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

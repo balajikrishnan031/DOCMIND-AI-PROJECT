@@ -1,269 +1,208 @@
 {% extends 'base.html' %}
 
-{% block title %}Ask AI Q&A - DocMind AI{% endblock %}
+{% block title %}AI Chat — DocMind AI{% endblock %}
+{% block header_title %}AI Chat{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-3" style="height: calc(100vh - 4rem);">
-    <div class="chat-container">
-        
-        <!-- Left Selection Panel -->
-        <div class="glass-panel p-3 chat-sidebar d-none d-lg-flex">
-            <h5 class="text-white mb-3"><i class="fa-solid fa-square-poll-horizontal text-primary me-2"></i>Knowledge Source</h5>
-            <p class="text-secondary small mb-4">Select the specific document scope to constrain semantic Q&A queries.</p>
-            
-            <div class="flex-grow-1 overflow-y-auto mb-3" style="max-height: calc(100% - 100px);">
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="radio" name="scopeRadio" id="scopeAll" value="" checked>
-                    <label class="form-check-label text-white small font-weight-semibold" for="scopeAll">
-                        <i class="fa-solid fa-globe text-secondary me-1"></i> Search All Library
-                    </label>
+<div class="dm-chat-grid">
+    <!-- Left Scope Selector -->
+    <div class="dm-card d-flex flex-column p-3">
+        <h3 class="dm-card-title mb-1" style="font-size: 1rem;">Knowledge Scope</h3>
+        <p class="small mb-3" style="color: var(--dm-text-secondary); font-size: 0.78rem;">Limit answers to a specific document or search your full library.</p>
+
+        <div class="flex-grow-1 overflow-y-auto" id="documentScopeList">
+            <label class="d-flex align-items-center gap-2 p-2 rounded-2 mb-1" style="cursor: pointer; background: var(--dm-cream);">
+                <input class="form-check-input mt-0" type="radio" name="scopeRadio" id="scopeAll" value="" {% if not request.args.get('doc_id') %}checked{% endif %}>
+                <span class="small fw-semibold"><i class="fa-solid fa-globe me-1" style="color: var(--dm-emerald);"></i>All Library</span>
+            </label>
+            <hr class="my-2" style="border-color: var(--dm-border);">
+            {% for doc in documents %}
+                <label class="d-flex align-items-start gap-2 p-2 rounded-2 mb-1" style="cursor: pointer;">
+                    <input class="form-check-input mt-1" type="radio" name="scopeRadio" id="scopeDoc{{ doc.id }}" value="{{ doc.id }}" {% if request.args.get('doc_id', type=int) == doc.id %}checked{% endif %}>
+                    <span class="small text-break" style="color: var(--dm-text);">{{ doc.filename }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Center Chat Conversation -->
+    <div class="dm-card d-flex flex-column p-0 overflow-hidden">
+        <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom" style="border-color: var(--dm-border) !important;">
+            <div class="d-flex align-items-center gap-2">
+                <span class="dm-ai-avatar" style="width: 32px; height: 32px;"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <div>
+                    <div class="fw-semibold small">DocMind Research Assistant</div>
+                    <div class="dm-mono" id="chatScopeDisplay" style="font-size: 0.68rem; color: var(--dm-text-secondary);">Scope: All Documents</div>
                 </div>
-                
-                <hr class="border-glass">
-                
-                <div class="d-flex flex-column gap-2" id="documentScopeList">
-                    {% for doc in documents %}
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="scopeRadio" id="scopeDoc{{ doc.id }}" value="{{ doc.id }}" {% if request.args.get('doc_id', type=int) == doc.id %}checked{% endif %}>
-                            <label class="form-check-label text-secondary small text-break" for="scopeDoc{{ doc.id }}">
-                                <i class="fa-solid fa-file-pdf text-danger-emphasis me-1"></i> {{ doc.filename }}
-                            </label>
-                        </div>
-                    {% endfor %}
-                </div>
+            </div>
+            <button type="button" class="dm-btn dm-btn-secondary dm-btn-sm" onclick="clearHistory()">
+                <i class="fa-solid fa-trash-can"></i>Clear
+            </button>
+        </div>
+
+        <div class="flex-grow-1 overflow-y-auto p-3 d-flex flex-column gap-3" id="chatHistory" style="background: var(--dm-cream);">
+            <div class="dm-ai-msg assistant">
+                <div class="dm-ai-msg-meta">DocMind AI</div>
+                Hello! Ask any question about your uploaded textbooks, notes, or research papers. I will retrieve the matching context and cite source pages.
             </div>
         </div>
 
-        <!-- Center Chat Box -->
-        <div class="glass-panel chat-main">
-            <!-- Header bar -->
-            <div class="p-3 border-bottom border-glass d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="user-avatar" style="width:36px; height:36px; font-size:0.95rem; background: var(--primary-gradient)">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div>
-                        <h6 class="text-white mb-0 font-weight-semibold">Cognitive Agent</h6>
-                        <span class="text-secondary small" id="chatScopeDisplay">Scope: All Documents</span>
-                    </div>
-                </div>
-                <button class="btn btn-secondary-custom btn-sm py-1 text-secondary" id="clearHistoryBtn" onclick="clearHistory()">
-                    <i class="fa-solid fa-trash-can me-1"></i> Clear
+        <form id="chatForm" onsubmit="submitQuestion(event)" class="p-3 border-top bg-white" style="border-color: var(--dm-border) !important;">
+            <div class="dm-ai-input-wrap">
+                <input type="text" id="questionInput" placeholder="Ask a question about your documents..." required autocomplete="off">
+                <button type="submit" class="dm-ai-send" id="sendBtn" aria-label="Send">
+                    <i class="fa-solid fa-arrow-up"></i>
                 </button>
             </div>
+        </form>
+    </div>
 
-            <!-- Messages lists -->
-            <div class="chat-history" id="chatHistory">
-                <!-- Welcome prompt -->
-                <div class="chat-message assistant">
-                    <div class="message-avatar">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div class="chat-bubble">
-                        Hello! I am DocMind AI. Ask me any question about your uploaded books, lecture notes, or documents. 
-                        I will fetch the relevant details and cite source pages instantly.
-                    </div>
-                </div>
-            </div>
+    <!-- Right Citations Drawer -->
+    <div class="dm-card d-flex flex-column p-3">
+        <h3 class="dm-card-title mb-1" style="font-size: 1rem;">Source Citations</h3>
+        <p class="small mb-3" style="color: var(--dm-text-secondary); font-size: 0.78rem;">Click a citation badge to inspect the supporting text excerpt.</p>
 
-            <!-- Input bar -->
-            <form id="chatForm" onsubmit="submitQuestion(event)" class="chat-input-area d-flex gap-2">
-                <input type="text" id="questionInput" class="form-control form-control-custom py-2" placeholder="Ask a question about the document..." required autocomplete="off">
-                <button type="submit" class="btn btn-primary-custom px-4" id="sendBtn">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-
-        <!-- Right Citation Details Sidebar -->
-        <div class="glass-panel source-drawer d-none d-xl-block" id="sourceDrawer">
-            <h5 class="text-white mb-3 d-flex align-items-center"><i class="fa-solid fa-quote-right text-cyan me-2"></i>Source Citations</h5>
-            <p class="text-secondary small mb-4">Click citation numbers in answers to preview matching document context blocks below.</p>
-            
-            <div class="d-flex flex-column gap-3" id="citationsList">
-                <div class="text-center py-5 text-muted">
-                    <i class="fa-solid fa-circle-info display-6 mb-3 opacity-25"></i>
-                    <p class="small mb-0">No citation selected.</p>
-                </div>
+        <div class="flex-grow-1 overflow-y-auto d-flex flex-column gap-2" id="citationsList">
+            <div class="text-center py-5 small" style="color: var(--dm-text-muted);">
+                <i class="fa-solid fa-quote-right d-block mb-2 fs-4 opacity-50"></i>
+                No citations selected yet.
             </div>
         </div>
-
     </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    let activeSources = [];
+let activeSources = [];
 
-    document.addEventListener('DOMContentLoaded', () => {
-        // Handle radio selection change displays
-        const scopeRadios = document.querySelectorAll('input[name="scopeRadio"]');
-        const scopeDisplay = document.getElementById('chatScopeDisplay');
-        
-        function updateScopeText() {
-            let selectedText = "Scope: All Documents";
-            scopeRadios.forEach(radio => {
-                if (radio.checked && radio.value !== "") {
-                    const label = document.querySelector(`label[for="${radio.id}"]`);
-                    selectedText = `Scope: ${label.innerText.trim()}`;
-                }
+document.addEventListener('DOMContentLoaded', () => {
+    const scopeRadios = document.querySelectorAll('input[name="scopeRadio"]');
+    const scopeDisplay = document.getElementById('chatScopeDisplay');
+
+    function updateScopeText() {
+        let text = 'Scope: All Documents';
+        scopeRadios.forEach(radio => {
+            if (radio.checked && radio.value !== '') {
+                const label = radio.closest('label');
+                text = `Scope: ${label.innerText.trim()}`;
+            }
+        });
+        scopeDisplay.innerText = text;
+    }
+
+    scopeRadios.forEach(r => r.addEventListener('change', updateScopeText));
+    updateScopeText();
+});
+
+function appendMessage(role, text, sources = []) {
+    const history = document.getElementById('chatHistory');
+    const msg = document.createElement('div');
+    msg.className = `dm-ai-msg ${role}`;
+
+    if (role === 'assistant') {
+        let formatted = text;
+        if (sources.length > 0) {
+            activeSources = sources;
+            formatted = text.replace(/\[(\d+)\]/g, (match, num) => {
+                const idx = parseInt(num) - 1;
+                return (idx >= 0 && idx < sources.length)
+                    ? `<span class="citation-badge" onclick="showCitation(${idx})">[${num}]</span>`
+                    : match;
             });
-            scopeDisplay.innerText = selectedText;
+            formatted += '<div class="dm-ai-ref-list">' +
+                sources.map((src, i) => `<div><span class="citation-badge" onclick="showCitation(${i})">[${i + 1}]</span> ${src.document_name} · Page ${src.page}</div>`).join('') +
+                '</div>';
         }
+        msg.innerHTML = `<div class="dm-ai-msg-meta">DocMind AI</div><div>${formatted}</div>`;
+    } else {
+        msg.innerText = text;
+    }
 
-        scopeRadios.forEach(radio => radio.addEventListener('change', updateScopeText));
-        updateScopeText(); // Initial trigger
-    });
+    history.appendChild(msg);
+    history.scrollTop = history.scrollHeight;
+}
 
-    function appendMessage(role, text, sources = []) {
-        const history = document.getElementById('chatHistory');
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `chat-message ${role}`;
-        
-        const avatar = document.createElement('div');
-        avatar.className = 'message-avatar';
-        avatar.innerHTML = role === 'user' ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-robot"></i>';
-        
-        const bubble = document.createElement('div');
-        bubble.className = 'chat-bubble';
-        
-        if (role === 'assistant') {
-            // Render text with clickable source index badges
-            let formattedText = text;
-            
-            if (sources.length > 0) {
-                activeSources = sources;
-                // Highlight source numbers, e.g., [1]
-                formattedText = text.replace(/\[(\d+)\]/g, (match, number) => {
-                    const idx = parseInt(number) - 1;
-                    if (idx >= 0 && idx < sources.length) {
-                        return `<span class="citation-badge" onclick="showCitation(${idx})">[${number}]</span>`;
-                    }
-                    return match;
-                });
-                
-                // If there are citations, append list markers at the bottom
-                let citationListHtml = '<div class="mt-3 pt-2 border-top border-glass small text-secondary">';
-                sources.forEach((src, idx) => {
-                    citationListHtml += `<div><span class="citation-badge" onclick="showCitation(${idx})">[${idx+1}]</span> <span class="text-secondary">${src.document_name} (Page ${src.page})</span></div>`;
-                });
-                citationListHtml += '</div>';
-                formattedText += citationListHtml;
-            }
-            
-            bubble.innerHTML = formattedText;
+function submitQuestion(e) {
+    e.preventDefault();
+    const input = document.getElementById('questionInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const question = input.value.trim();
+    if (!question) return;
+
+    const selected = document.querySelector('input[name="scopeRadio"]:checked');
+    const docId = selected ? selected.value : '';
+
+    appendMessage('user', question);
+    input.value = '';
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, doc_id: docId })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            appendMessage('assistant', `Error: ${data.error}`);
         } else {
-            bubble.innerText = text;
-        }
-        
-        msgDiv.appendChild(avatar);
-        msgDiv.appendChild(bubble);
-        history.appendChild(msgDiv);
-        
-        // Scroll chat to bottom
-        history.scrollTop = history.scrollHeight;
-    }
-
-    function submitQuestion(e) {
-        e.preventDefault();
-        const input = document.getElementById('questionInput');
-        const sendBtn = document.getElementById('sendBtn');
-        const question = input.value.trim();
-        if (!question) return;
-
-        // Get selected document scope
-        const selectedRadio = document.querySelector('input[name="scopeRadio"]:checked');
-        const docId = selectedRadio ? selectedRadio.value : "";
-
-        appendMessage('user', question);
-        input.value = '';
-        
-        // Loading state
-        sendBtn.disabled = true;
-        sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-
-        fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: question, doc_id: docId })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.error) {
-                appendMessage('assistant', `Error: ${data.error}`);
-            } else {
-                appendMessage('assistant', data.answer, data.sources);
-                // Auto-show first citation in sidebar
-                if (data.sources.length > 0) {
-                    populateSidebarCitations(data.sources);
-                    showCitation(0);
-                }
+            appendMessage('assistant', data.answer, data.sources || []);
+            if (data.sources && data.sources.length) {
+                populateSidebarCitations(data.sources);
+                showCitation(0);
             }
-        })
-        .catch(err => {
-            appendMessage('assistant', 'An error occurred during communication with AI server.');
-        })
-        .finally(() => {
-            sendBtn.disabled = false;
-            sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
-        });
-    }
-
-    function populateSidebarCitations(sources) {
-        const container = document.getElementById('citationsList');
-        container.innerHTML = '';
-        
-        sources.forEach((src, idx) => {
-            const card = document.createElement('div');
-            card.id = `citation-card-${idx}`;
-            card.className = 'p-3 rounded border-glass citation-item';
-            card.style.background = 'rgba(255,255,255,0.01)';
-            card.style.cursor = 'pointer';
-            card.onclick = () => showCitation(idx);
-            card.innerHTML = `
-                <div class="d-flex justify-content-between mb-2 small font-weight-semibold">
-                    <span class="text-cyan">Source [${idx+1}]</span>
-                    <span class="badge bg-dark text-secondary">Page ${src.page}</span>
-                </div>
-                <div class="text-white small mb-2 text-truncate">${src.document_name}</div>
-                <div class="text-secondary small style="line-height:1.5;">${src.snippet}</div>
-            `;
-            container.appendChild(card);
-        });
-    }
-
-    function showCitation(index) {
-        document.querySelectorAll('.citation-item').forEach(item => {
-            item.classList.remove('glass-panel-glow', 'border-primary');
-        });
-        
-        const card = document.getElementById(`citation-card-${index}`);
-        if (card) {
-            card.classList.add('glass-panel-glow', 'border-primary');
-            // Scroll sidebar card into view
-            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-    }
+    })
+    .catch(() => appendMessage('assistant', 'Error communicating with the AI service.'))
+    .finally(() => {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+    });
+}
 
-    function clearHistory() {
-        if (confirm("Are you sure you want to clear your conversation history log?")) {
-            fetch('/api/chat', { method: 'DELETE' })
-                .then(res => res.json())
-                .then(() => {
-                    const history = document.getElementById('chatHistory');
-                    history.innerHTML = `
-                        <div class="chat-message assistant">
-                            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
-                            <div class="chat-bubble">Conversation logs cleared. Ask a new question to start.</div>
-                        </div>`;
-                    document.getElementById('citationsList').innerHTML = `
-                        <div class="text-center py-5 text-muted">
-                            <i class="fa-solid fa-circle-info display-6 mb-3 opacity-25"></i>
-                            <p class="small mb-0">No citation selected.</p>
-                        </div>`;
-                });
-        }
+function populateSidebarCitations(sources) {
+    const container = document.getElementById('citationsList');
+    container.innerHTML = '';
+    sources.forEach((src, idx) => {
+        const card = document.createElement('div');
+        card.id = `citation-card-${idx}`;
+        card.className = 'p-3 rounded-3 border citation-item';
+        card.style.cssText = 'cursor: pointer; border-color: var(--dm-border); background: var(--dm-cream);';
+        card.onclick = () => showCitation(idx);
+        card.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="dm-badge dm-badge-champagne">Source [${idx + 1}]</span>
+                <span class="dm-mono small" style="color: var(--dm-text-secondary); font-size: 0.7rem;">p.${src.page}</span>
+            </div>
+            <div class="fw-semibold small text-truncate mb-1">${src.document_name}</div>
+            <div class="small" style="color: var(--dm-text-secondary); font-size: 0.76rem; line-height: 1.5;">${src.snippet || ''}</div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function showCitation(index) {
+    document.querySelectorAll('.citation-item').forEach(el => {
+        el.style.borderColor = 'var(--dm-border)';
+        el.style.background = 'var(--dm-cream)';
+    });
+    const card = document.getElementById(`citation-card-${index}`);
+    if (card) {
+        card.style.borderColor = 'var(--dm-emerald)';
+        card.style.background = 'var(--dm-white)';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+}
+
+function clearHistory() {
+    if (confirm('Clear conversation history?')) {
+        fetch('/api/chat', { method: 'DELETE' }).then(() => {
+            document.getElementById('chatHistory').innerHTML = `<div class="dm-ai-msg assistant"><div class="dm-ai-msg-meta">DocMind AI</div>Conversation cleared. Ask a new question anytime.</div>`;
+            document.getElementById('citationsList').innerHTML = `<div class="text-center py-5 small" style="color: var(--dm-text-muted);"><i class="fa-solid fa-quote-right d-block mb-2 fs-4 opacity-50"></i>No citations selected yet.</div>`;
+        });
+    }
+}
 </script>
 {% endblock %}

@@ -1,123 +1,266 @@
 {% extends 'base.html' %}
+{% from '_folders.html' import folder_icon %}
 
-{% block title %}My Documents - DocMind AI{% endblock %}
+{% block title %}My Library — DocMind AI{% endblock %}
+{% block header_title %}My Library{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
-    <!-- Header row with search bar -->
-    <div class="row mb-5 align-items-center">
-        <div class="col-md-6">
-            <h1 class="display-6 text-white mb-2 font-weight-bold">Document Library</h1>
-            <p class="text-secondary mb-0">Browse, search, and manage your uploaded files and study materials.</p>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">Folder-Based Vault</div>
+        <h1 class="dm-page-title">My Library</h1>
+        <p class="dm-page-sub">Organize study materials across 3D folders, pin favorites, preview excerpts, and sort your collection.</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        <div class="dm-tabs" role="group" aria-label="View mode">
+            <button type="button" class="nav-link active" id="viewGridBtn" onclick="setLibView('grid')" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button type="button" class="nav-link" id="viewListBtn" onclick="setLibView('list')" title="List view"><i class="fa-solid fa-list"></i></button>
         </div>
-        <div class="col-md-6 text-md-end mt-3 mt-md-0">
-            <div class="d-inline-flex gap-2 flex-wrap justify-content-md-end">
-                <input type="text" id="libSearch" class="form-control form-control-custom" style="width: 200px;" placeholder="Search files...">
-                <select id="gradeFilter" class="form-select form-control-custom" style="width: 140px;" onchange="filterLibrary()">
-                    <option value="">All Grades</option>
-                    <option value="primary">Primary (1st-5th)</option>
-                    <option value="secondary">Secondary (6th-10th)</option>
-                    <option value="higher secondary">Higher Secondary</option>
-                    <option value="college">College</option>
-                </select>
-                <select id="roleFilter" class="form-select form-control-custom" style="width: 130px;" onchange="filterLibrary()">
-                    <option value="">All Roles</option>
-                    <option value="student">Student</option>
-                    <option value="staff">Staff/Teacher</option>
-                    <option value="professor">Professor</option>
-                    <option value="hod">HOD</option>
-                    <option value="dean">Dean</option>
-                </select>
-                <a href="{{ url_for('upload_page') }}" class="btn btn-primary-custom">
-                    <i class="fa-solid fa-plus me-1"></i> Add New
-                </a>
+        <a href="{{ url_for('upload_page') }}" class="dm-btn dm-btn-primary">
+            <i class="fa-solid fa-plus"></i>Upload
+        </a>
+    </div>
+</div>
+
+<!-- Custom 10-Folder Interactive Grid -->
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="dm-nav-label px-0 mb-0">Collections &amp; Folders</span>
+        <button type="button" class="dm-btn dm-btn-ghost dm-btn-sm" id="clearFolderBtn" style="display: none;" onclick="selectFolder('')">Show All Files</button>
+    </div>
+    <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-5">
+        {% set lib_folders = [
+            ('school', 'School Education', 'primary,secondary,higher secondary'),
+            ('engineering', 'Engineering', 'college'),
+            ('exams', 'Government Exams', 'exams'),
+            ('research', 'Research Papers', 'research'),
+            ('personal', 'Personal Documents', 'student'),
+            ('materials', 'Study Materials', 'all'),
+            ('ai_notes', 'AI Generated Notes', 'completed'),
+            ('recent', 'Recently Opened', 'recent'),
+            ('favorites', 'Favorites', 'favorites'),
+            ('archived', 'Archived Documents', 'archived')
+        ] %}
+        {% for kind, label, fkey in lib_folders %}
+            <div class="col dm-reveal">
+                <button type="button" class="dm-folder-card w-100 text-start" data-folder-key="{{ fkey }}" onclick="selectFolder('{{ fkey }}', this)">
+                    {{ folder_icon(kind, 50) }}
+                    <div>
+                        <div class="dm-folder-name">{{ label }}</div>
+                        <div class="dm-folder-meta folder-count" data-count-for="{{ fkey }}">—</div>
+                    </div>
+                </button>
             </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Search, Filter & Sort Toolbar -->
+<div class="dm-card mb-4">
+    <div class="row g-2 align-items-center mb-4">
+        <div class="col-md-5">
+            <input type="text" id="libSearch" class="dm-input" placeholder="Search documents by title...">
+        </div>
+        <div class="col-6 col-md-2">
+            <select id="gradeFilter" class="dm-select" onchange="filterLibrary()">
+                <option value="">All Levels</option>
+                <option value="primary">Primary (1–5)</option>
+                <option value="secondary">Secondary (6–10)</option>
+                <option value="higher secondary">Higher Sec</option>
+                <option value="college">College</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select id="roleFilter" class="dm-select" onchange="filterLibrary()">
+                <option value="">All Roles</option>
+                <option value="student">Student</option>
+                <option value="staff">Staff</option>
+                <option value="professor">Professor</option>
+                <option value="hod">HOD</option>
+                <option value="dean">Dean</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-3">
+            <select id="sortSelect" class="dm-select" onchange="sortLibrary()">
+                <option value="newest">Sort: Newest First</option>
+                <option value="name">Sort: Name (A–Z)</option>
+                <option value="size">Sort: Largest Size</option>
+            </select>
         </div>
     </div>
 
-    <!-- Library Content Panel -->
-    <div class="row">
-        <div class="col-12">
-            <div class="glass-panel p-4">
-                {% if documents %}
-                    <div class="table-responsive">
-                        <table class="table table-custom align-middle mb-0" id="libraryTable">
-                            <thead>
-                                <tr>
-                                    <th>Document Details</th>
-                                    <th>Format</th>
-                                    <th>Status</th>
-                                    <th>Date Added</th>
-                                    <th class="text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for doc in documents %}
-                                    <tr class="document-row" data-name="{{ doc.filename | lower }}" data-grade="{{ doc.target_grade | lower }}" data-role="{{ doc.target_role | lower }}">
-                                        <td>
-                                            <div class="d-flex align-items-center gap-3">
-                                                <div class="stat-icon {% if doc.file_type == 'pdf' %}icon-purple{% elif doc.file_type == 'docx' %}icon-blue{% else %}icon-cyan{% endif %}" style="width:40px; height:40px; font-size:1.1rem;">
-                                                    <i class="fa-solid {% if doc.file_type == 'pdf' %}fa-file-pdf{% elif doc.file_type == 'docx' %}fa-file-word{% else %}fa-file-lines{% endif %}"></i>
-                                                </div>
-                                                <div>
-                                                    <div class="text-white font-weight-semibold text-break">{{ doc.filename }}</div>
-                                                    <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
-                                                        <span class="text-secondary small">{{ (doc.file_size / 1024) | round(1) }} KB</span>
-                                                        <span class="badge bg-dark text-cyan" style="font-size: 10px; border: 1px solid rgba(6, 182, 212, 0.15);">{{ doc.target_grade }}</span>
-                                                        <span class="badge bg-dark text-primary" style="font-size: 10px; border: 1px solid rgba(59, 130, 246, 0.15);">{{ doc.target_role }}</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <span class="text-secondary text-uppercase small font-weight-bold">{{ doc.file_type }}</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge-status {% if doc.status == 'completed' %}badge-completed{% elif doc.status == 'failed' %}badge-failed{% else %}badge-processing{% endif %}">
-                                                <i class="fa-solid {% if doc.status == 'completed' %}fa-circle-check{% elif doc.status == 'failed' %}fa-circle-xmark{% else %}fa-spinner fa-spin{% endif %} me-1"></i>
-                                                {{ doc.status | capitalize }}
-                                            </span>
-                                        </td>
-                                        <td class="text-secondary small">{{ doc.uploaded_at.split(' ')[0] }}</td>
-                                        <td class="text-end">
-                                            <div class="d-inline-flex gap-2">
-                                                {% if doc.status == 'completed' %}
-                                                    <div class="dropdown">
-                                                        <button class="btn btn-secondary-custom btn-sm dropdown-toggle py-1" type="button" data-bs-toggle="dropdown">
-                                                            Actions
-                                                        </button>
-                                                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                                                            <li><a class="dropdown-item" href="{{ url_for('chat_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-comments me-2 text-secondary"></i>Ask AI</a></li>
-                                                            <li><a class="dropdown-item" href="{{ url_for('summary_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-align-left me-2 text-secondary"></i>Summary</a></li>
-                                                            <li><a class="dropdown-item" href="{{ url_for('keywords_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-tags me-2 text-secondary"></i>Keywords</a></li>
-                                                            <li><a class="dropdown-item" href="{{ url_for('highlights_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-star me-2 text-secondary"></i>Highlights</a></li>
-                                                            <li><a class="dropdown-item" href="{{ url_for('download_document_file', doc_id=doc.id) }}"><i class="fa-solid fa-download me-2 text-secondary"></i>Download File</a></li>
-                                                            <li><hr class="dropdown-divider"></li>
-                                                            <li><a class="dropdown-item" href="{{ url_for('download_report', doc_id=doc.id) }}" target="_blank"><i class="fa-solid fa-file-export me-2 text-secondary"></i>Export Report</a></li>
-                                                        </ul>
-                                                    </div>
-                                                {% else %}
-                                                    <button class="btn btn-secondary-custom btn-sm py-1" disabled>Indexing</button>
-                                                {% endif %}
-                                                
-                                                <!-- Delete button and confirmation trigger -->
-                                                <button class="btn btn-secondary-custom btn-sm py-1 text-danger border-danger-subtle" onclick="confirmDelete('{{ doc.id }}', '{{ doc.filename | escape }}')">
-                                                    <i class="fa-solid fa-trash-can"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+    {% if documents %}
+        <!-- LIST VIEW -->
+        <div id="libListView" style="display: none;">
+            <div class="dm-table-wrap">
+                <table class="dm-table" id="libraryTable">
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Format</th>
+                            <th>Status</th>
+                            <th>Added</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="libListBody">
+                        {% for doc in documents %}
+                        <tr class="document-row"
+                            data-id="{{ doc.id }}"
+                            data-name="{{ doc.filename | lower }}"
+                            data-grade="{{ (doc.target_grade or '') | lower }}"
+                            data-role="{{ (doc.target_role or '') | lower }}"
+                            data-status="{{ doc.status }}"
+                            data-size="{{ doc.file_size or 0 }}"
+                            data-date="{{ doc.uploaded_at }}">
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <button type="button" class="dm-icon-btn fav-btn" data-doc-id="{{ doc.id }}" onclick="toggleFavorite('{{ doc.id }}')" title="Toggle favorite" style="width: 30px; height: 30px;">
+                                        <i class="fa-regular fa-star"></i>
+                                    </button>
+                                    <div>
+                                        <div class="fw-semibold text-break">{{ doc.filename }}</div>
+                                        <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
+                                            <span class="dm-mono" style="font-size: 0.72rem; color: var(--text-secondary);">{{ (doc.file_size / 1024) | round(1) }} KB</span>
+                                            <span class="dm-badge dm-badge-neutral">{{ doc.target_grade }}</span>
+                                            <span class="dm-badge dm-badge-emerald">{{ doc.target_role }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="dm-mono text-uppercase small" style="color: var(--text-secondary);">{{ doc.file_type }}</td>
+                            <td>
+                                {% if doc.status == 'completed' %}
+                                    <span class="dm-badge dm-badge-success"><i class="fa-solid fa-check"></i>Ready</span>
+                                {% elif doc.status == 'failed' %}
+                                    <span class="dm-badge dm-badge-danger"><i class="fa-solid fa-xmark"></i>Failed</span>
+                                {% else %}
+                                    <span class="dm-badge dm-badge-warning"><i class="fa-solid fa-spinner fa-spin"></i>Processing</span>
+                                {% endif %}
+                            </td>
+                            <td class="dm-mono small" style="color: var(--text-secondary);">
+                                {{ doc.uploaded_at.strftime('%Y-%m-%d') if doc.uploaded_at and doc.uploaded_at.strftime is defined else (doc.uploaded_at | string).split(' ')[0] }}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <button type="button" class="dm-btn dm-btn-secondary dm-btn-sm" onclick="previewDocument('{{ doc.id }}', '{{ doc.filename | escape }}')" title="Quick Preview"><i class="fa-regular fa-eye"></i></button>
+                                    {% if doc.status == 'completed' %}
+                                        <div class="dropdown">
+                                            <button class="dm-btn dm-btn-secondary dm-btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Tools</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="{{ url_for('chat_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-comments me-2"></i>AI Chat</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('summary_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-align-left me-2"></i>Summary</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('keywords_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-tags me-2"></i>Keywords</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('highlights_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-highlighter me-2"></i>Highlights</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('flashcards_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-layer-group me-2"></i>Flashcards</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('quiz_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-circle-question me-2"></i>Quiz</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('mindmap_page') }}?doc_id={{ doc.id }}"><i class="fa-solid fa-diagram-project me-2"></i>Mindmap</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('download_document_file', doc_id=doc.id) }}"><i class="fa-solid fa-download me-2"></i>Download</a></li>
+                                                <li><a class="dropdown-item" href="{{ url_for('download_report', doc_id=doc.id) }}" target="_blank"><i class="fa-solid fa-file-export me-2"></i>Report</a></li>
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+                                    <button type="button" class="dm-btn dm-btn-danger dm-btn-sm" onclick="confirmDelete('{{ doc.id }}', '{{ doc.filename | escape }}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GRID VIEW (Default) -->
+        <div class="row g-3" id="libGridView">
+            {% for doc in documents %}
+            <div class="col-md-6 col-xl-4 document-card-item"
+                 data-id="{{ doc.id }}"
+                 data-name="{{ doc.filename | lower }}"
+                 data-grade="{{ (doc.target_grade or '') | lower }}"
+                 data-role="{{ (doc.target_role or '') | lower }}"
+                 data-status="{{ doc.status }}"
+                 data-size="{{ doc.file_size or 0 }}"
+                 data-date="{{ doc.uploaded_at }}">
+                <div class="dm-card dm-card-hover dm-tilt h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="dm-stat-icon warm">
+                                <i class="fa-solid {% if doc.file_type == 'pdf' %}fa-file-pdf{% elif doc.file_type == 'docx' %}fa-file-word{% else %}fa-file-lines{% endif %}"></i>
+                            </span>
+                            <div class="d-flex align-items-center gap-1">
+                                <button type="button" class="dm-icon-btn fav-btn" data-doc-id="{{ doc.id }}" onclick="toggleFavorite('{{ doc.id }}')" title="Pin to Favorites" style="width: 30px; height: 30px;">
+                                    <i class="fa-regular fa-star"></i>
+                                </button>
+                                <button type="button" class="dm-icon-btn" onclick="previewDocument('{{ doc.id }}', '{{ doc.filename | escape }}')" title="Quick Preview" style="width: 30px; height: 30px;">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3 class="fw-semibold mb-2 text-break" style="font-size: 0.96rem; line-height: 1.35;">{{ doc.filename }}</h3>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <span class="dm-badge dm-badge-neutral">{{ doc.target_grade }}</span>
+                            <span class="dm-badge dm-badge-emerald">{{ doc.target_role }}</span>
+                            {% if doc.status == 'completed' %}
+                                <span class="dm-badge dm-badge-success">Ready</span>
+                            {% elif doc.status == 'failed' %}
+                                <span class="dm-badge dm-badge-danger">Failed</span>
+                            {% else %}
+                                <span class="dm-badge dm-badge-warning">Processing</span>
+                            {% endif %}
+                        </div>
                     </div>
-                {% else %}
-                    <div class="text-center py-5 border-glass-glow rounded" style="border: 1px dashed rgba(255,255,255,0.05)">
-                        <i class="fa-solid fa-folder-open display-5 text-muted mb-3"></i>
-                        <p class="text-secondary mb-0">Your library is currently empty.</p>
-                        <a href="{{ url_for('upload_page') }}" class="btn btn-primary-custom btn-sm mt-3">Upload First Document</a>
+
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center gap-2" style="border-color: var(--border) !important;">
+                        <span class="dm-mono" style="font-size: 0.7rem; color: var(--text-secondary);">{{ (doc.file_size / 1024) | round(1) }} KB</span>
+                        <div class="d-flex gap-1">
+                            {% if doc.status == 'completed' %}
+                                <a href="{{ url_for('chat_page') }}?doc_id={{ doc.id }}" class="dm-btn dm-btn-primary dm-btn-sm">Ask AI</a>
+                                <a href="{{ url_for('summary_page') }}?doc_id={{ doc.id }}" class="dm-btn dm-btn-secondary dm-btn-sm">Summary</a>
+                            {% endif %}
+                            <button type="button" class="dm-btn dm-btn-danger dm-btn-sm" onclick="confirmDelete('{{ doc.id }}', '{{ doc.filename | escape }}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
                     </div>
-                {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div id="libEmptyFilter" class="dm-empty mt-3" style="display: none;">
+            <div class="dm-empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+            <h4 class="dm-serif mb-1">No documents in this view</h4>
+            <p class="small mb-3" style="color: var(--text-secondary);">Try another folder, clear your search query, or upload a new file.</p>
+            <button type="button" class="dm-btn dm-btn-secondary dm-btn-sm" onclick="selectFolder('')">Reset Filters</button>
+        </div>
+    {% else %}
+        <div class="dm-empty">
+            <div class="dm-empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <h4 class="dm-serif mb-1">Your library is empty</h4>
+            <p class="small mb-3" style="color: var(--text-secondary);">Upload your first academic document to start building your knowledge folders.</p>
+            <a href="{{ url_for('upload_page') }}" class="dm-btn dm-btn-primary">Upload Document</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Inline Document Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header border-bottom" style="border-color: var(--border) !important;">
+                <div>
+                    <div class="dm-mono" style="font-size: 0.66rem; color: var(--primary); text-transform: uppercase;">Quick Reader Preview</div>
+                    <h5 class="modal-title dm-serif" id="previewTitle">Document</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="previewBody" style="background: var(--background); min-height: 220px;">
+                <div class="text-center py-5 small" style="color: var(--text-secondary);">Loading excerpts...</div>
+            </div>
+            <div class="modal-footer border-top" style="border-color: var(--border) !important;">
+                <a href="#" id="previewChatLink" class="dm-btn dm-btn-primary dm-btn-sm"><i class="fa-solid fa-comments"></i>Open in AI Chat</a>
+                <a href="#" id="previewSummaryLink" class="dm-btn dm-btn-secondary dm-btn-sm"><i class="fa-solid fa-align-left"></i>Full Summary</a>
+                <button type="button" class="dm-btn dm-btn-ghost dm-btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -126,18 +269,18 @@
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content glass-panel-glow border-danger" style="background: var(--bg-sidebar);">
-            <div class="modal-header border-glass">
-                <h5 class="modal-title text-white"><i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>Delete Document</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content">
+            <div class="modal-header border-bottom" style="border-color: var(--border) !important;">
+                <h5 class="modal-title dm-serif"><i class="fa-solid fa-triangle-exclamation me-2" style="color: var(--dm-danger);"></i>Delete Document</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <p class="text-secondary mb-0">Are you sure you want to delete <strong class="text-white" id="deleteFileName">file.pdf</strong>? This will permanently remove its text vectors, summaries, and Q&A history logs from the server.</p>
+            <div class="modal-body small" style="color: var(--text-secondary);">
+                Are you sure you want to delete <strong style="color: var(--text-primary);" id="deleteFileName">file.pdf</strong>? Its vectors, extracted features, and linked history will be permanently removed.
             </div>
-            <div class="modal-footer border-glass">
-                <button type="button" class="btn btn-secondary-custom btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <div class="modal-footer border-top" style="border-color: var(--border) !important;">
+                <button type="button" class="dm-btn dm-btn-secondary dm-btn-sm" data-bs-dismiss="modal">Cancel</button>
                 <form id="deleteForm" method="POST" action="">
-                    <button type="submit" class="btn btn-danger btn-sm">Confirm Delete</button>
+                    <button type="submit" class="dm-btn dm-btn-danger dm-btn-sm">Confirm Delete</button>
                 </form>
             </div>
         </div>
@@ -147,44 +290,161 @@
 
 {% block extra_js %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const searchInput = document.getElementById('libSearch');
-        const gradeSelect = document.getElementById('gradeFilter');
-        const roleSelect = document.getElementById('roleFilter');
-        const rows = document.querySelectorAll('.document-row');
+const FAV_KEY = 'dm_favorite_docs_v1';
+const RECENT_KEY = 'dm_recent_docs_v1';
+let activeFolderKey = '';
 
-        window.filterLibrary = function() {
-            const query = searchInput.value.toLowerCase().trim();
-            const gradeVal = gradeSelect.value.toLowerCase();
-            const roleVal = roleSelect.value.toLowerCase();
+function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } }
+function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch {} }
+function getRecents() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch { return []; } }
+function addRecent(id) {
+    const list = [String(id), ...getRecents().filter(x => x !== String(id))].slice(0, 12);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch {}
+}
 
-            rows.forEach(row => {
-                const name = row.getAttribute('data-name');
-                const grade = row.getAttribute('data-grade');
-                const role = row.getAttribute('data-role');
+function syncFavIcons() {
+    const favs = getFavs();
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+        const isFav = favs.includes(String(btn.getAttribute('data-doc-id')));
+        const icon = btn.querySelector('i');
+        if (icon) icon.className = isFav ? 'fa-solid fa-star' : 'fa-regular fa-star';
+        btn.style.color = isFav ? '#A67C2E' : '';
+    });
+    updateFolderCounts();
+}
 
-                const matchesSearch = name.includes(query);
-                const matchesGrade = !gradeVal || grade.includes(gradeVal);
-                const matchesRole = !roleVal || role.includes(roleVal);
+window.toggleFavorite = (id) => {
+    id = String(id);
+    let favs = getFavs();
+    favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+    saveFavs(favs);
+    syncFavIcons();
+    filterLibrary();
+};
 
-                if (matchesSearch && matchesGrade && matchesRole) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        };
+window.setLibView = (mode) => {
+    const g = document.getElementById('libGridView');
+    const l = document.getElementById('libListView');
+    const gb = document.getElementById('viewGridBtn');
+    const lb = document.getElementById('viewListBtn');
+    if (!g || !l) return;
+    if (mode === 'list') {
+        g.style.display = 'none'; l.style.display = '';
+        gb.classList.remove('active'); lb.classList.add('active');
+    } else {
+        g.style.display = ''; l.style.display = 'none';
+        gb.classList.add('active'); lb.classList.remove('active');
+    }
+};
 
-        if (searchInput) {
-            searchInput.addEventListener('input', filterLibrary);
-        }
+window.selectFolder = (key, el) => {
+    activeFolderKey = key;
+    document.querySelectorAll('[data-folder-key]').forEach(c => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const clearBtn = document.getElementById('clearFolderBtn');
+    if (clearBtn) clearBtn.style.display = key ? 'inline-flex' : 'none';
+    filterLibrary();
+};
+
+function matchesFolder(el, key) {
+    if (!key || key === 'all') return true;
+    const grade = el.getAttribute('data-grade') || '';
+    const role = el.getAttribute('data-role') || '';
+    const status = el.getAttribute('data-status') || '';
+    const id = String(el.getAttribute('data-id'));
+    if (key === 'favorites') return getFavs().includes(id);
+    if (key === 'recent') return getRecents().includes(id);
+    if (key === 'completed') return status === 'completed';
+    if (key === 'archived') return status === 'archived';
+    if (key === 'student') return role.includes('student');
+    if (key.includes(',')) return key.split(',').some(k => grade.includes(k));
+    return grade.includes(key) || role.includes(key);
+}
+
+function updateFolderCounts() {
+    const items = Array.from(document.querySelectorAll('.document-card-item'));
+    document.querySelectorAll('.folder-count').forEach(span => {
+        const key = span.getAttribute('data-count-for');
+        const n = items.filter(el => matchesFolder(el, key)).length;
+        span.innerText = `${n} file${n === 1 ? '' : 's'}`;
+    });
+}
+
+window.filterLibrary = () => {
+    const q = (document.getElementById('libSearch')?.value || '').toLowerCase().trim();
+    const g = (document.getElementById('gradeFilter')?.value || '').toLowerCase();
+    const r = (document.getElementById('roleFilter')?.value || '').toLowerCase();
+
+    let visibleCount = 0;
+    ['.document-row', '.document-card-item'].forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            const ok = (el.getAttribute('data-name') || '').includes(q)
+                && (!g || (el.getAttribute('data-grade') || '').includes(g))
+                && (!r || (el.getAttribute('data-role') || '').includes(r))
+                && matchesFolder(el, activeFolderKey);
+            el.style.display = ok ? '' : 'none';
+            if (ok && sel === '.document-card-item') visibleCount++;
+        });
     });
 
-    function confirmDelete(docId, filename) {
-        document.getElementById('deleteFileName').innerText = filename;
-        document.getElementById('deleteForm').action = `/document/delete/${docId}`;
-        const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
-        deleteModal.show();
-    }
+    const empty = document.getElementById('libEmptyFilter');
+    if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+};
+
+window.sortLibrary = () => {
+    const mode = document.getElementById('sortSelect').value;
+    const cmp = (a, b) => {
+        if (mode === 'name') return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+        if (mode === 'size') return Number(b.getAttribute('data-size')) - Number(a.getAttribute('data-size'));
+        return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
+    };
+    const grid = document.getElementById('libGridView');
+    const tbody = document.getElementById('libListBody');
+    if (grid) Array.from(grid.children).sort(cmp).forEach(el => grid.appendChild(el));
+    if (tbody) Array.from(tbody.children).sort(cmp).forEach(el => tbody.appendChild(el));
+};
+
+window.previewDocument = (docId, filename) => {
+    addRecent(docId);
+    updateFolderCounts();
+    document.getElementById('previewTitle').innerText = filename;
+    document.getElementById('previewChatLink').href = `/chat?doc_id=${docId}`;
+    document.getElementById('previewSummaryLink').href = `/summary?doc_id=${docId}`;
+    const body = document.getElementById('previewBody');
+    body.innerHTML = '<div class="text-center py-5 small" style="color: var(--text-secondary);"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Loading document excerpts...</div>';
+    new bootstrap.Modal(document.getElementById('previewModal')).show();
+
+    fetch(`/api/process/${docId}/chunks`)
+        .then(r => r.json())
+        .then(data => {
+            const chunks = (data.chunks || []).slice(0, 6);
+            if (!chunks.length) {
+                body.innerHTML = '<div class="text-center py-5 small" style="color: var(--text-secondary);">No extracted text chunks available yet.</div>';
+                return;
+            }
+            body.innerHTML = chunks.map(c => `
+                <div class="p-3 mb-2 rounded-3 bg-white border" style="border-color: var(--border) !important;">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="dm-mono" style="font-size: 0.68rem; color: var(--text-secondary);">Chunk #${c.chunk_index + 1}</span>
+                        <span class="dm-badge dm-badge-champagne">Page ${c.page_number}</span>
+                    </div>
+                    <div class="small" style="line-height: 1.65; color: var(--text-primary);">${c.content}</div>
+                </div>
+            `).join('');
+        })
+        .catch(() => { body.innerHTML = '<div class="text-center py-5 small text-danger">Unable to load preview excerpts.</div>'; });
+};
+
+function confirmDelete(docId, filename) {
+    document.getElementById('deleteFileName').innerText = filename;
+    document.getElementById('deleteForm').action = `/document/delete/${docId}`;
+    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    syncFavIcons();
+    const s = document.getElementById('libSearch');
+    if (s) s.addEventListener('input', filterLibrary);
+});
 </script>
 {% endblock %}

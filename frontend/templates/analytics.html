@@ -1,186 +1,138 @@
 {% extends 'base.html' %}
 
-{% block title %}Academic Analytics - DocMind AI{% endblock %}
+{% block title %}Analytics — DocMind AI{% endblock %}
+{% block header_title %}Analytics{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
-    <!-- Header banner -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-8">
-            <h1 class="display-6 text-white mb-2 font-weight-bold cursive-h1">Cognitive Academic Analytics</h1>
-            <p class="text-secondary lead">Ebbinghaus Memory Retention Decay, Bloom's Taxonomy, and Exam Readiness Insights.</p>
-        </div>
-        <div class="col-md-4 text-md-end">
-            <span class="badge bg-dark border border-cyan text-cyan p-2 px-3 fs-6">
-                <i class="fa-solid fa-brain me-1"></i> AI Predictive Engine
-            </span>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">Predictive Insights</div>
+        <h1 class="dm-page-title">Academic Analytics</h1>
+        <p class="dm-page-sub">Ebbinghaus retention decay, Bloom's Taxonomy balance, and topic readiness insights.</p>
+    </div>
+    <span class="dm-badge dm-badge-champagne px-3 py-2"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Predictive Engine</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card">
+            <div><div class="dm-stat-label">Exam Readiness</div><div class="dm-stat-value">88.5%</div><div class="dm-stat-meta">High preparedness</div></div>
+            <span class="dm-stat-icon"><i class="fa-solid fa-gauge-high"></i></span>
         </div>
     </div>
-
-    <!-- Top Stats Row -->
-    <div class="row g-4 mb-5">
-        <div class="col-md-3">
-            <div class="glass-panel p-4 h-100">
-                <div class="text-secondary small font-weight-bold mb-1">EXAM READINESS SCORE</div>
-                <h2 class="display-5 text-cyan font-weight-bold mb-0">88.5%</h2>
-                <div class="text-success small mt-2"><i class="fa-solid fa-circle-check me-1"></i> High Preparedness Status</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="glass-panel p-4 h-100">
-                <div class="text-secondary small font-weight-bold mb-1">EBBINGHAUS RETENTION</div>
-                <h2 class="display-5 text-purple font-weight-bold mb-0">92.4%</h2>
-                <div class="text-purple small mt-2"><i class="fa-solid fa-clock-rotate-left me-1"></i> Spaced Recall Active</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="glass-panel p-4 h-100">
-                <div class="text-secondary small font-weight-bold mb-1">SYLLABUS UNITS COVERED</div>
-                <h2 class="display-5 text-warning font-weight-bold mb-0">5 / 5</h2>
-                <div class="text-warning small mt-2"><i class="fa-solid fa-layer-group me-1"></i> 100% Units Mapped</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="glass-panel p-4 h-100">
-                <div class="text-secondary small font-weight-bold mb-1">QUIZ ACCURACY RATE</div>
-                <h2 class="display-5 text-success font-weight-bold mb-0">95.0%</h2>
-                <div class="text-success small mt-2"><i class="fa-solid fa-award me-1"></i> Top 5% Benchmark</div>
-            </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card">
+            <div><div class="dm-stat-label">Retention Score</div><div class="dm-stat-value">92.4%</div><div class="dm-stat-meta">Spaced recall active</div></div>
+            <span class="dm-stat-icon warm"><i class="fa-solid fa-clock-rotate-left"></i></span>
         </div>
     </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card">
+            <div><div class="dm-stat-label">Syllabus Units</div><div class="dm-stat-value">5 / 5</div><div class="dm-stat-meta">100% mapped</div></div>
+            <span class="dm-stat-icon"><i class="fa-solid fa-layer-group"></i></span>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="dm-stat-card">
+            <div><div class="dm-stat-label">Quiz Accuracy</div><div class="dm-stat-value">95.0%</div><div class="dm-stat-meta">Top benchmark</div></div>
+            <span class="dm-stat-icon warm"><i class="fa-solid fa-award"></i></span>
+        </div>
+    </div>
+</div>
 
-    <!-- Analytics Graphs & Tables -->
-    <div class="row g-4 mb-5">
-        
-        <!-- Ebbinghaus Memory Decay Card -->
-        <div class="col-lg-7">
-            <div class="glass-panel p-4 h-100">
-                <h4 class="text-white mb-3 font-weight-bold"><i class="fa-solid fa-chart-line text-cyan me-2"></i>Ebbinghaus Retention Decay Curve</h4>
-                <p class="text-secondary small mb-4">Predicted memory retention decline over days without spaced active recall revisions:</p>
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="dm-card h-100">
+            <h2 class="dm-card-title mb-1">Ebbinghaus Retention Decay</h2>
+            <p class="small mb-4" style="color: var(--dm-text-secondary);">Predicted memory retention across review intervals without reinforcement.</p>
 
-                <div class="p-4 rounded-3 text-center mb-4" style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.2);">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="text-light font-weight-bold">Day 1 (Immediate Review):</span>
-                        <span class="badge bg-success text-dark font-weight-bold px-3">100% Retention</span>
-                    </div>
-                    <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
-                        <div class="progress-bar bg-success w-100"></div>
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="text-light font-weight-bold">Day 3 (First Flashcard Review):</span>
-                        <span class="badge bg-cyan text-dark font-weight-bold px-3">85% Retention</span>
-                    </div>
-                    <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
-                        <div class="progress-bar bg-info" style="width: 85%;"></div>
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="text-light font-weight-bold">Day 7 (Spaced Practice Exam):</span>
-                        <span class="badge bg-warning text-dark font-weight-bold px-3">72% Retention</span>
-                    </div>
-                    <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
-                        <div class="progress-bar bg-warning" style="width: 72%;"></div>
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="text-light font-weight-bold">Day 14 (Pre-Exam Revision):</span>
-                        <span class="badge bg-purple text-dark font-weight-bold px-3">60% Retention</span>
-                    </div>
-                    <div class="progress" style="height: 10px; background: rgba(255,255,255,0.1);">
-                        <div class="progress-bar bg-purple" style="width: 60%;"></div>
-                    </div>
+            <div class="d-flex flex-column gap-3 mb-4">
+                <div>
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Day 1 · Immediate Review</span><span class="dm-badge dm-badge-success">100%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 100%;"></div></div>
                 </div>
-
-                <div class="alert alert-dark border-cyan text-light small mb-0">
-                    <i class="fa-solid fa-lightbulb text-warning me-2"></i> <strong>AI Recommendation:</strong> Schedule your next 3D Flashcard revision deck in <strong>2 days</strong> to lock concepts into long-term memory.
+                <div>
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Day 3 · First Flashcard Review</span><span class="dm-badge dm-badge-emerald">85%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar" style="width: 85%;"></div></div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Day 7 · Spaced Practice Quiz</span><span class="dm-badge dm-badge-champagne">72%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 72%;"></div></div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between small mb-1"><span class="fw-medium">Day 14 · Pre-Exam Revision</span><span class="dm-badge dm-badge-warning">60%</span></div>
+                    <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 60%;"></div></div>
                 </div>
             </div>
-        </div>
 
-        <!-- Bloom's Taxonomy Cognitive Classification -->
-        <div class="col-lg-5">
-            <div class="glass-panel p-4 h-100">
-                <h4 class="text-white mb-3 font-weight-bold"><i class="fa-solid fa-cubes-stacked text-purple me-2"></i>Bloom's Taxonomy Spectrum</h4>
-                <p class="text-secondary small mb-4">Cognitive complexity breakdown of your studied textbook chapters:</p>
-
-                <ul class="list-group list-group-flush bg-transparent">
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 6: Create & Synthesize</span>
-                        <span class="badge bg-purple px-3">Advanced (15%)</span>
-                    </li>
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 5: Evaluate & Critique</span>
-                        <span class="badge bg-purple px-3">High (20%)</span>
-                    </li>
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 4: Analyze & Differentiate</span>
-                        <span class="badge bg-cyan text-dark px-3">High (25%)</span>
-                    </li>
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 3: Apply & Calculate</span>
-                        <span class="badge bg-info text-dark px-3">Core (25%)</span>
-                    </li>
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 2: Understand & Explain</span>
-                        <span class="badge bg-success text-dark px-3">Fundamental (10%)</span>
-                    </li>
-                    <li class="list-group-item bg-transparent text-white border-glass d-flex justify-content-between align-items-center">
-                        <span>Level 1: Remember & Recall</span>
-                        <span class="badge bg-secondary px-3">Base (5%)</span>
-                    </li>
-                </ul>
+            <div class="p-3 rounded-3 small" style="background: var(--dm-champagne-soft); border: 1px solid var(--dm-champagne-border); color: var(--dm-emerald-deep);">
+                <i class="fa-solid fa-lightbulb me-2"></i><strong>Recommendation:</strong> Schedule your next flashcard deck review within <strong>2 days</strong> to maintain long-term recall above 85%.
             </div>
         </div>
-
     </div>
 
-    <!-- Topic Weakness Index Matrix -->
-    <div class="glass-panel p-4 mb-5">
-        <h4 class="text-white mb-3 font-weight-bold"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>Topic Weakness Index & Targeted Remediation</h4>
-        <p class="text-secondary small mb-4">AI-identified areas requiring additional revision before university & competitive exams:</p>
-
-        <div class="table-responsive">
-            <table class="table table-custom-glass">
-                <thead>
-                    <tr>
-                        <th>Topic Name</th>
-                        <th>Target Grade / Unit</th>
-                        <th>Attempts</th>
-                        <th>Accuracy</th>
-                        <th>Weakness Index</th>
-                        <th>Remediation Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-white font-weight-bold">CPU Preemptive Scheduling & Priority Queues</td>
-                        <td><span class="badge bg-dark border border-cyan text-cyan">B.E. Sem 5 (Unit II)</span></td>
-                        <td>8</td>
-                        <td><span class="text-warning">75.0%</span></td>
-                        <td><span class="badge bg-warning text-dark font-weight-bold">25.0% (Medium)</span></td>
-                        <td><a href="{{ url_for('flashcards_page') }}" class="btn btn-sm btn-outline-cyan">Revise Flashcards</a></td>
-                    </tr>
-                    <tr>
-                        <td class="text-white font-weight-bold">Page Replacement Algorithms (LRU / FIFO)</td>
-                        <td><span class="badge bg-dark border border-cyan text-cyan">B.E. Sem 5 (Unit III)</span></td>
-                        <td>12</td>
-                        <td><span class="text-success">91.6%</span></td>
-                        <td><span class="badge bg-success text-dark font-weight-bold">8.4% (Low)</span></td>
-                        <td><a href="{{ url_for('quiz_page') }}" class="btn btn-sm btn-outline-success">Take Quick Test</a></td>
-                    </tr>
-                    <tr>
-                        <td class="text-white font-weight-bold">Paging & Virtual Memory Allocation</td>
-                        <td><span class="badge bg-dark border border-purple text-purple">GATE Aspirant</span></td>
-                        <td>5</td>
-                        <td><span class="text-danger">60.0%</span></td>
-                        <td><span class="badge bg-danger text-white font-weight-bold">40.0% (High)</span></td>
-                        <td><a href="{{ url_for('chat_page') }}" class="btn btn-sm btn-primary-custom">Ask AI Tutor</a></td>
-                    </tr>
-                </tbody>
-            </table>
+    <div class="col-lg-5">
+        <div class="dm-card h-100">
+            <h2 class="dm-card-title mb-1">Bloom's Taxonomy Balance</h2>
+            <p class="small mb-3" style="color: var(--dm-text-secondary);">Cognitive complexity across your practice questions.</p>
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L6 · Create &amp; Synthesize</span><span class="dm-badge dm-badge-solid">15%</span></div>
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L5 · Evaluate &amp; Critique</span><span class="dm-badge dm-badge-emerald">20%</span></div>
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L4 · Analyze &amp; Differentiate</span><span class="dm-badge dm-badge-emerald">25%</span></div>
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L3 · Apply &amp; Calculate</span><span class="dm-badge dm-badge-champagne">25%</span></div>
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L2 · Understand &amp; Explain</span><span class="dm-badge dm-badge-neutral">10%</span></div>
+                <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-2 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><span class="small fw-medium">L1 · Remember &amp; Recall</span><span class="dm-badge dm-badge-neutral">5%</span></div>
+            </div>
         </div>
     </div>
+</div>
 
+<div class="dm-card">
+    <div class="dm-card-header">
+        <div>
+            <h2 class="dm-card-title">Topic Weakness Index</h2>
+            <p class="small mb-0" style="color: var(--dm-text-secondary);">Areas prioritized for targeted review before exams</p>
+        </div>
+    </div>
+    <div class="dm-table-wrap">
+        <table class="dm-table">
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Level / Unit</th>
+                    <th>Attempts</th>
+                    <th>Accuracy</th>
+                    <th>Priority</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-semibold">CPU Preemptive Scheduling &amp; Priority Queues</td>
+                    <td><span class="dm-badge dm-badge-neutral">B.E. Sem 5 · Unit II</span></td>
+                    <td class="dm-mono">8</td>
+                    <td class="dm-mono">75.0%</td>
+                    <td><span class="dm-badge dm-badge-warning">Medium</span></td>
+                    <td class="text-end"><a href="{{ url_for('flashcards_page') }}" class="dm-btn dm-btn-secondary dm-btn-sm">Revise Cards</a></td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Page Replacement Algorithms (LRU / FIFO)</td>
+                    <td><span class="dm-badge dm-badge-neutral">B.E. Sem 5 · Unit III</span></td>
+                    <td class="dm-mono">12</td>
+                    <td class="dm-mono">91.6%</td>
+                    <td><span class="dm-badge dm-badge-success">Low</span></td>
+                    <td class="text-end"><a href="{{ url_for('quiz_page') }}" class="dm-btn dm-btn-secondary dm-btn-sm">Quick Quiz</a></td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold">Paging &amp; Virtual Memory Allocation</td>
+                    <td><span class="dm-badge dm-badge-champagne">GATE Aspirant</span></td>
+                    <td class="dm-mono">5</td>
+                    <td class="dm-mono">60.0%</td>
+                    <td><span class="dm-badge dm-badge-danger">High</span></td>
+                    <td class="text-end"><a href="{{ url_for('chat_page') }}" class="dm-btn dm-btn-primary dm-btn-sm">Ask AI Tutor</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

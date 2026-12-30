@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import time
 import json
@@ -780,7 +781,6 @@ def api_chat():
     user_id = session['user_id']
     if request.method == 'DELETE':
         try:
-            from models.qa_history import QAHistory
             try:
                 QAHistory.clear(user_id)
             except Exception:
@@ -819,7 +819,6 @@ def api_chat():
         
         # Save entry to QAHistory safely
         try:
-            from models.qa_history import QAHistory
             QAHistory.add(user_id, doc_id, question, answer, sources)
         except Exception as ex_save:
             print(f"Error saving QA history: {ex_save}")

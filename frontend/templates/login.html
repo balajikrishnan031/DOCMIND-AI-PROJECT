@@ -3,212 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DocMind AI — Portal Sign In</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>Sign In — DocMind AI</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome 6 & Google Fonts -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
-        body.kinto-login-page {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .auth-shell {
             min-height: 100vh;
-            background-color: #f7f4ee;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #1c1917;
-            margin: 0;
-            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1.08fr 1fr;
         }
-
-        .kinto-login-card {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 28px;
-            padding: 3rem 2.5rem;
-            width: 100%;
-            max-width: 460px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+        .auth-brand {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(220, 198, 161, 0.45) 0%, transparent 54%),
+                radial-gradient(circle at 82% 78%, rgba(49, 92, 76, 0.14) 0%, transparent 55%),
+                linear-gradient(155deg, #FBF7F0 0%, #EDE5D8 100%);
+            color: var(--text-primary);
+            padding: 3rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border-right: 1px solid var(--border);
         }
-
-        .kinto-login-brand {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 0.5rem;
-            color: #1c1917;
+        .auth-brand::after {
+            content: '';
+            position: absolute;
+            right: -120px;
+            bottom: -120px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 1px solid rgba(49, 92, 76, 0.12);
+            pointer-events: none;
+        }
+        .auth-panel {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
+            padding: 2.5rem 1.5rem;
         }
-
-        .kinto-login-sub {
-            text-align: center;
-            font-size: 0.92rem;
-            color: #57534e;
-            margin-bottom: 2rem;
-            font-weight: 500;
-        }
-
-        .nav-pills-kinto {
-            background: #f7f4ee;
-            border: 1px solid #e2dacd;
-            border-radius: 12px;
-            padding: 4px;
-            margin-bottom: 2rem;
-        }
-
-        .nav-pills-kinto .nav-link {
-            color: #57534e;
-            font-weight: 700;
-            font-size: 0.9rem;
-            border-radius: 8px;
-            padding: 0.6rem 1rem;
-            transition: all 0.2s ease;
-        }
-
-        .nav-pills-kinto .nav-link.active {
-            background: #18181b;
-            color: #ffffff;
-        }
-
-        .form-control-kinto {
-            background: #f7f4ee;
-            border: 1px solid #e2dacd;
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            color: #1c1917;
-            font-size: 0.95rem;
-        }
-
-        .form-control-kinto:focus {
-            background: #ffffff;
-            border-color: #1c1917;
-            box-shadow: none;
-            color: #1c1917;
-        }
-
-        .btn-kinto-submit {
-            background: #18181b;
-            color: #ffffff;
-            font-weight: 700;
-            border-radius: 12px;
-            padding: 0.85rem;
+        .auth-card {
             width: 100%;
-            border: none;
-            font-size: 1rem;
-            transition: all 0.2s ease;
+            max-width: 440px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: var(--dm-radius-xl);
+            padding: 2.35rem 2.1rem;
+            box-shadow: var(--dm-shadow-lg);
         }
-
-        .btn-kinto-submit:hover {
-            background: #27272a;
-        }
-
-        .kinto-role-badge-group {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .role-badge-chip {
-            background: #f7f4ee;
-            border: 1px solid #e2dacd;
-            color: #57534e;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.3rem 0.75rem;
-            border-radius: 30px;
+        @media (max-width: 900px) {
+            .auth-shell { grid-template-columns: 1fr; }
+            .auth-brand { display: none; }
         }
     </style>
 </head>
-<body class="kinto-login-page">
+<body>
+    <div class="auth-shell">
+        <div class="auth-brand">
+            <a href="/" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+                <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" style="width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--border);">
+                <span class="dm-serif fw-bold" style="font-size: 1.35rem; color: var(--text-primary);">DocMind <span style="color: var(--primary);">AI</span></span>
+            </a>
 
-    <div class="kinto-login-card">
-        <a href="/" class="text-decoration-none">
-            <div class="kinto-login-brand">
-                <i class="fa-solid fa-brain"></i> DocMind AI
-            </div>
-        </a>
-        <div class="kinto-login-sub">Intelligent Document Organizer & Educational Assistant</div>
-
-        <!-- Flash Messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <!-- Tab Headers -->
-        <ul class="nav nav-pills nav-justified nav-pills-kinto mb-4" id="pills-tab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="tab-login" data-bs-toggle="pill" data-bs-target="#panel-login" type="button" role="tab" aria-selected="true">
-                    Student / Candidate
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="tab-register" data-bs-toggle="pill" data-bs-target="#panel-register" type="button" role="tab" aria-selected="false">
-                    Faculty / Admin
-                </button>
-            </li>
-        </ul>
-
-        <!-- Tab Content -->
-        <div class="tab-content" id="pills-tabContent">
-            <!-- Student Login Form -->
-            <div class="tab-pane fade show active" id="panel-login" role="tabpanel">
-                <form action="{{ url_for('login') }}" method="POST">
-                    <input type="hidden" name="action" value="login">
-                    <div class="mb-3">
-                        <label class="form-label font-weight-bold small text-secondary">Username or Email</label>
-                        <input type="text" name="username_or_email" class="form-control form-control-kinto" placeholder="Enter student username" required>
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label font-weight-bold small text-secondary">Password</label>
-                        <input type="password" name="password" class="form-control form-control-kinto" placeholder="Enter password" required>
-                    </div>
-                    <button type="submit" class="btn-kinto-submit mb-3">Sign In to Student Portal <i class="fa-solid fa-arrow-right ms-1"></i></button>
-                </form>
+            <div class="position-relative" style="z-index: 2; max-width: 460px;">
+                <div class="dm-mono mb-3" style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary);">
+                    Academic Intelligence Workspace
+                </div>
+                <h1 class="dm-serif mb-3" style="font-size: 2.85rem; color: var(--primary-dark); line-height: 1.1;">
+                    Study deeper with <em style="color: var(--primary); font-weight: 500;">verifiable</em> clarity.
+                </h1>
+                <p class="mb-4" style="color: #5C5F58; line-height: 1.65;">
+                    Organize textbooks inside smart folders, map multi-unit syllabi, practice timed quizzes, and query your library with exact page citations.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="dm-badge dm-badge-emerald">School Std 1–12</span>
+                    <span class="dm-badge dm-badge-champagne">B.E. / M.E.</span>
+                    <span class="dm-badge dm-badge-emerald">UPSC &amp; TNPSC</span>
+                    <span class="dm-badge dm-badge-champagne">Faculty Desk</span>
+                </div>
             </div>
 
-            <!-- Faculty Register Form -->
-            <div class="tab-pane fade" id="panel-register" role="tabpanel">
-                <form action="{{ url_for('register') }}" method="POST">
-                    <input type="hidden" name="action" value="register">
-                    <div class="mb-3">
-                        <label class="form-label font-weight-bold small text-secondary">Faculty Username</label>
-                        <input type="text" name="username" class="form-control form-control-kinto" placeholder="Choose username" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label font-weight-bold small text-secondary">Institution Email</label>
-                        <input type="email" name="email" class="form-control form-control-kinto" placeholder="prof@university.edu" required>
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label font-weight-bold small text-secondary">Password</label>
-                        <input type="password" name="password" class="form-control form-control-kinto" placeholder="Create password" required>
-                    </div>
-                    <button type="submit" class="btn-kinto-submit mb-3">Create Faculty Account <i class="fa-solid fa-user-plus ms-1"></i></button>
-                </form>
+            <div class="dm-mono" style="font-size: 0.72rem; color: var(--text-secondary);">
+                © 2026 DocMind AI · Light Sand Academic Vault
             </div>
         </div>
 
-        <div class="kinto-role-badge-group">
-            <span class="role-badge-chip">Std 1-12</span>
-            <span class="role-badge-chip">B.E. Sem 1-8</span>
-            <span class="role-badge-chip">HOD / Dean</span>
+        <div class="auth-panel">
+            <div class="auth-card">
+                <a href="/" class="d-inline-flex align-items-center gap-2 text-decoration-none d-md-none mb-4">
+                    <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" style="width: 32px; height: 32px; border-radius: 8px;">
+                    <span class="dm-serif fw-bold" style="font-size: 1.2rem; color: var(--text-primary);">DocMind <span style="color: var(--primary);">AI</span></span>
+                </a>
+
+                <div class="mb-4">
+                    <h2 class="dm-serif mb-1" style="font-size: 1.85rem;">Welcome back</h2>
+                    <p class="small mb-0" style="color: var(--text-secondary);">Sign in or create an account to open your workspace.</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="dm-alert dm-alert-{{ 'danger' if category in ['danger', 'error'] else 'success' }}">
+                                <span>{{ message }}</span>
+                                <button type="button" class="btn-close" style="font-size: 0.7rem;" onclick="this.parentElement.remove()"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <ul class="nav dm-tabs w-100 mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button class="nav-link active w-100" id="tab-login" data-bs-toggle="pill" data-bs-target="#panel-login" type="button" role="tab">Sign In</button>
+                    </li>
+                    <li class="nav-item flex-fill" role="presentation">
+                        <button class="nav-link w-100" id="tab-register" data-bs-toggle="pill" data-bs-target="#panel-register" type="button" role="tab">Create Account</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="panel-login" role="tabpanel">
+                        <form action="{{ url_for('login') }}" method="POST">
+                            <input type="hidden" name="action" value="login">
+                            <div class="mb-3">
+                                <label class="dm-label" for="loginUser">Username or Email</label>
+                                <input id="loginUser" type="text" name="username_or_email" class="dm-input" placeholder="you@university.edu" autocomplete="username" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="dm-label" for="loginPass">Password</label>
+                                <input id="loginPass" type="password" name="password" class="dm-input" placeholder="Enter your password" autocomplete="current-password" required>
+                            </div>
+                            <button type="submit" class="dm-btn dm-btn-primary w-100 py-2">
+                                Sign In to Workspace <i class="fa-solid fa-arrow-right" style="font-size: 0.78rem;"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="panel-register" role="tabpanel">
+                        <form action="{{ url_for('register') }}" method="POST">
+                            <input type="hidden" name="action" value="register">
+                            <div class="mb-3">
+                                <label class="dm-label" for="regUser">Username</label>
+                                <input id="regUser" type="text" name="username" class="dm-input" placeholder="Choose a username" autocomplete="username" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="dm-label" for="regEmail">Email Address</label>
+                                <input id="regEmail" type="email" name="email" class="dm-input" placeholder="scholar@university.edu" autocomplete="email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="dm-label" for="regPass">Password</label>
+                                <input id="regPass" type="password" name="password" class="dm-input" placeholder="Create a password" autocomplete="new-password" required>
+                            </div>
+                            <button type="submit" class="dm-btn dm-btn-primary w-100 py-2">
+                                Create Account <i class="fa-solid fa-user-plus" style="font-size: 0.78rem;"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 pt-3" style="border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-secondary);">
+                    <a href="/" style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-arrow-left me-1"></i>Back to Home</a>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

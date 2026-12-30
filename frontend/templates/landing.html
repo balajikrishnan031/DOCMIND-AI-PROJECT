@@ -1,115 +1,35 @@
+{% from '_folders.html' import folder_icon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DocMind AI — Intelligent Document Organizer & Educational Assistant</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>DocMind AI — Your Knowledge. Organized. Understood. Accelerated.</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome 6 & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
-        /* Premium DocMind AI Kinto Design System & Elevated Box Effects */
-        :root {
-            --kinto-bg-sand: #f8f6f0;
-            --kinto-card-sand: #ebd6d1;
-            --kinto-card-white: #ffffff;
-            --kinto-text-dark: #111827;
-            --kinto-text-sub: #4b5563;
-            --kinto-border-sand: #e5dfd5;
-            --kinto-btn-dark: #0f172a;
-            --kinto-cyan: #0284c7;
-        }
-
-        body.kinto-template-page {
-            background-color: #f8f6f0;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--kinto-text-dark);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-        }
-
-        /* Master Canvas Container Frame - Frameless and direct */
-        .kinto-canvas-container {
-            max-width: 100%;
-            margin: 0;
-            background: #f8f6f0;
-        }
-
-        /* Floating Top Nav Pill Header */
-        .kinto-floating-nav-wrapper {
+        .lp-nav {
             position: sticky;
             top: 0;
             z-index: 1000;
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2rem;
-            padding: 1rem 1.5rem;
-            background: transparent;
-            transition: all 0.3s ease;
+            background: rgba(248, 245, 239, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
-
-        .kinto-floating-nav {
-            background: rgba(248, 246, 240, 0.85);
-            backdrop-filter: blur(24px) saturate(200%);
-            -webkit-backdrop-filter: blur(24px) saturate(200%);
-            border: 1px solid rgba(226, 218, 205, 0.6);
-            border-radius: 60px;
-            padding: 0.65rem 2rem;
+        .lp-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 72px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: 100%;
-            max-width: 1200px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            gap: 1.5rem;
         }
-
-        /* Premium Brand Logo */
-        .kinto-brand-logo-badge {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            text-decoration: none;
-        }
-
-        .logo-icon-gradient {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #a855f7 100%);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-size: 1.25rem;
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
-            transition: transform 0.3s ease;
-        }
-
-        .kinto-brand-logo-badge:hover .logo-icon-gradient {
-            transform: rotate(10deg) scale(1.05);
-        }
-
-        .logo-text-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: #0f172a;
-            line-height: 1.1;
-        }
-
-        .logo-text-tagline {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #0284c7;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .kinto-nav-links-pill {
+        .lp-nav-links {
             display: flex;
             align-items: center;
             gap: 2rem;
@@ -117,1519 +37,791 @@
             margin: 0;
             padding: 0;
         }
+        .lp-nav-links a {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--dm-text-secondary);
+            transition: color 0.16s ease;
+        }
+        .lp-nav-links a:hover { color: var(--dm-emerald-deep); }
 
-        .kinto-nav-links-pill a {
-            text-decoration: none;
-            color: #475569;
-            font-size: 0.95rem;
+        .lp-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .lp-hero {
+            padding: 5.5rem 0 4rem;
+        }
+        .lp-hero-title {
+            font-family: var(--dm-font-serif);
+            font-size: clamp(2.5rem, 5vw, 4.1rem);
             font-weight: 700;
-            transition: color 0.2s ease;
+            line-height: 1.08;
+            letter-spacing: -0.028em;
+            color: var(--dm-text);
+            max-width: 900px;
+            margin: 0 auto 1.4rem;
+        }
+        .lp-hero-title em {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--dm-emerald);
+        }
+        .lp-hero-sub {
+            font-size: 1.12rem;
+            line-height: 1.65;
+            color: var(--dm-text-secondary);
+            max-width: 620px;
+            margin: 0 auto 2.2rem;
         }
 
-        .kinto-nav-links-pill a:hover {
-            color: #0284c7;
+        /* Interactive Dashboard Preview */
+        .lp-preview-shell {
+            margin-top: 3.75rem;
+            background: var(--dm-white);
+            border: 1px solid var(--dm-border);
+            border-radius: 18px;
+            box-shadow: var(--dm-shadow-lg);
+            overflow: hidden;
         }
-
-        .kinto-nav-actions {
+        .lp-preview-chrome {
+            height: 46px;
+            padding: 0 1.15rem;
+            background: var(--dm-cream);
+            border-bottom: 1px solid var(--dm-border);
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 1rem;
         }
-
-        .btn-kinto-signin {
-            color: #0f172a;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 0.4rem 0.8rem;
+        .lp-chrome-dots {
+            display: flex;
+            gap: 6px;
         }
-
-        .btn-kinto-pill-dark {
-            background: #0f172a;
-            color: #ffffff !important;
-            padding: 0.7rem 1.6rem;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.92rem;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-            transition: all 0.25s ease;
+        .lp-chrome-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--dm-border-strong);
         }
-
-        .btn-kinto-pill-dark:hover {
-            background: #1e293b;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+        .lp-preview-body {
+            display: grid;
+            grid-template-columns: 200px 1fr 270px;
+            min-height: 360px;
         }
-
-        /* Hero Section */
-        .kinto-hero-section {
-            padding: 1rem 4rem 5rem 4rem;
+        .lp-preview-side {
+            padding: 1rem 0.85rem;
+            background: #FCFDFB;
+            border-right: 1px solid var(--dm-border);
         }
-
-        .kinto-badge-sub {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            color: #0284c7;
+        .lp-preview-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 0.5rem 0.65rem;
+            border-radius: 7px;
             font-size: 0.82rem;
-            font-weight: 800;
-            padding: 0.45rem 1.1rem;
-            border-radius: 30px;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 1.75rem;
-            display: inline-block;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        }
-
-        .kinto-hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.4rem;
-            font-weight: 800;
-            line-height: 1.12;
-            color: #0f172a;
-            margin-bottom: 1.75rem;
-            letter-spacing: -0.02em;
-        }
-
-        .kinto-hero-subtext {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #475569;
-            margin-bottom: 2.5rem;
             font-weight: 500;
+            color: var(--dm-text-secondary);
+            cursor: pointer;
+            margin-bottom: 3px;
+            transition: all 0.15s ease;
         }
-
-        .kinto-btn-group {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
-        .btn-kinto-hero-dark {
-            background: #0f172a;
-            color: #ffffff !important;
-            padding: 1rem 2.4rem;
-            border-radius: 14px;
-            font-size: 1.05rem;
-            font-weight: 800;
-            text-decoration: none;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-            transition: all 0.25s ease;
-        }
-
-        .btn-kinto-hero-dark:hover {
-            background: #1e293b;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.35);
-        }
-
-        .btn-kinto-hero-light {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #0f172a !important;
-            padding: 1rem 2.4rem;
-            border-radius: 14px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            transition: all 0.25s ease;
-        }
-
-        .btn-kinto-hero-light:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-            transform: translateY(-2px);
-        }
-
-        /* Hero Right Preview Interactive AI Hub Canvas */
-        .interactive-ai-hub-canvas {
-            position: relative;
-            width: 100%;
-            height: 380px;
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem;
-            overflow: hidden;
-            animation: float-concept 6s infinite ease-in-out;
-        }
-
-        .ai-hub-core {
-            position: relative;
-            width: 70px;
-            height: 70px;
-            background: rgba(2, 132, 199, 0.08);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(2, 132, 199, 0.2);
-            z-index: 10;
-        }
-
-        .core-glow-ring {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 2px solid rgba(2, 132, 199, 0.3);
-            border-radius: 50%;
-            animation: core-pulse 3s infinite cubic-bezier(0.25, 0, 0, 1);
-        }
-
-        .core-glow-ring.delay-1 {
-            animation-delay: 1.5s;
-        }
-
-        @keyframes core-pulse {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(2.8); opacity: 0; }
-        }
-
-        /* Floating node style */
-        .hub-node {
-            position: absolute;
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            font-weight: 700;
-            background: #ffffff;
-        }
-
-        /* Positioning node coordinates */
-        .node-1 { top: 15%; left: 10%; animation: floating-node-1 5s infinite ease-in-out; }
-        .node-2 { top: 12%; right: 10%; animation: floating-node-2 6s infinite ease-in-out; }
-        .node-3 { bottom: 35%; left: 8%; animation: floating-node-3 5.5s infinite ease-in-out; }
-        .node-4 { bottom: 32%; right: 8%; animation: floating-node-4 6.5s infinite ease-in-out; }
-
-        @keyframes floating-node-1 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(6px, -10px); }
-        }
-        @keyframes floating-node-2 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-6px, -8px); }
-        }
-        @keyframes floating-node-3 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(8px, 6px); }
-        }
-        @keyframes floating-node-4 {
-            0%, 100% { transform: translate(-8px, 10px); }
-        }
-
-        /* Connecting lasers system */
-        .hub-lasers-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .laser-beam {
-            stroke-width: 1.5;
-            stroke-dasharray: 6 12;
-            animation: laser-sweep 2s infinite linear;
-        }
-
-        .laser-1 { stroke: rgba(245, 158, 11, 0.4); }
-        .laser-2 { stroke: rgba(16, 185, 129, 0.4); }
-        .laser-3 { stroke: rgba(239, 68, 68, 0.4); }
-        .laser-4 { stroke: rgba(6, 182, 212, 0.4); }
-
-        @keyframes laser-sweep {
-            to { stroke-dashoffset: -36; }
-        }
-
-        /* Activity logger panel */
-        .hub-activity-console {
-            width: 100%;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 1rem 1.25rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-            z-index: 10;
-            transition: all 0.3s ease;
-        }
-
-        .status-dot-blink {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            animation: status-glow 1.5s infinite ease-in-out;
-        }
-
-        @keyframes status-glow {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes float-concept {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        .preview-header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid #f1f5f9;
-            margin-bottom: 1.5rem;
-        }
-
-        .badge-groq-live {
-            background: rgba(2, 132, 199, 0.12);
-            color: #0284c7;
-            border: 1px solid rgba(2, 132, 199, 0.3);
-            border-radius: 30px;
-            padding: 0.4rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* glowing brain animation styles */
-        .animated-glowing-brain {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            background: rgba(2, 132, 199, 0.1);
-            border-radius: 50%;
-        }
-        .animate-pulse {
-            animation: pulse-brain 2s infinite ease-in-out;
-            color: #0284c7;
-        }
-        .pulse-ring {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 2px solid rgba(2, 132, 199, 0.4);
-            border-radius: 50%;
-            animation: ring-expand 1.8s infinite cubic-bezier(0.24, 0, 0.38, 1);
-        }
-        @keyframes pulse-brain {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.15); opacity: 0.8; }
-        }
-        @keyframes ring-expand {
-            0% { transform: scale(0.9); opacity: 1; }
-            100% { transform: scale(1.8); opacity: 0; }
-        }
-
-        .preview-doc-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
+        .lp-preview-tab:hover { background: var(--dm-cream); color: var(--dm-text); }
+        .lp-preview-tab.active { background: var(--dm-emerald-soft); color: var(--dm-emerald-deep); font-weight: 600; }
+        .lp-preview-center { padding: 1.5rem; text-align: left; }
+        .lp-preview-right {
             padding: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .preview-citation-box {
-            background: #0f172a;
-            color: #eae4d8; /* soft sand text color (no white text) */
-            border-radius: 16px;
-            padding: 1.35rem;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
-        }
-
-        /* Elevated Feature Explanation Grid Container */
-        .kinto-metrics-card {
-            background: #eae4d8;
-            border: 1px solid #dcd3c4;
-            border-radius: 32px;
-            padding: 3rem 2.5rem;
-            margin-top: 4rem;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
-        }
-
-        .metrics-grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-        }
-
-        .metric-card-inner {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 24px;
-            padding: 2.25rem 1.5rem;
+            background: var(--dm-cream);
+            border-left: 1px solid var(--dm-border);
             text-align: left;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
+        }
+        .lp-preview-pane { display: none; }
+        .lp-preview-pane.active { display: block; }
+
+        @media (max-width: 991.98px) {
+            .lp-preview-body { grid-template-columns: 1fr; }
+            .lp-preview-side { display: flex; flex-wrap: wrap; gap: 0.35rem; border-right: none; border-bottom: 1px solid var(--dm-border); }
+            .lp-preview-tab { width: auto; margin-bottom: 0; }
+            .lp-preview-right { border-left: none; border-top: 1px solid var(--dm-border); }
         }
 
-        .metric-card-inner:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
-            border-color: #0284c7;
+        .lp-section { padding: 5.5rem 0; }
+        .lp-section-alt {
+            background: rgba(242, 237, 228, 0.55);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
-
-        .metric-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .metric-title-heading {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin: 0;
-            line-height: 1.2;
-        }
-
-        .metric-explanation-text {
-            font-size: 0.82rem;
-            color: #57534e;
-            margin: 0;
-            line-height: 1.5;
-            font-weight: 600;
-        }
-
-        /* 5 Core Intelligent Modules (Elevated White Cards) */
-        .kinto-section-wrapper {
-            padding: 5rem 4rem;
-        }
-
-        .kinto-section-title-editorial {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.4rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 1rem;
-        }
-
-        .kinto-section-subtext {
-            font-size: 1.15rem;
-            line-height: 1.7;
-            color: #475569;
-            margin-bottom: 3.5rem;
-            max-width: 680px;
-        }
-
-        .kinto-modules-list-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .kinto-module-box-white {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 28px;
-            padding: 2.75rem;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.35s ease;
-        }
-
-        .kinto-module-box-white:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
-            border-color: #0284c7;
-        }
-
-        .module-num-pill {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #0284c7;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 1.25rem;
-            display: block;
-        }
-
-        .module-title-editorial {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 1rem;
-        }
-
-        .module-text-sub {
-            font-size: 1.02rem;
-            line-height: 1.75;
-            color: #475569;
-            margin-bottom: 2rem;
-        }
-
-        .module-tag-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        .tag-chip-sand {
-            background: #f8f6f0;
-            border: 1px solid #e2dacd;
-            color: #0f172a;
-            font-size: 0.84rem;
+        .lp-section-title {
+            font-family: var(--dm-font-serif);
+            font-size: clamp(1.9rem, 3.2vw, 2.75rem);
             font-weight: 700;
-            padding: 0.4rem 0.95rem;
-            border-radius: 30px;
+            letter-spacing: -0.025em;
+            color: var(--dm-text);
+            margin-bottom: 0.75rem;
+        }
+        .lp-section-sub {
+            font-size: 1rem;
+            color: var(--dm-text-secondary);
+            max-width: 580px;
+            line-height: 1.6;
         }
 
-        /* Feature Split Showcase Card */
-        .kinto-feature-split-card {
-            background: #eae4d8;
-            border: 1px solid #dcd3c4;
-            border-radius: 32px;
-            padding: 4rem 3.5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            margin: 0 4rem 5rem 4rem;
-        }
-
-        .split-list-item {
-            margin-bottom: 2.25rem;
-        }
-
-        .split-list-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .split-item-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 0.6rem;
-        }
-
-        .split-item-desc {
-            font-size: 1.02rem;
-            line-height: 1.75;
-            color: #475569;
-        }
-
-        /* Universal Academic Tiers Box & Marquee Carousel */
-        .kinto-academic-tiers-box {
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            border-radius: 32px;
-            padding: 3.5rem;
-            margin: 0 4rem 5rem 4rem;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .kinto-marquee-container {
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            position: relative;
-            width: 100%;
-            padding: 1.5rem 0;
-            display: flex;
-            align-items: center;
-            margin-top: 1rem;
-            scroll-behavior: smooth;
-        }
-        .kinto-marquee-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Fade-out masks at the edges */
-        .kinto-academic-tiers-box::before,
-        .kinto-academic-tiers-box::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            width: 120px;
+        .lp-tier-card {
+            background: var(--dm-white);
+            border: 1px solid var(--dm-border);
+            border-radius: var(--dm-radius-lg);
+            padding: 1.75rem;
             height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
-        .kinto-academic-tiers-box::before {
-            left: 0;
-            background: linear-gradient(to right, #ffffff 40%, transparent);
-        }
-        .kinto-academic-tiers-box::after {
-            right: 0;
-            background: linear-gradient(to left, #ffffff 40%, transparent);
-        }
-
-        .kinto-marquee-track {
-            display: flex;
-            gap: 1.5rem;
-            width: max-content;
-        }
-
-        /* Navigation Arrows styled professionally */
-        .marquee-nav-btn {
-            position: absolute;
-            top: 58%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid #e2dacd;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #0f172a;
-        }
-        .marquee-nav-btn:hover {
-            background: #0f172a;
-            color: #ffffff;
-            border-color: #0f172a;
-            transform: translateY(-50%) scale(1.08);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        }
-        .prev-btn { left: 1.5rem; }
-        .next-btn { right: 1.5rem; }
-
-        .kinto-marquee-card {
-            width: 280px;
-            flex-shrink: 0;
-            background: #f8f6f0;
-            border: 1px solid #e2dacd;
-            border-radius: 24px;
-            padding: 2rem 1.5rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.01);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            transition: border-color 0.2s ease, transform 0.2s var(--dm-ease), box-shadow 0.2s ease;
+        }
+        .lp-tier-card:hover {
+            border-color: var(--dm-emerald);
+            transform: translateY(-3px);
+            box-shadow: var(--dm-shadow-md);
+        }
+        .lp-tier-card.featured {
+            background: var(--dm-emerald-deep);
+            border-color: var(--dm-emerald-deep);
+            color: #FFFFFF;
+        }
+        .lp-tier-card.featured h4, .lp-tier-card.featured p, .lp-tier-card.featured li { color: #FFFFFF; }
+        .lp-tier-card.featured .text-muted-lp { color: rgba(248, 250, 246, 0.72); }
+        .text-muted-lp { color: var(--dm-text-secondary); }
+
+        .lp-footer {
+            background: var(--primary-dark);
+            color: rgba(255, 252, 247, 0.84);
+            padding: 4.5rem 0 2.25rem;
+        }
+        .lp-footer a:not(.dm-btn) { color: rgba(255, 252, 247, 0.78); }
+        .lp-footer a:not(.dm-btn):hover { color: var(--champagne); }
+
+        .lp-sandbox-chip {
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--dm-radius-pill);
+            border: 1px solid var(--dm-border-strong);
+            background: var(--dm-white);
+            color: var(--dm-text);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .lp-sandbox-chip:hover {
+            background: var(--dm-champagne-soft);
+            border-color: var(--dm-champagne-border);
+            color: var(--dm-emerald-deep);
+        }
+
+        .lp-faq-item {
+            border-bottom: 1px solid var(--dm-border);
+            padding: 1.25rem 0;
+        }
+        .lp-faq-q {
+            width: 100%;
+            background: transparent;
+            border: none;
             text-align: left;
-        }
-
-        .kinto-marquee-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
-            border-color: #0284c7;
-            background: #ffffff;
-        }
-
-        .marquee-card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .marquee-card-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin: 0;
-        }
-
-        .marquee-card-desc {
-            font-size: 0.85rem;
-            color: #57534e;
-            line-height: 1.6;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        /* FAQ Accordion List */
-        .kinto-faq-split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 4.5rem;
-            margin: 0 4rem 6rem 4rem;
-        }
-
-        .faq-left-info h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.4rem;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 1.25rem;
-            line-height: 1.15;
-        }
-
-        .faq-left-info p {
-            font-size: 1.1rem;
-            color: #475569;
-            line-height: 1.8;
-        }
-
-        .faq-kinto-item {
-            border-bottom: 1px solid #e2dacd;
-            padding: 1.75rem 0;
-            transition: all 0.3s ease;
-        }
-
-        .faq-kinto-header {
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1rem;
+            font-family: var(--dm-font-serif);
+            font-size: 1.15rem;
             font-weight: 600;
-            font-size: 1.18rem;
-            color: #57534e; /* Clean secondary gray for closed questions */
+            color: var(--dm-text);
             cursor: pointer;
-            transition: color 0.3s ease, font-weight 0.3s ease;
         }
-
-        .faq-kinto-item.active .faq-kinto-header {
-            color: #0f172a; /* Bold pure black for active question */
-            font-weight: 800;
+        .lp-faq-a {
+            display: none;
+            padding-top: 0.75rem;
+            color: var(--dm-text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            max-width: 720px;
         }
-
-        .faq-kinto-header span.faq-num {
-            font-family: 'IBM Plex Mono', monospace;
-            color: #0284c7;
-            font-size: 0.92rem;
-            margin-right: 1.25rem;
-        }
-
-        .faq-kinto-body {
-            font-size: 1.02rem;
-            line-height: 1.8;
-            color: #57534e;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin-top 0.4s ease;
-            margin-top: 0;
-        }
-
-        .faq-kinto-item.active .faq-kinto-body {
-            max-height: 350px;
-            margin-top: 1.25rem;
-        }
-
-        .faq-toggle-icon {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .faq-kinto-item.active .faq-toggle-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Navbar Scroll styles */
-        .kinto-floating-nav-wrapper.scrolled {
-            background: rgba(248, 246, 240, 0.82) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important;
-            padding: 0.65rem 1.5rem !important;
-        }
-
-        /* Dev Profile Card Hover Transitions */
-        .dev-profile-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-        .dev-profile-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.08) !important;
-            border-color: #0284c7 !important;
-        }
-
-        /* Academic Tiers Icon Bounce on Card Hover */
-        @keyframes icon-bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-        .kinto-marquee-card:hover .marquee-card-icon {
-            animation: icon-bounce 1s ease-in-out infinite;
-        }
-
-        /* Staggered Fade-Up Load Animations */
-        .hero-animate-1 {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUpIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.1s;
-        }
-        .hero-animate-2 {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUpIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.3s;
-        }
-        .hero-animate-3 {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUpIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.5s;
-        }
-        .hero-animate-4 {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUpIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            animation-delay: 0.7s;
-        }
-
-        @keyframes fadeUpIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .footer-desc-text {
-            color: #94a3b8;
-            font-size: 0.96rem;
-            line-height: 1.75;
-            max-width: 380px;
-        }
-
-        /* Scroll Reveal Elements base styles */
-        .reveal-element {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .reveal-element.revealed {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-
-        /* Live AI Sandbox Styles */
-        .sandbox-suggestion-chip {
-            background: #f8f6f0;
-            border: 1px solid #e2dacd;
-            border-radius: 30px;
-            padding: 0.5rem 1rem;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: #57534e;
-            display: inline-block;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .sandbox-suggestion-chip:hover {
-            border-color: #0284c7;
-            background: rgba(2, 132, 199, 0.05);
-            color: #0284c7;
-        }
-        .sandbox-suggestion-chip.active {
-            border-color: #0284c7;
-            background: #0284c7;
-            color: #ffffff !important;
-        }
-        .sandbox-terminal {
-            background: #0f172a;
-            border-radius: 20px;
-            padding: 1.5rem;
-            font-family: 'IBM Plex Mono', monospace;
-            color: #e2e8f0;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .sandbox-terminal-line {
-            line-height: 1.6;
-            font-size: 0.88rem;
-        }
-        .sandbox-badge {
-            background: rgba(2, 132, 199, 0.2);
-            color: #38bdf8;
-            border: 1px solid rgba(2, 132, 199, 0.4);
-            border-radius: 6px;
-            padding: 0.15rem 0.4rem;
-            font-size: 0.72rem;
-            font-weight: bold;
-            font-family: 'IBM Plex Mono', monospace;
-        }
+        .lp-faq-item.active .lp-faq-a { display: block; }
+        .lp-faq-item.active .lp-faq-q i { transform: rotate(180deg); }
     </style>
 </head>
-<body class="kinto-template-page">
+<body>
+<div class="dm-scroll-progress" id="dmScrollProgress"></div>
 
-    <!-- Master Container Canvas Frame -->
-    <div class="kinto-canvas-container">
+    <!-- Navbar -->
+    <header class="lp-nav">
+        <div class="lp-nav-inner">
+            <a href="/" class="dm-brand-link">
+                <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" class="dm-brand-logo" style="width: 36px; height: 36px;">
+                <span class="dm-brand-name" style="font-size: 1.3rem;">DocMind <span>AI</span></span>
+            </a>
 
-        <!-- Floating Top Nav Pill Header -->
-        <div class="kinto-floating-nav-wrapper">
-            <nav class="kinto-floating-nav">
-                <!-- Premium Brand Logo -->
-                <a href="/" class="kinto-brand-logo-badge">
-                    <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI Logo" height="42" class="me-2 rounded-2">
-                    <div>
-                        <div class="logo-text-title">DocMind <span style="color: #2563eb;">AI</span></div>
-                        <div class="logo-text-tagline">Intelligent Document Platform</div>
-                    </div>
+            <ul class="lp-nav-links d-none d-md-flex">
+                <li><a href="#preview">Preview</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#sandbox">Sandbox</a></li>
+                <li><a href="#workspaces">Workspaces</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="{{ url_for('login') }}" class="dm-btn dm-btn-ghost">Sign in</a>
+                <a href="{{ url_for('login') }}" class="dm-btn dm-btn-primary">Launch Workspace <i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="lp-hero">
+        <div class="lp-container text-center">
+            <div class="mb-3">
+                <span class="dm-badge dm-badge-champagne px-3 py-1">
+                    <span class="dm-status-dot" style="width: 6px; height: 6px;"></span>
+                    Modern Academic Intelligence · v2.5
+                </span>
+            </div>
+
+            <h1 class="lp-hero-title">
+                Your Knowledge. Organized.<br>
+                <em>Understood. Accelerated.</em>
+            </h1>
+
+            <p class="lp-hero-sub">
+                Transform academic documents into intelligent knowledge, personalized learning and actionable insights.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{{ url_for('login') }}" class="dm-btn dm-btn-primary dm-btn-lg">
+                    Get Started Free <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i>
                 </a>
-
-                <ul class="kinto-nav-links-pill d-none d-md-flex">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#modules">5 Modules</a></li>
-                    <li><a href="#academic-tiers">Academic Tiers</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
-
-                <div class="kinto-nav-actions">
-                    <a href="/login" class="btn-kinto-signin">Sign in</a>
-                    <a href="/login" class="btn-kinto-pill-dark">Launch Portal</a>
-                </div>
-            </nav>
-        </div>
-
-        <!-- Hero Section -->
-        <main class="kinto-hero-section" id="about">
-            <div class="text-center mx-auto" style="max-width: 850px; padding: 3rem 1rem;">
-                <span class="kinto-badge-sub mx-auto d-inline-block hero-animate-1">Intelligent Document Organizer &amp; Educational Assistant</span>
-                <div class="mt-2 text-secondary small font-monospace hero-animate-1" style="font-size: 0.76rem; letter-spacing: 0.02em; transition: opacity 0.3s ease; min-height: 20px;">
-                    <i class="fa-solid fa-circle-notch fa-spin text-primary me-2"></i>System Status: <span id="dynamic-activity-text">AI tutor workspace connected successfully.</span>
-                </div>
-                <h1 class="kinto-hero-title text-center mt-3 hero-animate-2" style="font-size: 3.5rem; line-height: 1.15; margin-bottom: 1.5rem;">
-                    Making Academic Intelligence Accessible.
-                </h1>
-                <p class="kinto-hero-subtext text-center mx-auto mb-4 hero-animate-3" style="max-width: 720px; font-size: 1.1rem; line-height: 1.7; color: #57534e; font-weight: 600;">
-                    DocMind AI was created to eliminate academic complexity and bridge the gap between massive educational resources and simplified active recall. Our mission is to empower students, teachers, and aspirants with equal access to structured knowledge pathways, guided problem solving, and intuitive study aids that make learning natural and effective.
-                </p>
-                <div class="kinto-btn-group d-flex justify-content-center gap-3 mt-4 hero-animate-4">
-                    <a href="/login" class="btn-kinto-hero-dark">Student Portal</a>
-                    <a href="/login" class="btn-kinto-hero-light">Faculty / Admin Login</a>
-                </div>
+                <a href="#preview" class="dm-btn dm-btn-secondary dm-btn-lg">
+                    Explore Platform Preview
+                </a>
             </div>
 
-            <!-- Elevated Feature Explanation Card Grid -->
-            <div class="kinto-metrics-card">
-                <div class="metrics-grid-4">
-                    <!-- Feature 1 -->
-                    <div class="metric-card-inner">
-                        <div class="metric-icon-box" style="background: rgba(2, 132, 199, 0.1); color: #0284c7;">
-                            <i class="fa-solid fa-magnifying-glass-chart"></i>
-                        </div>
-                        <h4 class="metric-title-heading">Precision Citation</h4>
-                        <p class="metric-explanation-text">Maps source page numbers from PDFs matching context with 100% vector match accuracy.</p>
-                    </div>
-                    <!-- Feature 2 -->
-                    <div class="metric-card-inner">
-                        <div class="metric-icon-box" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
-                            <i class="fa-solid fa-map"></i>
-                        </div>
-                        <h4 class="metric-title-heading">Syllabus Mapper</h4>
-                        <p class="metric-explanation-text">Automatically groups textbooks into custom semester modules or school grades (Std 1-12).</p>
-                    </div>
-                    <!-- Feature 3 -->
-                    <div class="metric-card-inner">
-                        <div class="metric-icon-box" style="background: rgba(168, 85, 247, 0.1); color: #a855f7;">
-                            <i class="fa-solid fa-square-terminal"></i>
-                        </div>
-                        <h4 class="metric-title-heading">Lab Debugger</h4>
-                        <p class="metric-explanation-text">Interactive code debugging, mathematical derivations, and laboratory circuit logic guide.</p>
-                    </div>
-                    <!-- Feature 4 -->
-                    <div class="metric-card-inner">
-                        <div class="metric-icon-box" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
-                            <i class="fa-solid fa-chart-column"></i>
-                        </div>
-                        <h4 class="metric-title-heading">Insight Audits</h4>
-                        <p class="metric-explanation-text">HOD dashboards and parent portals map study analytics, quiz performance, and timetables.</p>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- 5 Core Intelligent Modules -->
-        <section class="kinto-section-wrapper" id="modules">
-            <h2 class="kinto-section-title-editorial">5 Core Intelligent Modules</h2>
-            <p class="kinto-section-subtext">DocMind AI synthesizes raw course textbooks into 5 essential learning workflows:</p>
-
-            <div class="kinto-modules-list-grid">
-                
-                <!-- Module 1 -->
-                <div class="kinto-module-box-white reveal-element">
-                    <div>
-                        <span class="module-num-pill">Module 01</span>
-                        <h3 class="module-title-editorial">1. Semantic Syllabus Mapping</h3>
-                        <p class="module-text-sub">Upload multi-unit course syllabi (B.E. Sem 1-8, GATE, Group Exams). Regex parser extracts unit boundaries and maps every topic to exact textbook pages.</p>
-                    </div>
-                    <div class="module-tag-group">
-                        <span class="tag-chip-sand">Regex Unit Boundary</span>
-                        <span class="tag-chip-sand">Direct Page Links</span>
-                    </div>
+            <!-- Interactive Dashboard Preview -->
+            <div class="lp-preview-shell dm-reveal" id="preview">
+                <div class="lp-preview-chrome">
+                    <div class="lp-chrome-dots"><span></span><span></span><span></span></div>
+                    <div class="dm-mono" style="font-size: 0.72rem; color: var(--dm-text-secondary);">app.docmind.ai / workspace</div>
+                    <span class="dm-badge dm-badge-emerald">RAG Active</span>
                 </div>
 
-                <!-- Module 2 -->
-                <div class="kinto-module-box-white reveal-element">
-                    <div>
-                        <span class="module-num-pill">Module 02</span>
-                        <h3 class="module-title-editorial">2. 3D Active Recall Flashcards</h3>
-                        <p class="module-text-sub">Boost memory retention with interactive 3D card-flipping decks. Automatically synthesizes crucial definitions and formulas into spaced-repetition study cards.</p>
-                    </div>
-                    <div class="module-tag-group">
-                        <span class="tag-chip-sand">3D CSS Perspective Flip</span>
-                        <span class="tag-chip-sand">Spaced Repetition</span>
-                    </div>
-                </div>
-
-                <!-- Module 3 -->
-                <div class="kinto-module-box-white reveal-element">
-                    <div>
-                        <span class="module-num-pill">Module 03</span>
-                        <h3 class="module-title-editorial">3. Automated Practice Exams</h3>
-                        <p class="module-text-sub">Generate targeted multiple-choice question tests with solution feedback. Classifies questions by Bloom's Taxonomy cognitive depth and logs attempts in scoreboards.</p>
-                    </div>
-                    <div class="module-tag-group">
-                        <span class="tag-chip-sand">Bloom's Classification</span>
-                        <span class="tag-chip-sand">SQLite Scoreboards</span>
-                    </div>
-                </div>
-
-                <!-- Module 4 -->
-                <div class="kinto-module-box-white reveal-element">
-                    <div>
-                        <span class="module-num-pill">Module 04</span>
-                        <h3 class="module-title-editorial">4. Visual Concept Mind Maps</h3>
-                        <p class="module-text-sub">Visualize conceptual linkages between definitions, equations, and key terms in interactive, zoomable Vis.js SVG node network graphics with drag/pan controls.</p>
-                    </div>
-                    <div class="module-tag-group">
-                        <span class="tag-chip-sand">Vis.js Physics Engine</span>
-                        <span class="tag-chip-sand">Node Link Graph</span>
-                    </div>
-                </div>
-
-                <!-- Module 5 -->
-                <div class="kinto-module-box-white reveal-element">
-                    <div>
-                        <span class="module-num-pill">Module 05</span>
-                        <h3 class="module-title-editorial">5. Role &amp; Grade Hub</h3>
-                        <p class="module-text-sub">Filter materials and customize access criteria based on academic tier (Std 1-12, B.E. Sem 1-8, M.E., Competitive Exams) and target role (Student, Teacher, Professor, HOD, Dean).</p>
-                    </div>
-                    <div class="module-tag-group">
-                        <span class="tag-chip-sand">Multi-Level Filters</span>
-                        <span class="tag-chip-sand">NAAC / NBA Auditor</span>
-                    </div>
-                </div>
-
-                <!-- Summary Card -->
-                <div class="kinto-module-box-white bg-dark text-white border-0 reveal-element">
-                    <div>
-                        <span class="module-num-pill text-cyan">Platform Access</span>
-                        <h3 class="module-title-editorial text-white">Ready to Transform Your Learning?</h3>
-                        <p class="module-text-sub text-secondary">Experience Groq Llama 3.1 70B &amp; RAG vector search on your course materials today.</p>
-                    </div>
-                    <a href="/login" class="btn-kinto-hero-dark bg-white text-dark text-center">Launch Portal Now</a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Feature Split Showcase Card -->
-        <div class="kinto-feature-split-card reveal-element" id="principles">
-            <div>
-                <img src="/static/assets/study_workspace.png" class="img-fluid rounded-4 shadow-sm" style="max-height: 380px; object-fit: cover; width: 100%; border: 1px solid #e2dacd;" alt="University student studying textbook and laptop inside clean academic library">
-            </div>
-
-            <div>
-                <span class="kinto-badge-sub">Platform Core Value</span>
-
-                <div class="split-list-item">
-                    <h4 class="split-item-title"><i class="fa-solid fa-bullseye text-primary me-2"></i>Page-Exact RAG Citations</h4>
-                    <p class="split-item-desc">Every AI response links directly to exact textbook page numbers, giving students and faculty 100% verifiable academic sources.</p>
-                </div>
-
-                <div class="split-list-item">
-                    <h4 class="split-item-title"><i class="fa-solid fa-shield-halved text-primary me-2"></i>Private &amp; Secure Edge Storage</h4>
-                    <p class="split-item-desc">Your uploaded course materials and scoreboard records are stored securely with Turso Edge Cloud SQLite databases.</p>
-                </div>
-
-                <div class="split-list-item">
-                    <h4 class="split-item-title"><i class="fa-solid fa-brain text-primary me-2"></i>Groq Llama 3.1 70B AI Engine</h4>
-                    <p class="split-item-desc">High-speed inference synthesizes 3D recall flashcards, practice exam questions, and concept mind maps in milliseconds.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Live AI Sandbox Section -->
-        <section class="kinto-academic-tiers-box reveal-element" id="ai-sandbox" style="margin-bottom: 5rem;">
-            <div class="row g-5 align-items-center">
-                <!-- Left Side: Suggestions & Input -->
-                <div class="col-lg-6 text-start">
-                    <span class="kinto-badge-sub">Live RAG Playground</span>
-                    <h3 class="kinto-section-title-editorial mb-3" style="font-size: 2.6rem;">Try DocMind AI Live Sandbox</h3>
-                    <p class="text-secondary small mb-4" style="font-size: 0.94rem; line-height: 1.6; font-weight: 600;">
-                        Click on a predefined textbook prompt suggestion or type your own question to test how our vector embedding lookup extracts precise context and returns page-cited answers instantly.
-                    </p>
-                    
-                    <div class="mb-4">
-                        <div class="small fw-bold text-dark mb-2">Prompt Suggestions:</div>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(0)">CPU scheduling states</span>
-                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(1)">Photosynthesis process</span>
-                            <span class="sandbox-suggestion-chip" onclick="runSandboxDemo(2)">TNPSC Polity Syllabus</span>
-                        </div>
+                <div class="lp-preview-body">
+                    <div class="lp-preview-side">
+                        <div class="dm-mono d-none d-lg-block mb-2 px-2" style="font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dm-text-muted);">Views</div>
+                        <button type="button" class="lp-preview-tab active" data-pane="pane-overview"><i class="fa-solid fa-house"></i>Overview</button>
+                        <button type="button" class="lp-preview-tab" data-pane="pane-citations"><i class="fa-solid fa-quote-right"></i>Citation Q&amp;A</button>
+                        <button type="button" class="lp-preview-tab" data-pane="pane-syllabus"><i class="fa-solid fa-book-open"></i>Syllabus Map</button>
+                        <button type="button" class="lp-preview-tab" data-pane="pane-cards"><i class="fa-solid fa-layer-group"></i>Flashcards</button>
                     </div>
 
-                    <div class="input-group mb-3" style="max-width: 500px;">
-                        <input type="text" id="sandbox-query" class="form-control rounded-start-pill px-4 py-2 border-end-0" placeholder="Type your academic question here..." style="font-size: 0.9rem; border-color: #e2dacd; box-shadow: none;" onkeypress="if(event.key === 'Enter') triggerCustomSandboxQuery()">
-                        <button class="btn btn-primary rounded-end-pill px-4" onclick="triggerCustomSandboxQuery()" style="background: #0284c7; border: none; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-paper-plane me-2"></i>Ask AI</button>
-                    </div>
-                </div>
-
-                <!-- Right Side: AI Console Terminal Screen -->
-                <div class="col-lg-6">
-                    <div class="sandbox-terminal text-start">
-                        <div>
-                            <!-- Terminal Header Row -->
-                            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-30 pb-2 mb-3">
-                                <div class="d-flex gap-1.5 align-items-center">
-                                    <span class="bg-danger rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
-                                    <span class="bg-warning rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
-                                    <span class="bg-success rounded-circle" style="width: 10px; height: 10px; display: inline-block;"></span>
-                                    <span class="text-secondary small font-monospace ms-2" style="font-size: 0.72rem;">RAG_CONSOLE_AGENT v2.5</span>
+                    <div class="lp-preview-center">
+                        <!-- Overview Pane -->
+                        <div class="lp-preview-pane active" id="pane-overview">
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                <div>
+                                    <div class="dm-mono" style="font-size: 0.65rem; color: var(--dm-emerald); text-transform: uppercase;">Engineering Workspace</div>
+                                    <h4 class="dm-serif mb-0" style="font-size: 1.35rem;">Good morning, Scholar</h4>
                                 </div>
-                                <div id="sandbox-status-badge" class="sandbox-badge">IDLE</div>
+                                <span class="dm-badge dm-badge-champagne">Sem 5 Active</span>
                             </div>
-
-                            <!-- Mapped Source Info -->
-                            <div id="sandbox-source-info" class="text-secondary small font-monospace mb-2" style="font-size: 0.74rem; display: none;">
-                                <i class="fa-solid fa-file-pdf text-danger me-2"></i>Source: <span id="sandbox-source-file" class="text-white"></span>
+                            <div class="row g-2 mb-3">
+                                <div class="col-4"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><div class="dm-mono" style="font-size: 0.64rem; color: var(--dm-text-secondary);">DOCUMENTS</div><div class="dm-serif fw-bold" style="font-size: 1.5rem;">14</div></div></div>
+                                <div class="col-4"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><div class="dm-mono" style="font-size: 0.64rem; color: var(--dm-text-secondary);">VECTOR CHUNKS</div><div class="dm-serif fw-bold" style="font-size: 1.5rem;">1,284</div></div></div>
+                                <div class="col-4"><div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important;"><div class="dm-mono" style="font-size: 0.64rem; color: var(--dm-text-secondary);">RETENTION</div><div class="dm-serif fw-bold" style="font-size: 1.5rem;">92%</div></div></div>
                             </div>
-
-                            <!-- Context Block -->
-                            <div id="sandbox-context-info" class="p-2 rounded bg-secondary bg-opacity-10 border border-secondary border-opacity-20 text-secondary mb-3 small" style="font-size: 0.74rem; line-height: 1.4; display: none;">
-                                <strong>Vector Context:</strong> "<span id="sandbox-context-text" class="italic"></span>"
-                            </div>
-
-                            <!-- AI Output Text -->
-                            <div class="sandbox-terminal-line font-monospace text-white">
-                                <span class="text-secondary">&gt;</span> <span id="sandbox-terminal-output">Select a suggestion chip or ask custom question above...</span>
+                            <div class="p-3 rounded-3 border" style="border-color: var(--dm-border) !important;">
+                                <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">CS8493 · Operating Systems</span><span class="dm-mono" style="color: var(--dm-emerald);">84%</span></div>
+                                <div class="dm-progress mb-3"><div class="dm-progress-bar" style="width: 84%;"></div></div>
+                                <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">CS8491 · Database Systems</span><span class="dm-mono" style="color: var(--dm-emerald);">68%</span></div>
+                                <div class="dm-progress"><div class="dm-progress-bar champagne" style="width: 68%;"></div></div>
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between align-items-center border-top border-secondary border-opacity-30 pt-3 mt-3 text-secondary" style="font-size: 0.72rem;">
-                            <span>LLM: Groq Llama 3.1 70B</span>
-                            <span>Inference: <span id="sandbox-inference-time" class="text-white font-monospace">0.00ms</span></span>
+                        <!-- Citations Pane -->
+                        <div class="lp-preview-pane" id="pane-citations">
+                            <div class="dm-mono mb-2" style="font-size: 0.65rem; color: var(--dm-emerald); text-transform: uppercase;">Grounded RAG Response</div>
+                            <div class="p-3 rounded-3 mb-2" style="background: var(--dm-emerald); color: #fff; font-size: 0.86rem;">
+                                What is the main difference between preemptive and non-preemptive CPU scheduling?
+                            </div>
+                            <div class="p-3 rounded-3 border" style="background: var(--dm-cream); border-color: var(--dm-border) !important; font-size: 0.85rem; line-height: 1.6;">
+                                Preemptive scheduling allows the OS to interrupt a running process when a higher-priority task arrives <span class="citation-badge">[1]</span>, whereas non-preemptive scheduling lets the process run until it completes or blocks for I/O <span class="citation-badge">[2]</span>.
+                                <div class="mt-2 pt-2 border-top dm-mono" style="font-size: 0.7rem; color: var(--dm-text-secondary);">
+                                    [1] Operating_Systems_8th_Ed.pdf · Page 192 &nbsp;|&nbsp; [2] Page 194
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Syllabus Pane -->
+                        <div class="lp-preview-pane" id="pane-syllabus">
+                            <div class="dm-mono mb-2" style="font-size: 0.65rem; color: var(--dm-emerald); text-transform: uppercase;">Semantic Syllabus Mapper</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="p-2 px-3 rounded-3 border d-flex justify-content-between align-items-center" style="border-color: var(--dm-border) !important;"><span class="small fw-semibold">Unit I · Process Architecture</span><span class="dm-badge dm-badge-success">Mapped · p.12–48</span></div>
+                                <div class="p-2 px-3 rounded-3 border d-flex justify-content-between align-items-center" style="border-color: var(--dm-border) !important;"><span class="small fw-semibold">Unit II · CPU Scheduling</span><span class="dm-badge dm-badge-success">Mapped · p.186–224</span></div>
+                                <div class="p-2 px-3 rounded-3 border d-flex justify-content-between align-items-center" style="border-color: var(--dm-border) !important;"><span class="small fw-semibold">Unit III · Virtual Memory</span><span class="dm-badge dm-badge-champagne">In Review · p.310</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Flashcards Pane -->
+                        <div class="lp-preview-pane" id="pane-cards">
+                            <div class="dm-mono mb-2" style="font-size: 0.65rem; color: var(--dm-emerald); text-transform: uppercase;">Active Recall Deck</div>
+                            <div class="p-4 rounded-3 text-center" style="background: var(--dm-champagne-soft); border: 1px solid var(--dm-champagne-border);">
+                                <div class="dm-mono mb-2" style="font-size: 0.68rem; color: var(--dm-emerald);">CONCEPT CARD 03 / 12</div>
+                                <h4 class="dm-serif mb-2" style="font-size: 1.4rem;">Thrashing in Virtual Memory</h4>
+                                <p class="small mb-0" style="color: var(--dm-text-secondary);">When a system spends more time swapping pages between RAM and disk than executing instructions.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Academic Tiers Supported Box -->
-        <section class="kinto-academic-tiers-box reveal-element" id="academic-tiers">
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                <div>
-                    <h3 class="kinto-section-title-editorial mb-0" style="font-size: 2.6rem;">Universal Academic Tiers Supported</h3>
-                    <p class="kinto-section-subtext mb-0 mt-2">DocMind AI supports students and faculty across all educational grade tiers and engineering departments:</p>
-                </div>
-                <span class="badge bg-light text-dark rounded-pill px-3 py-2 font-monospace" style="border: 1px solid #e2dacd; font-size: 0.76rem;"><i class="fa-solid fa-arrows-left-right text-primary me-2 animate-pulse"></i>Swipe or Use Buttons to Explore</span>
-            </div>
-
-            <!-- Carousel Wrapper containing left/right absolute arrow overlays -->
-            <div class="position-relative mt-4">
-                <button class="marquee-nav-btn prev-btn" onclick="document.getElementById('academic-marquee-container').scrollBy({ left: -320, behavior: 'smooth' })"><i class="fa-solid fa-chevron-left"></i></button>
-                
-                <div class="kinto-marquee-container" id="academic-marquee-container">
-                    <div class="kinto-marquee-track">
-                        <!-- Sequence 1 -->
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-bookmark"></i></div>
-                            <h4 class="marquee-card-title">Primary School</h4>
-                            <p class="marquee-card-desc">Visual explanation aids, step-by-step doubt clearing for Std 1 to 5.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-book-open"></i></div>
-                            <h4 class="marquee-card-title">Middle School</h4>
-                            <p class="marquee-card-desc">Basic science modules mapping and school workbook solvers for Std 6 to 8.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-microscope"></i></div>
-                            <h4 class="marquee-card-title">High School</h4>
-                            <p class="marquee-card-desc">Formulas reference list generation, diagrams mapping for Std 9 to 10.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fa-solid fa-flask"></i></div>
-                            <h4 class="marquee-card-title">Higher Secondary</h4>
-                            <p class="marquee-card-desc">Stream-based textbook index RAG queries for Std 11 &amp; 12.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-laptop-code"></i></div>
-                            <h4 class="marquee-card-title">CSE &amp; IT Engineering</h4>
-                            <p class="marquee-card-desc">Automated programming debugger tool, syllabus maps, lab manuals.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-brain"></i></div>
-                            <h4 class="marquee-card-title">AI &amp; Data Science</h4>
-                            <p class="marquee-card-desc">Statistical formulas tracker, machine learning theories extraction.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="fa-solid fa-microchip"></i></div>
-                            <h4 class="marquee-card-title">ECE &amp; EEE Dept</h4>
-                            <p class="marquee-card-desc">Circuit diagrams, signal derivations links mapping.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-gears"></i></div>
-                            <h4 class="marquee-card-title">Mechanical Engg</h4>
-                            <p class="marquee-card-desc">Thermodynamics and fluid dynamics equations solvers.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="fa-solid fa-building"></i></div>
-                            <h4 class="marquee-card-title">Civil Engineering</h4>
-                            <p class="marquee-card-desc">Structural catalogs indexing, material calculations guides.</p>
-                        </div>
-                        <div class="kinto-marquee-card">
-                            <div class="marquee-card-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;"><i class="fa-solid fa-award"></i></div>
-                            <h4 class="marquee-card-title">Competitive Exams</h4>
-                            <p class="marquee-card-desc">UPSC civil archives, Samacheer Kalvi state books parser.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="marquee-nav-btn next-btn" onclick="document.getElementById('academic-marquee-container').scrollBy({ left: 320, behavior: 'smooth' })"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-
-        <!-- FAQ Accordion List -->
-        <section class="kinto-faq-split-grid reveal-element" id="faq">
-            <div class="faq-left-info">
-                <span class="kinto-badge-sub">Frequently Asked Questions</span>
-                <h2>Your questions answered.</h2>
-                <p>Everything you need to know about DocMind AI's educational features and platform capabilities.</p>
-            </div>
-
-            <div class="faq-accordion-kinto">
-                
-                <div class="faq-kinto-item active reveal-element">
-                    <div class="faq-kinto-header" onclick="this.parentElement.classList.toggle('active')">
-                        <div><span class="faq-num">01</span> How does DocMind AI map syllabi to textbook pages?</div>
-                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                    </div>
-                    <div class="faq-kinto-body">
-                        DocMind AI's regex syllabus parser identifies Unit I-V boundaries and topic lists. Using cosine vector similarity search over embedded PDF page chunks, it maps every topic directly to its exact page number in the course textbook.
-                    </div>
-                </div>
-
-                <div class="faq-kinto-item reveal-element">
-                    <div class="faq-kinto-header" onclick="this.parentElement.classList.toggle('active')">
-                        <div><span class="faq-num">02</span> What subjects are covered in the Std 1-12 School Portal?</div>
-                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                    </div>
-                    <div class="faq-kinto-body">
-                        The School Portal covers Mathematics, Environmental Science, General Science, Social Science, Physics, Chemistry, Biology, and Computer Science from Standard 1 to Standard 12 with step-by-step problem solvers.
-                    </div>
-                </div>
-
-                <div class="faq-kinto-item reveal-element">
-                    <div class="faq-kinto-header" onclick="this.parentElement.classList.toggle('active')">
-                        <div><span class="faq-num">03</span> How does the Groq Llama 3.1 70B AI integration work?</div>
-                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                    </div>
-                    <div class="faq-kinto-body">
-                        DocMind AI connects to Groq's high-speed inference engine (`llama-3.1-70b-versatile`). Groq evaluates retrieved RAG vector context chunks to synthesize page-exact answers, 3D flashcards, and Bloom's classified quizzes.
-                    </div>
-                </div>
-
-                <div class="faq-kinto-item reveal-element">
-                    <div class="faq-kinto-header" onclick="this.parentElement.classList.toggle('active')">
-                        <div><span class="faq-num">04</span> Can I deploy DocMind AI to Vercel without data loss?</div>
-                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
-                    </div>
-                    <div class="faq-kinto-body">
-                        <strong>Yes!</strong> DocMind AI integrates Turso (LibSQL Cloud SQLite edge database). Production deployments connect to Turso via `TURSO_DATABASE_URL` so all signups, flashcards, and quiz scores persist safely.
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="docmind-premium-footer reveal-element" style="padding: 5rem 3rem 3rem 3rem; background: #f8f6f0; border-top: 1px solid #e2dacd; margin-top: 5rem;">
-            <div class="container p-0">
-                <div class="row g-5 align-items-center">
-                    <!-- Left Column: Branding and System Concept -->
-                    <div class="col-lg-6 text-start">
+                    <div class="lp-preview-right">
                         <div class="d-flex align-items-center gap-2 mb-3">
-                            <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI Logo" height="38" class="rounded-2 me-1">
-                            <span class="fs-4 fw-bold text-dark font-sans" style="letter-spacing: -0.01em;">DocMind <span style="color: #2563eb;">AI</span></span>
+                            <span class="dm-ai-avatar" style="width: 28px; height: 28px; font-size: 0.78rem;"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <div class="fw-semibold small">DocMind Assistant</div>
                         </div>
-                        <p class="text-secondary small mb-4" style="max-width: 480px; font-size: 0.9rem; line-height: 1.6; font-weight: 600;">
-                            A premium, state-of-the-art educational ERP &amp; AI RAG Tutor ecosystem. Engineered for curriculum syllabus mapping, 3D active recall flashcards, and automated question paper draft compilation.
-                        </p>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-dark text-white rounded-pill px-3 py-1 font-monospace" style="font-size: 0.7rem; font-weight: 700;">ENGINEERED BY</span>
-                            <span class="fw-bold text-dark small">BALAJI P &amp; DHAVAN R G</span>
+                        <div class="p-2 px-3 rounded-3 bg-white border small mb-2" style="border-color: var(--dm-border) !important; font-size: 0.78rem;">
+                            Ready to summarize <strong>Unit II</strong> or generate a 5-question Bloom's Taxonomy quiz.
                         </div>
-                        <!-- Social & Contact Icons -->
-                        <div class="d-flex align-items-center gap-3 mt-3">
-                            <a href="https://github.com/balajikrishnan031" target="_blank" class="text-secondary" style="font-size: 1.15rem; transition: color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#57534e'"><i class="fa-brands fa-github"></i></a>
-                            <a href="https://linkedin.com" target="_blank" class="text-secondary" style="font-size: 1.15rem; transition: color 0.2s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#57534e'"><i class="fa-brands fa-linkedin"></i></a>
-                            <a href="mailto:contact@docmind.ai" class="text-secondary" style="font-size: 1.15rem; transition: color 0.2s;" onmouseover="this.style.color='#0284c7'" onmouseout="this.style.color='#57534e'"><i class="fa-solid fa-envelope"></i></a>
+                        <div class="dm-mono mt-3 mb-1" style="font-size: 0.62rem; color: var(--dm-text-muted); text-transform: uppercase;">Indexed Source</div>
+                        <div class="p-2 rounded-2 bg-white border dm-mono" style="border-color: var(--dm-border) !important; font-size: 0.7rem; color: var(--dm-emerald-deep);">
+                            <i class="fa-solid fa-file-pdf me-1"></i>Operating_Systems.pdf
                         </div>
                     </div>
-
-                    <!-- Right Column: Developer Profiles Cards -->
-                    <div class="col-lg-6">
-                        <div class="d-flex flex-wrap justify-content-lg-end gap-3">
-                            <!-- Balaji P Card -->
-                            <div class="p-3 bg-white border rounded-4 shadow-sm text-start dev-profile-card" style="width: 230px; border-color: #e2dacd !important;">
-                                <div class="text-secondary small fw-bold font-monospace text-uppercase tracking-wider mb-1" style="font-size: 0.68rem; color: #a855f7 !important;">Balaji P</div>
-                                <div class="fw-bold text-dark small" style="font-size: 0.85rem;">Full-Stack Architect</div>
-                                <p class="text-muted mb-0 mt-1" style="font-size: 0.74rem; line-height: 1.4; font-weight: 600;">System infrastructure design, database models &amp; multi-unit mapping APIs.</p>
-                            </div>
-                            
-                            <!-- Dhavan R G Card -->
-                            <div class="p-3 bg-white border rounded-4 shadow-sm text-start dev-profile-card" style="width: 230px; border-color: #e2dacd !important;">
-                                <div class="text-secondary small fw-bold font-monospace text-uppercase tracking-wider mb-1" style="font-size: 0.68rem; color: #0284c7 !important;">Dhavan R G</div>
-                                <div class="fw-bold text-dark small" style="font-size: 0.85rem;">AI &amp; RAG Engineer</div>
-                                <p class="text-muted mb-0 mt-1" style="font-size: 0.74rem; line-height: 1.4; font-weight: 600;">Groq Llama 3.1 LLM integrations, text vector embeddings &amp; semantic indexes.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <hr style="border-top: 1px solid #e2dacd; margin: 3rem 0 2rem 0;">
-
-                <div class="d-flex flex-column flex-md-row align-items-center justify-content-between text-secondary small" style="font-weight: 600;">
-                    <span>© 2026 DocMind AI. All rights reserved.</span>
-                    <span>Edge cloud powered by Flask, Turso DB, &amp; Groq Llama 3.1 70B.</span>
                 </div>
             </div>
-        </footer>
+        </div>
+    </section>
 
-    </div>
+    <!-- Folder & Document Visual Showcase -->
+    <section class="lp-section lp-section-alt" id="folders">
+        <div class="lp-container">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+                <div>
+                    <div class="dm-eyebrow">Folder-Based Organization</div>
+                    <h2 class="lp-section-title mb-2">Every subject, beautifully filed.</h2>
+                    <p class="lp-section-sub mb-0">Organize textbooks, exams, research papers, and AI notes inside tactile 3D folders designed for calm focus.</p>
+                </div>
+                <a href="{{ url_for('login') }}" class="dm-btn dm-btn-secondary">Open My Library <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
 
+            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-5">
+                {% set showcase_folders = [
+                    ('school', 'School Education', 'Std 1–12'),
+                    ('engineering', 'Engineering', 'Sem 1–8'),
+                    ('exams', 'Govt Exams', 'UPSC · TNPSC'),
+                    ('research', 'Research Papers', 'IEEE · Thesis'),
+                    ('personal', 'Personal Docs', 'Private Vault'),
+                    ('materials', 'Study Materials', 'Core Library'),
+                    ('ai_notes', 'AI Generated Notes', 'Summaries'),
+                    ('recent', 'Recently Opened', 'Quick Resume'),
+                    ('favorites', 'Favorites', 'Pinned Files'),
+                    ('archived', 'Archived Docs', 'Past Terms')
+                ] %}
+                {% for kind, label, meta in showcase_folders %}
+                    <div class="col dm-reveal">
+                        <a href="{{ url_for('login') }}" class="dm-folder-card dm-tilt h-100">
+                            {{ folder_icon(kind, 56) }}
+                            <div>
+                                <div class="dm-folder-name">{{ label }}</div>
+                                <div class="dm-folder-meta">{{ meta }}</div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Modules -->
+    <section class="lp-section" id="modules">
+        <div class="lp-container">
+            <div class="mb-5">
+                <div class="dm-eyebrow">Core Capabilities</div>
+                <h2 class="lp-section-title">Everything required for deep academic mastery.</h2>
+                <p class="lp-section-sub">A cohesive workspace turning dense textbooks, syllabi, and research papers into structured study tools.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon mb-3"><i class="fa-solid fa-quote-right"></i></span>
+                        <h4 class="dm-card-title mb-2">Citation-Grounded RAG Chat</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Semantic vector retrieval with exact page citations ensures answers stay grounded in your uploaded textbooks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon warm mb-3"><i class="fa-solid fa-book-open"></i></span>
+                        <h4 class="dm-card-title mb-2">Semantic Syllabus Mapping</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Automatically parses Units I–V and links each topic to the exact reference pages inside your library.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon mb-3"><i class="fa-solid fa-layer-group"></i></span>
+                        <h4 class="dm-card-title mb-2">3D Recall Flashcards</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Synthesize key definitions and formulas into interactive flip decks backed by Ebbinghaus retention scheduling.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon warm mb-3"><i class="fa-solid fa-circle-question"></i></span>
+                        <h4 class="dm-card-title mb-2">Bloom's Taxonomy Quizzes</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Generate MCQs with detailed explanations and track accuracy trends across every exam attempt.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon mb-3"><i class="fa-solid fa-diagram-project"></i></span>
+                        <h4 class="dm-card-title mb-2">Interactive Mindmaps</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Visualize relationships between core keywords, definitions, and concepts in a zoomable Vis.js network graph.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 dm-reveal">
+                    <div class="dm-card dm-card-hover h-100">
+                        <span class="dm-stat-icon warm mb-3"><i class="fa-solid fa-clipboard-check"></i></span>
+                        <h4 class="dm-card-title mb-2">Analytics &amp; NAAC Auditing</h4>
+                        <p class="small mb-0" style="color: var(--dm-text-secondary); line-height: 1.6;">Monitor readiness scores, topic weaknesses, study schedules, and institutional compliance from one desk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Feature Split -->
+    <section class="lp-section">
+        <div class="lp-container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 dm-reveal">
+                    <img src="{{ url_for('static', filename='assets/study_workspace.png') }}" alt="Modern academic study workspace" class="img-fluid rounded-4" style="border: 1px solid var(--dm-border); box-shadow: var(--dm-shadow-md); object-fit: cover; max-height: 410px; width: 100%;">
+                </div>
+                <div class="col-lg-6 dm-reveal">
+                    <div class="dm-eyebrow">Built for Focus</div>
+                    <h2 class="lp-section-title">Calm reading environment, rigorous AI retrieval.</h2>
+                    <p class="mb-4" style="color: var(--dm-text-secondary); line-height: 1.65;">
+                        Designed with generous whitespace, scholarly typography, and verifiable citations so students and faculty stay focused on comprehension instead of searching through folders.
+                    </p>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex gap-3">
+                            <span class="dm-stat-icon" style="width: 36px; height: 36px;"><i class="fa-solid fa-bullseye"></i></span>
+                            <div>
+                                <div class="fw-semibold">Page-Exact Citations</div>
+                                <div class="small" style="color: var(--dm-text-secondary);">Every extracted answer links directly to the source chunk and page number.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="dm-stat-icon warm" style="width: 36px; height: 36px;"><i class="fa-solid fa-bolt"></i></span>
+                            <div>
+                                <div class="fw-semibold">Fast Vector Search &amp; Multi-LLM Support</div>
+                                <div class="small" style="color: var(--dm-text-secondary);">Runs with NumPy cosine search plus Groq Llama 3.1, Gemini, OpenAI, or local CPU fallback.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="dm-stat-icon" style="width: 36px; height: 36px;"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div>
+                                <div class="fw-semibold">Dedicated Workspace Isolation</div>
+                                <div class="small" style="color: var(--dm-text-secondary);">School, Engineering, Competitive Exams, and Faculty views stay neatly separated.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live RAG Sandbox -->
+    <section class="lp-section lp-section-alt" id="sandbox">
+        <div class="lp-container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 dm-reveal">
+                    <div class="dm-eyebrow">Interactive Demo</div>
+                    <h2 class="lp-section-title">Preview the RAG Engine.</h2>
+                    <p class="mb-4" style="color: var(--dm-text-secondary); line-height: 1.6;">
+                        Try a sample prompt or type your own academic question to inspect how DocMind retrieves context chunks and returns page-cited answers.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="lp-sandbox-chip" onclick="runSandboxDemo(0)">CPU scheduling states</button>
+                        <button type="button" class="lp-sandbox-chip" onclick="runSandboxDemo(1)">Photosynthesis process</button>
+                        <button type="button" class="lp-sandbox-chip" onclick="runSandboxDemo(2)">TNPSC polity syllabus</button>
+                    </div>
+                    <div class="dm-ai-input-wrap" style="max-width: 460px;">
+                        <input type="text" id="sandbox-query" placeholder="Ask an academic question..." onkeypress="if(event.key==='Enter') triggerCustomSandboxQuery()">
+                        <button type="button" class="dm-ai-send" onclick="triggerCustomSandboxQuery()"><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 dm-reveal">
+                    <div class="dm-terminal" style="min-height: 260px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center pb-2 mb-3" style="border-bottom: 1px solid #1C3A2F;">
+                                <span style="color: #8FB2A2; font-size: 0.72rem;">DOCMIND_RAG_CONSOLE · v2.5</span>
+                                <span id="sandbox-status-badge" class="dm-badge" style="background: rgba(248,231,201,0.12); color: var(--dm-champagne); border-color: rgba(248,231,201,0.25);">IDLE</span>
+                            </div>
+                            <div id="sandbox-source-info" class="mb-2" style="display: none; font-size: 0.74rem; color: #A6C8B8;">
+                                Source: <span id="sandbox-source-file" style="color: var(--dm-champagne);"></span>
+                            </div>
+                            <div id="sandbox-context-info" class="p-2 rounded-2 mb-3" style="display: none; background: rgba(255,255,255,0.04); border: 1px solid #1F4034; font-size: 0.74rem; color: #B4CDC1;">
+                                "<span id="sandbox-context-text"></span>"
+                            </div>
+                            <div style="color: #F4F9F6; min-height: 82px;">
+                                <span class="prompt">&gt;</span> <span id="sandbox-terminal-output">Select a prompt or enter a question to simulate vector lookup.</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between pt-3 mt-3" style="border-top: 1px solid #1C3A2F; font-size: 0.7rem; color: #80A293;">
+                            <span>Model: Groq Llama 3.1 70B</span>
+                            <span>Latency: <span id="sandbox-inference-time" style="color: var(--dm-champagne);">0.0 ms</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 Tailored Workspaces -->
+    <section class="lp-section" id="workspaces">
+        <div class="lp-container">
+            <div class="text-center mb-5">
+                <div class="dm-eyebrow justify-content-center">Four Tailored Workspaces</div>
+                <h2 class="lp-section-title">One platform for every academic stage.</h2>
+                <p class="lp-section-sub mx-auto">Each domain opens an isolated workspace curated with the right syllabus tools, AI prompts, and portals.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 dm-reveal">
+                    <div class="lp-tier-card">
+                        <span class="dm-stat-icon warm mb-3"><i class="fa-solid fa-school"></i></span>
+                        <h4 class="dm-serif fw-bold mb-2">School Zone</h4>
+                        <p class="small text-muted-lp mb-3">CBSE &amp; State Board (Std 1–12) with guided homework solvers and parent progress tracking.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mt-auto mb-4 text-muted-lp">
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Std 1–12 Curriculum</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Step-by-step Solver</li>
+                        </ul>
+                        <a href="{{ url_for('login') }}" class="dm-btn dm-btn-secondary w-100">Enter School</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 dm-reveal">
+                    <div class="lp-tier-card featured">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="dm-stat-icon" style="background: rgba(248,231,201,0.16); color: var(--dm-champagne);"><i class="fa-solid fa-laptop-code"></i></span>
+                            <span class="dm-badge dm-badge-champagne">Popular</span>
+                        </div>
+                        <h4 class="dm-serif fw-bold mb-2">Engineering</h4>
+                        <p class="small text-muted-lp mb-3">B.E. &amp; M.E. Sem 1–8 vaults, lab debugging, IEEE thesis analysis, and placement preparation.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mt-auto mb-4 text-muted-lp">
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-champagne);"></i>Semester Subject Vaults</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-champagne);"></i>Lab &amp; Placement AI</li>
+                        </ul>
+                        <a href="{{ url_for('login') }}" class="dm-btn dm-btn-champagne w-100">Enter Engineering</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 dm-reveal">
+                    <div class="lp-tier-card">
+                        <span class="dm-stat-icon mb-3"><i class="fa-solid fa-landmark"></i></span>
+                        <h4 class="dm-serif fw-bold mb-2">Govt Exams</h4>
+                        <p class="small text-muted-lp mb-3">UPSC, TNPSC Samacheer Kalvi, SSC, and Bank PO archives with mock test weakness analysis.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mt-auto mb-4 text-muted-lp">
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Exam Resource Vaults</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Mock Test Analyzer</li>
+                        </ul>
+                        <a href="{{ url_for('login') }}" class="dm-btn dm-btn-secondary w-100">Enter Exams</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 dm-reveal">
+                    <div class="lp-tier-card">
+                        <span class="dm-stat-icon warm mb-3"><i class="fa-solid fa-chalkboard-user"></i></span>
+                        <h4 class="dm-serif fw-bold mb-2">Faculty Desk</h4>
+                        <p class="small text-muted-lp mb-3">Part A/B question paper generation, HOD analytics, circular summaries, and NAAC/NBA audits.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mt-auto mb-4 text-muted-lp">
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Question Paper Maker</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--dm-emerald);"></i>Compliance Auditor</li>
+                        </ul>
+                        <a href="{{ url_for('login') }}" class="dm-btn dm-btn-secondary w-100">Enter Faculty</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="lp-section lp-section-alt" id="faq">
+        <div class="lp-container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="dm-eyebrow">FAQ</div>
+                    <h2 class="lp-section-title">Common questions.</h2>
+                    <p class="lp-section-sub">How DocMind AI indexes your library, cites sources, and handles multi-tier education.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="lp-faq-item active">
+                        <button type="button" class="lp-faq-q" onclick="this.parentElement.classList.toggle('active')">
+                            How does DocMind AI map syllabi to exact textbook pages?
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.82rem; transition: transform 0.2s;"></i>
+                        </button>
+                        <div class="lp-faq-a">DocMind AI parses Unit I–V boundaries from your uploaded syllabus and matches each topic against embedded textbook chunks using NumPy cosine similarity, recording exact page citations.</div>
+                    </div>
+                    <div class="lp-faq-item">
+                        <button type="button" class="lp-faq-q" onclick="this.parentElement.classList.toggle('active')">
+                            Which AI providers are supported?
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.82rem; transition: transform 0.2s;"></i>
+                        </button>
+                        <div class="lp-faq-a">You can configure Groq (Llama 3.1 70B), Google Gemini, OpenAI, Ollama local server, or run in offline local extractive mode directly from Settings.</div>
+                    </div>
+                    <div class="lp-faq-item">
+                        <button type="button" class="lp-faq-q" onclick="this.parentElement.classList.toggle('active')">
+                            What file formats can I upload?
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.82rem; transition: transform 0.2s;"></i>
+                        </button>
+                        <div class="lp-faq-a">PDF, DOCX, and TXT files up to 32 MB are supported for automatic text extraction, chunking, vectorization, summarization, flashcards, quizzes, and mind maps.</div>
+                    </div>
+                    <div class="lp-faq-item">
+                        <button type="button" class="lp-faq-q" onclick="this.parentElement.classList.toggle('active')">
+                            Does it cover school boards and competitive exams?
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.82rem; transition: transform 0.2s;"></i>
+                        </button>
+                        <div class="lp-faq-a">Yes. Dedicated portals cover CBSE/State Board (Std 1–12), B.E./M.E. Engineering, UPSC/TNPSC/SSC/Bank PO preparation, and Faculty/HOD/Dean administration.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="lp-footer">
+        <div class="lp-container">
+            <div class="row g-4 pb-4" style="border-bottom: 1px solid rgba(248, 231, 201, 0.14);">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" style="width: 34px; height: 34px; border-radius: 8px;">
+                        <span class="dm-serif fw-bold" style="font-size: 1.25rem; color: #FFFFFF;">DocMind <span style="color: var(--dm-champagne);">AI</span></span>
+                    </div>
+                    <p class="small mb-3" style="max-width: 380px; color: rgba(248,250,246,0.68);">
+                        Modern Academic Intelligence Platform powered by RAG retrieval, semantic syllabus mapping, and active recall tooling.
+                    </p>
+                    <div class="dm-mono" style="font-size: 0.7rem; color: var(--dm-champagne);">ENGINEERED BY BALAJI P &amp; DHAVAN R G</div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="dm-mono mb-2" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dm-champagne);">Platform</div>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#preview">Preview</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#sandbox">RAG Sandbox</a></li>
+                        <li><a href="#workspaces">Workspaces</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="dm-mono mb-2" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dm-champagne);">Access</div>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('login') }}">Sign In</a></li>
+                        <li><a href="{{ url_for('login') }}">Register</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <div class="dm-mono mb-2" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dm-champagne);">Start Now</div>
+                    <p class="small mb-3" style="color: rgba(248,250,246,0.68);">Organize your academic documents with citation-backed AI.</p>
+                    <a href="{{ url_for('login') }}" class="dm-btn dm-btn-champagne dm-btn-sm">Launch Workspace <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-4 small" style="color: rgba(248,250,246,0.58);">
+                <span>© 2026 DocMind AI. All rights reserved.</span>
+                <span class="dm-mono" style="font-size: 0.72rem;">Flask · SQLite · all-MiniLM-L6-v2 · Groq Llama 3.1</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const statusText = document.getElementById("dynamic-activity-text");
-            if (statusText) {
-                const messages = [
-                    "Initializing semantic vector chunks...",
-                    "Indexing B.E_CSE_Operating_Systems.pdf [Page 42]...",
-                    "Mapping Anna Univ Regulation 2021 Syllabus...",
-                    "Generating 3D Flashcards for Std 10 Board exam...",
-                    "Debugging program memory leak pointers...",
-                    "Scanning Samacheer Kalvi science booklet units...",
-                    "Analyzing mock test UPSC PYQ answer sheets...",
-                    "AI tutor workspace connected successfully."
-                ];
-                let idx = 0;
-                
-                setInterval(() => {
-                    statusText.style.opacity = 0;
-                    setTimeout(() => {
-                        statusText.innerText = messages[idx];
-                        statusText.style.opacity = 1;
-                        idx = (idx + 1) % messages.length;
-                    }, 300);
-                }, 3200);
-            }
-
-            // Navbar scrolled blur state behavior
-            const navWrapper = document.querySelector('.kinto-floating-nav-wrapper');
-            if (navWrapper) {
-                const handleScroll = () => {
-                    if (window.scrollY > 20) {
-                        navWrapper.classList.add('scrolled');
-                    } else {
-                        navWrapper.classList.remove('scrolled');
-                    }
-                };
-                window.addEventListener('scroll', handleScroll);
-                handleScroll(); // Trigger immediately to catch loaded position
-            }
-
-            // IntersectionObserver scroll reveal behavior
-            if ('IntersectionObserver' in window) {
-                const revealObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('revealed');
-                        }
-                    });
-                }, { threshold: 0.05 });
-                document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observe(el));
-            } else {
-                // Fallback for older browsers
-                document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('revealed'));
-            }
+        // Interactive preview tabs
+        document.querySelectorAll('.lp-preview-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lp-preview-tab').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.lp-preview-pane').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                const pane = document.getElementById(btn.getAttribute('data-pane'));
+                if (pane) pane.classList.add('active');
+            });
         });
 
-        // Live AI Sandbox Simulator
-        const sandboxPrompts = [
+        // Live RAG Sandbox Simulator
+        const sandboxSamples = [
             {
-                query: "What are the main states of a CPU process?",
-                file: "Operating_System_Principles_Silberschatz.pdf",
-                context: "A process executes through a series of states: New, Running, Waiting, Ready, and Terminated.",
-                answer: "A CPU process transitions through 5 fundamental states during execution:\n1. New (being created)\n2. Running (instructions executing)\n3. Waiting (waiting for an event or I/O)\n4. Ready (waiting to be assigned to a CPU)\n5. Terminated (finished execution). [Source: Page 84]",
-                time: "142.50ms"
+                source: 'Operating_Systems_8th_Ed.pdf · Page 104',
+                context: 'A process transitions between New, Ready, Running, Waiting, and Terminated states as the CPU scheduler dispatches tasks.',
+                answer: 'The five core CPU process states are New, Ready, Running, Waiting (Blocked), and Terminated [1]. Preemptive schedulers move tasks between Running and Ready when time quantums expire.',
+                latency: '8.4 ms'
             },
             {
-                query: "What is the standard definition of Photosynthesis?",
-                file: "NCERT_Science_Std_10.pdf",
-                context: "Photosynthesis is the process by which green plants synthesize nutrients from carbon dioxide and water using sunlight energy.",
-                answer: "Photosynthesis is the photochemical process by which green plants and certain other organisms use sunlight to synthesize nutrients from carbon dioxide and water. In plants, photosynthesis occurs in chloroplasts containing chlorophyll. [Source: Page 112]",
-                time: "115.80ms"
+                source: 'NCERT_Biology_Std10.pdf · Page 96',
+                context: 'Chloroplasts absorb sunlight to convert carbon dioxide and water into glucose and release oxygen as a byproduct.',
+                answer: 'Photosynthesis occurs in two stages: light-dependent reactions in the thylakoids (producing ATP/NADPH) and the Calvin cycle in the stroma (synthesizing glucose) [1].',
+                latency: '7.1 ms'
             },
             {
-                query: "Highlight the TNPSC Group 2 Indian Polity syllabus.",
-                file: "TNPSC_Group_2_Syllabus.pdf",
-                context: "Constitution of India - Preamble to the Constitution - Salient features of the Constitution - Union, State and Union Territory.",
-                answer: "The TNPSC Group 2 Indian Polity syllabus covers:\n1. Constitution of India: Preamble and Salient Features\n2. Union, State and Union Territory administrations\n3. Citizenship, Fundamental Rights, and Duties\n4. Directive Principles of State Policy. [Source: Page 8]",
-                time: "168.20ms"
+                source: 'Samacheer_Indian_Polity.pdf · Page 42',
+                context: 'Key constitutional topics include Fundamental Rights (Articles 12–35), DPSP, Parliament structure, and Panchayati Raj.',
+                answer: 'For TNPSC Polity, prioritize Fundamental Rights & Duties, Constitutional Amendments (42nd, 44th, 73rd, 74th), Governor powers, and Election Commission structure [1].',
+                latency: '9.2 ms'
             }
         ];
 
-        let typingInterval = null;
+        let typingTimer = null;
+        function renderSandbox(sample) {
+            const badge = document.getElementById('sandbox-status-badge');
+            const srcBox = document.getElementById('sandbox-source-info');
+            const srcFile = document.getElementById('sandbox-source-file');
+            const ctxBox = document.getElementById('sandbox-context-info');
+            const ctxText = document.getElementById('sandbox-context-text');
+            const out = document.getElementById('sandbox-terminal-output');
+            const lat = document.getElementById('sandbox-inference-time');
 
-        function runSandboxDemo(index) {
-            const data = sandboxPrompts[index];
-            if (!data) return;
+            if (typingTimer) clearInterval(typingTimer);
+            badge.textContent = 'RETRIEVING...';
+            srcBox.style.display = 'none';
+            ctxBox.style.display = 'none';
+            out.textContent = 'Searching normalized vector embeddings...';
 
-            // Highlight chip
-            const chips = document.querySelectorAll('.sandbox-suggestion-chip');
-            chips.forEach((c, idx) => {
-                if (idx === index) c.classList.add('active');
-                else c.classList.remove('active');
+            setTimeout(() => {
+                badge.textContent = 'MATCHED';
+                srcBox.style.display = 'block';
+                srcFile.textContent = sample.source;
+                ctxBox.style.display = 'block';
+                ctxText.textContent = sample.context;
+                lat.textContent = sample.latency;
+                out.textContent = '';
+
+                let i = 0;
+                typingTimer = setInterval(() => {
+                    out.textContent += sample.answer[i] || '';
+                    i++;
+                    if (i >= sample.answer.length) clearInterval(typingTimer);
+                }, 14);
+            }, 380);
+        }
+
+        window.runSandboxDemo = (idx) => renderSandbox(sandboxSamples[idx] || sandboxSamples[0]);
+
+        window.triggerCustomSandboxQuery = () => {
+            const q = document.getElementById('sandbox-query').value.trim();
+            if (!q) return;
+            renderSandbox({
+                source: 'DocMind_Vector_Index · Top Match',
+                context: `Semantic chunk matched for query: "${q}" inside indexed academic corpus.`,
+                answer: `Retrieved relevant study context for "${q}". Sign in to query your own uploaded PDFs with full page-level citations and Groq Llama 3.1 synthesis.`,
+                latency: '8.9 ms'
             });
-
-            // Set input value
-            document.getElementById('sandbox-query').value = data.query;
-
-            // Clear previous typing interval
-            if (typingInterval) clearInterval(typingInterval);
-
-            // Set loading state
-            document.getElementById('sandbox-status-badge').innerText = "QUERYING VECTOR DB...";
-            document.getElementById('sandbox-status-badge').style.background = "rgba(245, 158, 11, 0.2)";
-            document.getElementById('sandbox-status-badge').style.color = "#f59e0b";
-            document.getElementById('sandbox-status-badge').style.borderColor = "rgba(245, 158, 11, 0.4)";
-
-            document.getElementById('sandbox-terminal-output').innerText = "Loading vector index chunks...";
-            document.getElementById('sandbox-source-info').style.display = "none";
-            document.getElementById('sandbox-context-info').style.display = "none";
-
-            setTimeout(() => {
-                // Show source & context
-                document.getElementById('sandbox-status-badge').innerText = "GENERATING RESPONSE...";
-                document.getElementById('sandbox-status-badge').style.background = "rgba(16, 185, 129, 0.2)";
-                document.getElementById('sandbox-status-badge').style.color = "#10b981";
-                document.getElementById('sandbox-status-badge').style.borderColor = "rgba(16, 185, 129, 0.4)";
-
-                document.getElementById('sandbox-source-file').innerText = data.file;
-                document.getElementById('sandbox-source-info').style.display = "block";
-
-                document.getElementById('sandbox-context-text').innerText = data.context;
-                document.getElementById('sandbox-context-info').style.display = "block";
-
-                // Typewriter effect on response
-                const outputEl = document.getElementById('sandbox-terminal-output');
-                outputEl.innerHTML = "";
-                let charIdx = 0;
-                const txt = data.answer;
-                
-                typingInterval = setInterval(() => {
-                    if (charIdx < txt.length) {
-                        const char = txt.charAt(charIdx);
-                        if (char === '\n') {
-                            outputEl.innerHTML += "<br>";
-                        } else {
-                            outputEl.innerHTML += char;
-                        }
-                        charIdx++;
-                    } else {
-                        clearInterval(typingInterval);
-                        document.getElementById('sandbox-status-badge').innerText = "SUCCESS";
-                        document.getElementById('sandbox-status-badge').style.background = "rgba(2, 132, 199, 0.2)";
-                        document.getElementById('sandbox-status-badge').style.color = "#38bdf8";
-                        document.getElementById('sandbox-status-badge').style.borderColor = "rgba(2, 132, 199, 0.4)";
-                        document.getElementById('sandbox-inference-time').innerText = data.time;
-                    }
-                }, 15);
-
-            }, 900);
-        }
-
-        function triggerCustomSandboxQuery() {
-            const query = document.getElementById('sandbox-query').value.trim();
-            if (!query) return;
-
-            // Remove active suggestion chips
-            document.querySelectorAll('.sandbox-suggestion-chip').forEach(c => c.classList.remove('active'));
-
-            if (typingInterval) clearInterval(typingInterval);
-
-            // Set loading state
-            document.getElementById('sandbox-status-badge').innerText = "QUERYING VECTOR DB...";
-            document.getElementById('sandbox-status-badge').style.background = "rgba(245, 158, 11, 0.2)";
-            document.getElementById('sandbox-status-badge').style.color = "#f59e0b";
-            document.getElementById('sandbox-status-badge').style.borderColor = "rgba(245, 158, 11, 0.4)";
-
-            document.getElementById('sandbox-terminal-output').innerText = "Parsing query and loading index vectors...";
-            document.getElementById('sandbox-source-info').style.display = "none";
-            document.getElementById('sandbox-context-info').style.display = "none";
-
-            setTimeout(() => {
-                document.getElementById('sandbox-status-badge').innerText = "GENERATING RESPONSE...";
-                document.getElementById('sandbox-status-badge').style.background = "rgba(16, 185, 129, 0.2)";
-                document.getElementById('sandbox-status-badge').style.color = "#10b981";
-                document.getElementById('sandbox-status-badge').style.borderColor = "rgba(16, 185, 129, 0.4)";
-
-                document.getElementById('sandbox-source-file').innerText = "Universal_Workspace_Index.pdf";
-                document.getElementById('sandbox-source-info').style.display = "block";
-
-                document.getElementById('sandbox-context-text').innerText = "Extracted context matching search phrase: " + query;
-                document.getElementById('sandbox-context-info').style.display = "block";
-
-                const outputEl = document.getElementById('sandbox-terminal-output');
-                outputEl.innerHTML = "";
-                let charIdx = 0;
-                const txt = "Based on retrieved vector chunks: Here is a semantic summary for your query '" + query + "'. DocMind AI is currently simulating edge RAG vectors. Please sign up to connect your own local SQLite database models, load your complete syllabus textbooks, and enjoy unlimited page-exact answer mappings and spaced-repetition active recall study aids! [Source: Page 1]";
-                
-                typingInterval = setInterval(() => {
-                    if (charIdx < txt.length) {
-                        const char = txt.charAt(charIdx);
-                        if (char === '\n') {
-                            outputEl.innerHTML += "<br>";
-                        } else {
-                            outputEl.innerHTML += char;
-                        }
-                        charIdx++;
-                    } else {
-                        clearInterval(typingInterval);
-                        document.getElementById('sandbox-status-badge').innerText = "SUCCESS";
-                        document.getElementById('sandbox-status-badge').style.background = "rgba(2, 132, 199, 0.2)";
-                        document.getElementById('sandbox-status-badge').style.color = "#38bdf8";
-                        document.getElementById('sandbox-status-badge').style.borderColor = "rgba(2, 132, 199, 0.4)";
-                        document.getElementById('sandbox-inference-time').innerText = "184.20ms";
-                    }
-                }, 12);
-            }, 900);
-        }
+        };
     </script>
 </body>
 </html>

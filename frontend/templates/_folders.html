@@ -1,0 +1,65 @@
+{# Reusable 3D Rounded SVG Folder Icons & Cards — Zero Emojis, Zero External Deps #}
+
+{% macro folder_icon(kind='materials', size=56) %}
+{% set palettes = {
+    'school':    ('#EFE3CD', '#E1CEAD', '#315C4C'),
+    'engineering': ('#E3EBE6', '#CFDCD4', '#234638'),
+    'exams':     ('#EFE6D5', '#DFCEAE', '#5A4A32'),
+    'research':  ('#E8EAE5', '#D6DBD1', '#315C4C'),
+    'personal':  ('#F2EAE0', '#E4D6C4', '#4B554E'),
+    'materials': ('#EBE4D7', '#DDD1BC', '#315C4C'),
+    'ai_notes':  ('#E2EBE6', '#C9DAD0', '#234638'),
+    'recent':    ('#EFEAE1', '#E2D8C7', '#4D5D55'),
+    'favorites': ('#F4E6CC', '#E5CFA7', '#7A5B2A'),
+    'archived':  ('#E9E5DE', '#DAD4CA', '#6B6A64')
+} %}
+{% set back_col, front_col, stroke_col = palettes.get(kind, palettes['materials']) %}
+<span class="dm-folder-art" style="width: {{ size }}px; height: {{ (size * 0.82)|int }}px;" aria-hidden="true">
+    <svg viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+            <linearGradient id="fb-{{ kind }}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="{{ back_col }}"/>
+                <stop offset="100%" stop-color="{{ front_col }}"/>
+            </linearGradient>
+            <linearGradient id="ff-{{ kind }}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFCF7" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="{{ front_col }}" stop-opacity="0.92"/>
+            </linearGradient>
+        </defs>
+        <!-- Back folder tab -->
+        <path d="M4 11C4 7.686 6.686 5 10 5H22.8C24.5 5 26.1 5.72 27.2 6.98L29.6 9.7C30.4 10.52 31.5 11 32.65 11H54C57.314 11 60 13.686 60 17V41C60 44.314 57.314 47 54 47H10C6.686 47 4 44.314 4 41V11Z" fill="url(#fb-{{ kind }})" stroke="#E0D5C5" stroke-width="1"/>
+        <!-- Peek paper sheet (lifts on hover via CSS) -->
+        <rect class="dm-folder-sheet" x="12" y="13" width="40" height="24" rx="4" fill="#FFFFFF" stroke="#E8E0D4" stroke-width="0.9"/>
+        <line x1="17" y1="18" x2="34" y2="18" stroke="#DCC6A1" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Front folder flap (tilts open on hover via CSS) -->
+        <g class="dm-folder-flap">
+            <rect x="4" y="16" width="56" height="31" rx="8" fill="url(#ff-{{ kind }})" stroke="#E0D5C5" stroke-width="1"/>
+            <line x1="12" y1="17.2" x2="52" y2="17.2" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
+            <!-- Crisp Lucide-style inner glyph -->
+            <g transform="translate(23, 23)" stroke="{{ stroke_col }}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                {% if kind == 'school' %}
+                    <path d="M9 2L1 6l8 4 8-4-8-4z"/><path d="M4 7.8V12c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7.8"/>
+                {% elif kind == 'engineering' %}
+                    <polyline points="6 4 1 9 6 14"/><polyline points="12 4 17 9 12 14"/><line x1="10" y1="3" x2="8" y2="15"/>
+                {% elif kind == 'exams' %}
+                    <path d="M2 15h14"/><path d="M4 15V8"/><path d="M9 15V8"/><path d="M14 15V8"/><path d="M1 8l8-5 8 5H1z"/>
+                {% elif kind == 'research' %}
+                    <circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/><line x1="6" y1="8" x2="10" y2="8"/><line x1="8" y1="6" x2="8" y2="10"/>
+                {% elif kind == 'personal' %}
+                    <circle cx="9" cy="6" r="3"/><path d="M3 16c0-3 2.7-5 6-5s6 2 6 5"/>
+                {% elif kind == 'ai_notes' %}
+                    <path d="M9 2l1.4 4.1L14.5 7.5l-4.1 1.4L9 13l-1.4-4.1L3.5 7.5l4.1-1.4L9 2z"/><circle cx="14.5" cy="13.5" r="1.2"/>
+                {% elif kind == 'recent' %}
+                    <circle cx="9" cy="9" r="6.5"/><polyline points="9 5.5 9 9 11.8 10.6"/>
+                {% elif kind == 'favorites' %}
+                    <path d="M9 2.5l2 4.2 4.6.6-3.3 3.2.8 4.6L9 12.9l-4.1 2.2.8-4.6L2.4 7.3 7 6.7 9 2.5z"/>
+                {% elif kind == 'archived' %}
+                    <rect x="2" y="3" width="14" height="3.5" rx="1"/><path d="M3.5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5"/><line x1="7" y1="10" x2="11" y2="10"/>
+                {% else %}
+                    <path d="M3 3.5h5a2 2 0 0 1 2 2V15a1.5 1.5 0 0 0-1.5-1.5H3V3.5z"/><path d="M15 3.5h-3a2 2 0 0 0-2 2V15a1.5 1.5 0 0 1 1.5-1.5H15V3.5z"/>
+                {% endif %}
+            </g>
+        </g>
+    </svg>
+</span>
+{% endmacro %}

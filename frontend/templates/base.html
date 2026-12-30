@@ -3,569 +3,417 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}DocMind AI — Intelligent Document Platform{% endblock %}</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>{% block title %}DocMind AI — Academic Intelligence Platform{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome 6 & Google Fonts -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom Style CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        :root {
-            --kinto-sidebar-width: 270px;
-            --kinto-bg-sand: #f8faf6;
-            --kinto-card-sand: #f1e1c3;
-            --border-kinto-sand: #bfc9c3;
-        }
-
-        body.kinto-app-body {
-            background-color: var(--kinto-bg-sand);
-            font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: #191c1b;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .kinto-app-sidebar {
-            width: var(--kinto-sidebar-width);
-            background: #ffffff;
-            border-right: 1px solid var(--border-kinto-sand);
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 1.5rem 1.25rem;
-            z-index: 100;
-            overflow-y: auto !important;
-        }
-
-        .kinto-app-sidebar::-webkit-scrollbar {
-            width: 5px;
-        }
-        .kinto-app-sidebar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .kinto-app-sidebar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        .kinto-app-sidebar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        .kinto-sidebar-brand {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-kinto-sand);
-            margin-bottom: 1.25rem;
-        }
-
-        .kinto-sidebar-brand a {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: #1c1917;
-            font-weight: 800;
-            font-size: 1.25rem;
-        }
-
-        .kinto-logo-box {
-            width: 34px;
-            height: 34px;
-            background: #18181b;
-            color: #ffffff;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-        }
-
-        .kinto-sidebar-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .kinto-sidebar-title {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #78716c;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.6rem;
-            padding-left: 0.5rem;
-        }
-
-        .kinto-sidebar-nav {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .kinto-sidebar-nav li {
-            margin-bottom: 0.25rem;
-        }
-
-        .kinto-sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.6rem 0.75rem;
-            color: #57534e;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .kinto-sidebar-nav a:hover, .kinto-sidebar-nav a.active {
-            background: #f7f4ee;
-            color: #1c1917;
-        }
-
-        .kinto-sidebar-nav a.active i {
-            color: #064e3b;
-        }
-
-        .kinto-app-main {
-            margin-left: var(--kinto-sidebar-width);
-            margin-right: 360px; /* Dedicated reserved space for right chatbot sidebar */
-            flex-grow: 1;
-            min-height: 100vh;
-            background: var(--kinto-bg-sand);
-            padding: 1.5rem 2.25rem 3rem 2.25rem;
-            transition: all 0.3s ease;
-        }
-
-        /* Dedicated Full-Height Right-Side AI Chatbot Sidebar */
-        .kinto-right-chatbot-sidebar {
-            width: 360px;
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            right: 0;
-            background: #ffffff;
-            border-left: 1px solid var(--border-kinto-sand);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            z-index: 99;
-            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.03);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        .kinto-chatbot-header {
-            padding: 1.25rem;
-            border-bottom: 1px solid var(--border-kinto-sand);
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .kinto-chatbot-body {
-            flex-grow: 1;
-            padding: 1.25rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            background: #fafaf9;
-        }
-
-        .kinto-chatbot-footer {
-            padding: 1rem 1.25rem;
-            border-top: 1px solid var(--border-kinto-sand);
-            background: #ffffff;
-        }
-
-        .kinto-chatbot-body::-webkit-scrollbar {
-            width: 5px;
-        }
-        .kinto-chatbot-body::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-
-        .kinto-app-header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border-kinto-sand);
-            margin-bottom: 2rem;
-        }
-    </style>
     {% block extra_css %}{% endblock %}
 </head>
-<body class="kinto-app-body" data-theme="{{ user_settings.theme if user_settings else 'light' }}">
+<body data-theme="{{ user_settings.theme if user_settings else 'light' }}">
+<div class="dm-scroll-progress" id="dmScrollProgress"></div>
+<div class="dm-backdrop" id="dmBackdrop" onclick="dmCloseDrawers()"></div>
 
-    <!-- Kinto App Sidebar (Left Navigation) -->
-    <aside class="kinto-app-sidebar">
-        <div>
-            <!-- Brand -->
-            <div class="kinto-sidebar-brand">
-                <a href="/">
-                    <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI Logo" height="38" class="rounded-2 me-1">
-                    <span class="fw-bold text-dark" style="font-size: 1.2rem; letter-spacing: -0.02em;">DocMind <span style="color: #064e3b;">AI</span></span>
-                </a>
-                <span class="badge bg-dark text-white rounded-pill px-2 py-1 font-monospace small">v2.5</span>
-            </div>
+<div class="dm-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="dm-sidebar" id="dmSidebar" aria-label="Primary Navigation">
+        <div class="dm-sidebar-brand">
+            <a href="/" class="dm-brand-link">
+                <img src="{{ url_for('static', filename='assets/docmind_ai_logo.png') }}" alt="DocMind AI" class="dm-brand-logo">
+                <span class="dm-brand-name">DocMind <span>AI</span></span>
+            </a>
+            <span class="dm-badge dm-badge-emerald">v2.5</span>
+        </div>
 
-            <!-- Search -->
-            <div class="p-2 mb-2 bg-light border rounded-3 d-flex align-items-center justify-content-between text-secondary small" style="cursor: pointer;" onclick="window.location.href='/chat'">
-                <span><i class="fa-solid fa-magnifying-glass me-2"></i>Search textbooks...</span>
-                <kbd class="bg-white border text-dark px-1 rounded small">⌘K</kbd>
-            </div>
+        <div class="dm-sidebar-scroll">
+            <button type="button" class="dm-sidebar-search" onclick="window.dmToggleAiPanel && (document.getElementById('dmRightChatInput')?.focus())">
+                <span><i class="fa-solid fa-magnifying-glass me-2"></i>Ask DocMind...</span>
+                <span class="dm-kbd">⌘K</span>
+            </button>
 
-            <!-- Navigation Core -->
-            <div class="kinto-sidebar-group">
-                <div class="kinto-sidebar-title">CORE PLATFORM</div>
-                <ul class="kinto-sidebar-nav">
-                    <li>
-                        <a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">
-                            <i class="fa-solid fa-chart-pie"></i>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('upload_page') }}" class="{% if active_page == 'upload' %}active{% endif %}">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>Upload Document</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('library_page') }}" class="{% if active_page == 'library' %}active{% endif %}">
-                            <i class="fa-solid fa-folder-open"></i>
-                            <span>My Documents</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('chat_page') }}" class="{% if active_page == 'chat' %}active{% endif %}">
-                            <i class="fa-solid fa-comments"></i>
-                            <span>Ask Questions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('syllabus_page') }}" class="{% if active_page == 'syllabus' %}active{% endif %}">
-                            <i class="fa-solid fa-book-open"></i>
-                            <span>Syllabus Mapping</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('flashcards_page') }}" class="{% if active_page == 'flashcards' %}active{% endif %}">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <span>3D Flashcards</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('quiz_page') }}" class="{% if active_page == 'quiz' %}active{% endif %}">
-                            <i class="fa-solid fa-circle-question"></i>
-                            <span>Practice Quiz</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('mindmap_page') }}" class="{% if active_page == 'mindmap' %}active{% endif %}">
-                            <i class="fa-solid fa-diagram-project"></i>
-                            <span>Visual Mind Map</span>
-                        </a>
-                    </li>
+            <!-- Core Workspace -->
+            <div class="dm-nav-section">
+                <div class="dm-nav-label">Workspace</div>
+                <ul class="dm-nav-list">
+                    <li><a href="{{ url_for('dashboard') }}" class="dm-nav-link {% if active_page == 'dashboard' %}active{% endif %}"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                    <li><a href="{{ url_for('library_page') }}" class="dm-nav-link {% if active_page == 'library' %}active{% endif %}"><i class="fa-solid fa-folder-open"></i><span>My Library</span></a></li>
+                    <li><a href="{{ url_for('upload_page') }}" class="dm-nav-link {% if active_page == 'upload' %}active{% endif %}"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload Documents</span></a></li>
+                    <li><a href="{{ url_for('chat_page') }}" class="dm-nav-link {% if active_page == 'chat' %}active{% endif %}"><i class="fa-solid fa-comments"></i><span>AI Chat</span></a></li>
                 </ul>
             </div>
 
-            <!-- UNIVERSAL PORTALS SYSTEM -->
-            <div class="kinto-sidebar-group">
-                <div class="kinto-sidebar-title">UNIVERSAL PORTALS</div>
-                <div class="accordion accordion-flush" id="portalNavAccordion">
-                    
-                    <!-- 1. Global AI Core -->
-                    <div class="accordion-item bg-transparent border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navGlobalCore">
-                                <i class="fa-solid fa-brain text-primary me-2"></i>1. GLOBAL AI CORE
-                            </button>
-                        </h2>
-                        <div id="navGlobalCore" class="accordion-collapse collapse" data-bs-parent="#portalNavAccordion">
-                            <ul class="kinto-sidebar-nav ps-3">
-                                <li><a href="/portal/rag_system" class="small"><i class="fa-solid fa-database"></i>RAG Multi-Doc Vector</a></li>
-                                <li><a href="/portal/syllabus_pipeline" class="small"><i class="fa-solid fa-diagram-next"></i>Syllabus Pipeline</a></li>
-                                <li><a href="/portal/report_export" class="small"><i class="fa-solid fa-file-export"></i>Report Generator</a></li>
-                            </ul>
-                        </div>
-                    </div>
+            <!-- Knowledge Tools -->
+            <div class="dm-nav-section">
+                <div class="dm-nav-label">Study Tools</div>
+                <ul class="dm-nav-list">
+                    <li><a href="{{ url_for('summary_page') }}" class="dm-nav-link {% if active_page == 'summary' %}active{% endif %}"><i class="fa-solid fa-align-left"></i><span>Summaries</span></a></li>
+                    <li><a href="{{ url_for('keywords_page') }}" class="dm-nav-link {% if active_page == 'keywords' %}active{% endif %}"><i class="fa-solid fa-tags"></i><span>Keywords</span></a></li>
+                    <li><a href="{{ url_for('highlights_page') }}" class="dm-nav-link {% if active_page == 'highlights' %}active{% endif %}"><i class="fa-solid fa-highlighter"></i><span>Highlights</span></a></li>
+                    <li><a href="{{ url_for('syllabus_page') }}" class="dm-nav-link {% if active_page == 'syllabus' %}active{% endif %}"><i class="fa-solid fa-book-open"></i><span>Syllabus</span></a></li>
+                    <li><a href="{{ url_for('flashcards_page') }}" class="dm-nav-link {% if active_page == 'flashcards' %}active{% endif %}"><i class="fa-solid fa-layer-group"></i><span>Flashcards</span></a></li>
+                    <li><a href="{{ url_for('quiz_page') }}" class="dm-nav-link {% if active_page == 'quiz' %}active{% endif %}"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a></li>
+                    <li><a href="{{ url_for('mindmap_page') }}" class="dm-nav-link {% if active_page == 'mindmap' %}active{% endif %}"><i class="fa-solid fa-diagram-project"></i><span>Mindmap</span></a></li>
+                </ul>
+            </div>
 
-                    <!-- 2. School Zone -->
-                    <div class="accordion-item bg-transparent border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navSchoolZone">
-                                <i class="fa-solid fa-school text-warning me-2"></i>2. SCHOOL ZONE
-                            </button>
-                        </h2>
-                        <div id="navSchoolZone" class="accordion-collapse collapse {% if session.get('workspace_category') == 'school' %}show{% endif %}" data-bs-parent="#portalNavAccordion">
-                            <ul class="kinto-sidebar-nav ps-3">
-                                <li><a href="/portal/school_onboarding" class="small"><i class="fa-solid fa-sliders"></i>Curriculum Setup</a></li>
-                                <li><a href="/portal/primary_school" class="small"><i class="fa-solid fa-child"></i>Primary &amp; Middle</a></li>
-                                <li><a href="/portal/secondary_school" class="small"><i class="fa-solid fa-book-bookmark"></i>Class 9 &amp; 10 Board</a></li>
-                                <li><a href="/portal/higher_secondary" class="small"><i class="fa-solid fa-graduation-cap"></i>Class 11 &amp; 12 Prep</a></li>
-                                <li><a href="/portal/homework_ai" class="small"><i class="fa-solid fa-lightbulb"></i>Homework AI Solver</a></li>
-                                <li><a href="/portal/parent_dashboard" class="small"><i class="fa-solid fa-eye"></i>Parent Monitor</a></li>
-                            </ul>
-                        </div>
-                    </div>
+            <!-- Insights & Planning -->
+            <div class="dm-nav-section">
+                <div class="dm-nav-label">Insights</div>
+                <ul class="dm-nav-list">
+                    <li><a href="{{ url_for('analytics_page') }}" class="dm-nav-link {% if request.endpoint == 'analytics_page' %}active{% endif %}"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
+                    <li><a href="{{ url_for('syllabus_auditor_page') }}" class="dm-nav-link {% if request.endpoint == 'syllabus_auditor_page' %}active{% endif %}"><i class="fa-solid fa-clipboard-check"></i><span>Syllabus Auditor</span></a></li>
+                    <li><a href="{{ url_for('study_planner_page') }}" class="dm-nav-link {% if request.endpoint == 'study_planner_page' %}active{% endif %}"><i class="fa-solid fa-calendar-days"></i><span>Study Planner</span></a></li>
+                    <li><a href="{{ url_for('school_portal_page') }}" class="dm-nav-link {% if request.endpoint == 'school_portal_page' %}active{% endif %}"><i class="fa-solid fa-graduation-cap"></i><span>School Portal</span></a></li>
+                    <li><a href="{{ url_for('profile_page') }}" class="dm-nav-link {% if active_page == 'profile' %}active{% endif %}"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+                </ul>
+            </div>
 
-                    <!-- 3. B.E & M.E Engineering -->
-                    <div class="accordion-item bg-transparent border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navCollegeZone">
-                                <i class="fa-solid fa-laptop-code text-success me-2"></i>3. B.E &amp; M.E ENGINEERING
-                            </button>
-                        </h2>
-                        <div id="navCollegeZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['college', 'engineering'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
-                            <ul class="kinto-sidebar-nav ps-3">
-                                <li><a href="/portal/engineering_hub" class="small"><i class="fa-solid fa-atom"></i>Engineering Hub</a></li>
-                                <li><a href="/portal/semester_vault" class="small"><i class="fa-solid fa-vault"></i>Semester Vault</a></li>
-                                <li><a href="/portal/lab_manual_ai" class="small"><i class="fa-solid fa-code"></i>Lab &amp; Code AI</a></li>
-                                <li><a href="/portal/thesis_rag" class="small"><i class="fa-solid fa-file-contract"></i>Thesis IEEE RAG</a></li>
-                                <li><a href="/portal/project_ideator" class="small"><i class="fa-solid fa-gears"></i>Project Ideator</a></li>
-                                <li><a href="/portal/ug_placement" class="small"><i class="fa-solid fa-briefcase"></i>Placement Aptitude</a></li>
-                            </ul>
-                        </div>
-                    </div>
+            <!-- Academic Portals (All 39 PAGES_CONFIG Routes) -->
+            {% set ws = session.get('workspace_category', '') %}
+            <div class="dm-nav-section">
+                <div class="dm-nav-label">Academic Portals</div>
 
-                    <!-- 4. Government Exams -->
-                    <div class="accordion-item bg-transparent border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navExamsZone">
-                                <i class="fa-solid fa-landmark text-info me-2"></i>4. GOVERNMENT EXAMS
-                            </button>
-                        </h2>
-                        <div id="navExamsZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['exams', 'government'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
-                            <ul class="kinto-sidebar-nav ps-3">
-                                <li><a href="/portal/competitive_dashboard" class="small"><i class="fa-solid fa-chart-line"></i>Exams Dashboard</a></li>
-                                <li><a href="/portal/civil_services" class="small"><i class="fa-solid fa-scale-balanced"></i>UPSC Civil Services</a></li>
-                                <li><a href="/portal/state_exams" class="small"><i class="fa-solid fa-building-columns"></i>TNPSC State Vault</a></li>
-                                <li><a href="/portal/ssc_bank" class="small"><i class="fa-solid fa-building-ngo"></i>SSC &amp; Bank PO</a></li>
-                                <li><a href="/portal/mock_test_ai" class="small"><i class="fa-solid fa-check-double"></i>Mock Test Analyzer</a></li>
-                            </ul>
-                        </div>
-                    </div>
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpGlobal" aria-expanded="false">
+                    <span><i class="fa-solid fa-globe me-2"></i>Global AI Core</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse" id="grpGlobal">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/global_search" class="{% if active_page == 'global_search' %}active{% endif %}">AI Search Engine</a></li>
+                        <li><a href="/portal/document_analyzer" class="{% if active_page == 'document_analyzer' %}active{% endif %}">File Analyzer</a></li>
+                        <li><a href="/portal/link_aggregator" class="{% if active_page == 'link_aggregator' %}active{% endif %}">Resource Link Vault</a></li>
+                        <li><a href="/portal/profile" class="{% if active_page == 'profile' %}active{% endif %}">Universal Profile</a></li>
+                    </ul>
+                </div>
 
-                    <!-- 5. Professor Reading Desk -->
-                    <div class="accordion-item bg-transparent border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed bg-transparent py-2 px-2 text-secondary fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#navAdminZone">
-                                <i class="fa-solid fa-chalkboard-user text-purple me-2" style="color: #a855f7;"></i>5. PROFESSOR DESK
-                            </button>
-                        </h2>
-                        <div id="navAdminZone" class="accordion-collapse collapse {% if session.get('workspace_category') in ['admin', 'professor'] %}show{% endif %}" data-bs-parent="#portalNavAccordion">
-                            <ul class="kinto-sidebar-nav ps-3">
-                                <li><a href="/portal/faculty_desk" class="small"><i class="fa-solid fa-pen-ruler"></i>Professor Desk</a></li>
-                                <li><a href="/portal/ai_question_maker" class="small"><i class="fa-solid fa-file-circle-plus"></i>Question Generator</a></li>
-                                <li><a href="/portal/hod_dashboard" class="small"><i class="fa-solid fa-user-shield"></i>HOD Console</a></li>
-                                <li><a href="/portal/dean_auditor" class="small"><i class="fa-solid fa-award"></i>NAAC/NBA Auditor</a></li>
-                                <li><a href="/portal/circular_summarizer" class="small"><i class="fa-solid fa-bullhorn"></i>Circular Bulletins</a></li>
-                            </ul>
-                        </div>
-                    </div>
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpSchool" aria-expanded="{{ 'true' if ws == 'school' else 'false' }}">
+                    <span><i class="fa-solid fa-school me-2"></i>School Zone</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse {% if ws == 'school' %}show{% endif %}" id="grpSchool">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/school_onboarding" class="{% if active_page == 'school_onboarding' %}active{% endif %}">Curriculum Setup</a></li>
+                        <li><a href="/portal/junior_hub" class="{% if active_page == 'junior_hub' %}active{% endif %}">Primary &amp; Middle</a></li>
+                        <li><a href="/portal/secondary_hub" class="{% if active_page == 'secondary_hub' %}active{% endif %}">High School (9–10)</a></li>
+                        <li><a href="/portal/higher_sec_hub" class="{% if active_page == 'higher_sec_hub' %}active{% endif %}">Higher Sec (11–12)</a></li>
+                        <li><a href="/portal/homework_ai" class="{% if active_page == 'homework_ai' %}active{% endif %}">Homework AI Solver</a></li>
+                        <li><a href="/portal/parent_dashboard" class="{% if active_page == 'parent_dashboard' %}active{% endif %}">Parent Dashboard</a></li>
+                    </ul>
+                </div>
 
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpCollege" aria-expanded="{{ 'true' if ws in ['college', 'engineering'] else 'false' }}">
+                    <span><i class="fa-solid fa-laptop-code me-2"></i>Engineering &amp; UG</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse {% if ws in ['college', 'engineering'] %}show{% endif %}" id="grpCollege">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/ug_onboarding" class="{% if active_page == 'ug_onboarding' %}active{% endif %}">UG Regulation Setup</a></li>
+                        <li><a href="/portal/engineering_hub" class="{% if active_page == 'engineering_hub' %}active{% endif %}">Engineering Hub</a></li>
+                        <li><a href="/portal/arts_science_hub" class="{% if active_page == 'arts_science_hub' %}active{% endif %}">Arts &amp; Science Hub</a></li>
+                        <li><a href="/portal/diploma_hub" class="{% if active_page == 'diploma_hub' %}active{% endif %}">Diploma Hub</a></li>
+                        <li><a href="/portal/semester_vault" class="{% if active_page == 'semester_vault' %}active{% endif %}">Semester Vault</a></li>
+                        <li><a href="/portal/lab_manual_ai" class="{% if active_page == 'lab_manual_ai' %}active{% endif %}">Lab &amp; Code Solver</a></li>
+                        <li><a href="/portal/ug_placement" class="{% if active_page == 'ug_placement' %}active{% endif %}">Placement AI</a></li>
+                    </ul>
+                </div>
+
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpResearch" aria-expanded="false">
+                    <span><i class="fa-solid fa-microscope me-2"></i>PG &amp; Research</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse" id="grpResearch">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/pg_onboarding" class="{% if active_page == 'pg_onboarding' %}active{% endif %}">PG Setup</a></li>
+                        <li><a href="/portal/research_rag" class="{% if active_page == 'research_rag' %}active{% endif %}">Thesis RAG Analyzer</a></li>
+                        <li><a href="/portal/journal_links" class="{% if active_page == 'journal_links' %}active{% endif %}">Journal Link Vault</a></li>
+                        <li><a href="/portal/project_ai_ideator" class="{% if active_page == 'project_ai_ideator' %}active{% endif %}">Project Ideator AI</a></li>
+                        <li><a href="/portal/alumni_network" class="{% if active_page == 'alumni_network' %}active{% endif %}">Alumni Network</a></li>
+                    </ul>
+                </div>
+
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpExams" aria-expanded="{{ 'true' if ws in ['exams', 'government'] else 'false' }}">
+                    <span><i class="fa-solid fa-landmark me-2"></i>Competitive Exams</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse {% if ws in ['exams', 'government'] %}show{% endif %}" id="grpExams">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/competitive_dashboard" class="{% if active_page == 'competitive_dashboard' %}active{% endif %}">Aspirant Dashboard</a></li>
+                        <li><a href="/portal/central_exams" class="{% if active_page == 'central_exams' %}active{% endif %}">UPSC &amp; Central Exams</a></li>
+                        <li><a href="/portal/state_exams" class="{% if active_page == 'state_exams' %}active{% endif %}">TNPSC State Vault</a></li>
+                        <li><a href="/portal/bank_private_exams" class="{% if active_page == 'bank_private_exams' %}active{% endif %}">Bank &amp; Corporate</a></li>
+                        <li><a href="/portal/mock_test_ai" class="{% if active_page == 'mock_test_ai' %}active{% endif %}">Mock Test Analyzer</a></li>
+                    </ul>
+                </div>
+
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpSkills" aria-expanded="false">
+                    <span><i class="fa-solid fa-code me-2"></i>Skills &amp; Career</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse" id="grpSkills">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/coding_hub" class="{% if active_page == 'coding_hub' %}active{% endif %}">Coding Hub</a></li>
+                        <li><a href="/portal/language_ai" class="{% if active_page == 'language_ai' %}active{% endif %}">Language AI</a></li>
+                        <li><a href="/portal/interview_ai" class="{% if active_page == 'interview_ai' %}active{% endif %}">Interview Simulator</a></li>
+                        <li><a href="/portal/student_gig_hub" class="{% if active_page == 'student_gig_hub' %}active{% endif %}">Student Gigs</a></li>
+                        <li><a href="/portal/creator_market" class="{% if active_page == 'creator_market' %}active{% endif %}">Creator Market</a></li>
+                    </ul>
+                </div>
+
+                <button class="dm-nav-group-btn" type="button" data-bs-toggle="collapse" data-bs-target="#grpFaculty" aria-expanded="{{ 'true' if ws in ['admin', 'professor'] else 'false' }}">
+                    <span><i class="fa-solid fa-chalkboard-user me-2"></i>Faculty &amp; Admin</span>
+                    <i class="fa-solid fa-chevron-right dm-chevron"></i>
+                </button>
+                <div class="collapse {% if ws in ['admin', 'professor'] %}show{% endif %}" id="grpFaculty">
+                    <ul class="dm-subnav">
+                        <li><a href="/portal/professor_desk" class="{% if active_page == 'professor_desk' %}active{% endif %}">Teaching Staff Portal</a></li>
+                        <li><a href="/portal/ai_question_maker" class="{% if active_page == 'ai_question_maker' %}active{% endif %}">Question Generator</a></li>
+                        <li><a href="/portal/hod_dashboard" class="{% if active_page == 'hod_dashboard' %}active{% endif %}">HOD Analytics</a></li>
+                        <li><a href="/portal/dean_auditor" class="{% if active_page == 'dean_auditor' %}active{% endif %}">Dean Executive Matrix</a></li>
+                        <li><a href="/portal/resource_manager" class="{% if active_page == 'resource_manager' %}active{% endif %}">Resource Manager</a></li>
+                        <li><a href="/portal/ai_notice_board" class="{% if active_page == 'ai_notice_board' %}active{% endif %}">AI Notice Board</a></li>
+                        <li><a href="/portal/system_admin" class="{% if active_page == 'system_admin' %}active{% endif %}">System Health</a></li>
+                    </ul>
                 </div>
             </div>
         </div>
 
-        <!-- Footer Profile -->
-        <div class="border-top pt-3">
-            <a href="{{ url_for('profile_page') }}" class="d-flex align-items-center gap-3 text-decoration-none text-dark">
-                <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px;">
-                    {{ session.get('username', 'U')[0] | upper }}
-                </div>
-                <div class="flex-grow-1 overflow-hidden">
-                    <div class="fw-bold text-truncate small">{{ session.get('username', 'User') }}</div>
-                    <div class="text-secondary small font-monospace" style="font-size: 0.72rem;">{{ session.get('user_id', 'standard') }}</div>
-                </div>
-                <i class="fa-solid fa-gear text-secondary small"></i>
-            </a>
+        <div class="dm-sidebar-footer">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <a href="{{ url_for('profile_page') }}" class="dm-user-pill flex-grow-1 overflow-hidden">
+                    <span class="dm-avatar">{{ session.get('username', 'U')[0] | upper }}</span>
+                    <div class="overflow-hidden">
+                        <div class="fw-semibold text-truncate" style="font-size: 0.84rem;">{{ session.get('username', 'Scholar') }}</div>
+                        <div class="dm-mono text-truncate" style="font-size: 0.68rem; color: var(--dm-text-secondary);">{{ (session.get('workspace_category') or 'Workspace') | capitalize }}</div>
+                    </div>
+                </a>
+                <a href="{{ url_for('logout') }}" class="dm-icon-btn" title="Sign Out"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size: 0.78rem;"></i></a>
+            </div>
         </div>
     </aside>
 
-    <!-- Main Workspace Content Container -->
-    <main class="kinto-app-main">
-        <!-- Top App Bar -->
-        <div class="kinto-app-header-bar">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0 small">
-                        <li class="breadcrumb-item"><a href="/" class="text-secondary text-decoration-none fw-bold">DocMind AI</a></li>
-                        <li class="breadcrumb-item active text-dark fw-bold" aria-current="page">{% block header_title %}Intellectual Workspace{% endblock %}</li>
-                    </ol>
-                </nav>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="dm-main">
+        <header class="dm-topbar">
+            <div class="dm-topbar-left">
+                <button type="button" class="dm-icon-btn dm-drawer-toggle dm-menu-toggle" onclick="dmToggleSidebar()" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="dm-breadcrumb">
+                    <a href="{{ url_for('dashboard') }}" style="color: var(--dm-text-secondary);">DocMind AI</a>
+                    <i class="fa-solid fa-chevron-right" style="font-size: 0.62rem; color: var(--dm-text-muted);"></i>
+                    <strong>{% block header_title %}Workspace{% endblock %}</strong>
+                </div>
             </div>
 
-            <div class="d-flex align-items-center gap-3">
-                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-bold d-flex align-items-center gap-2">
-                    <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: pulse-green 1.8s infinite;"></span>
-                    <span class="text-secondary font-monospace" style="font-size: 0.76rem;">AI Engine Connected</span>
+            <div class="dm-topbar-right">
+                <span class="dm-status-pill">
+                    <span class="dm-status-dot"></span>
+                    <span>AI Engine Ready</span>
                 </span>
-                <a href="{{ url_for('upload_page') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">+ Upload PDF</a>
-                <a href="{{ url_for('profile_page') }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-bold">Settings</a>
+                <a href="{{ url_for('select_workspace') }}" class="dm-btn dm-btn-secondary dm-btn-sm d-none d-md-inline-flex">
+                    <i class="fa-solid fa-layer-group"></i><span>Switch Zone</span>
+                </a>
+                <a href="{{ url_for('upload_page') }}" class="dm-btn dm-btn-primary dm-btn-sm">
+                    <i class="fa-solid fa-plus"></i><span>Upload</span>
+                </a>
+                <button type="button" class="dm-icon-btn dm-drawer-toggle dm-ai-toggle" onclick="dmToggleAiPanel()" aria-label="Open AI Assistant">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
             </div>
-        </div>
+        </header>
 
-        <!-- Main Page Content Block -->
-        {% block content %}{% endblock %}
+        <main class="dm-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="dm-alert dm-alert-{{ 'danger' if category in ['danger', 'error'] else 'success' }}" data-auto-dismiss>
+                            <span><i class="fa-solid {{ 'fa-circle-exclamation' if category in ['danger', 'error'] else 'fa-circle-check' }} me-2"></i>{{ message }}</span>
+                            <button type="button" class="btn-close" style="font-size: 0.7rem;" onclick="this.parentElement.remove()"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-    </main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
-    <!-- Permanent Full-Height Dedicated Right-Side AI Chatbot Sidebar -->
-    <aside class="kinto-right-chatbot-sidebar">
-        <!-- Chatbot Header -->
-        <div class="kinto-chatbot-header">
+    <!-- ==================== RIGHT AI ASSISTANT PANEL ==================== -->
+    <aside class="dm-ai-panel" id="dmAiPanel" aria-label="DocMind AI Assistant">
+        <div class="dm-ai-header">
             <div class="d-flex align-items-center gap-2">
-                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 1rem;">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
+                <span class="dm-ai-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                 <div>
-                    <div class="fw-bold text-dark small">DocMind AI Assistant</div>
-                    <div style="font-size: 0.68rem; color: #16a34a; font-weight: 700;">● Online — {{ session.get('workspace_category', 'General') | capitalize }} Mode</div>
+                    <div class="fw-semibold" style="font-size: 0.88rem; line-height: 1.2;">DocMind Assistant</div>
+                    <div class="dm-mono" style="font-size: 0.66rem; color: var(--dm-emerald);">
+                        ● {{ (session.get('workspace_category') or 'General') | capitalize }} Mode
+                    </div>
                 </div>
             </div>
-            <a href="/chat" class="btn btn-sm btn-light border rounded-circle text-muted" title="Open Full-Screen Chat"><i class="fa-solid fa-up-right-and-down-left-from-center" style="font-size: 0.75rem;"></i></a>
-        </div>
-
-        <!-- Chat Stream Message Window -->
-        <div id="kinto-right-chatbot-messages" class="kinto-chatbot-body">
-            <div class="p-3 rounded-4 bg-white border text-dark align-self-start" style="border-radius: 14px 14px 14px 0px; max-width: 92%; font-size: 0.85rem; line-height: 1.55; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
-                <div class="fw-bold text-primary mb-1" style="font-size: 0.76rem;"><i class="fa-solid fa-sparkles me-1"></i>DocMind AI</div>
-                Hello <strong>{{ session.get('username', 'Student') }}</strong>! I am your permanent AI assistant for the <strong>{{ session.get('workspace_category', 'General') | capitalize }}</strong> workspace. Ask me any question or textbook doubt!
+            <div class="d-flex align-items-center gap-1">
+                <button type="button" class="dm-icon-btn" style="width: 30px; height: 30px;" onclick="dmClearRightChat()" title="New conversation">
+                    <i class="fa-solid fa-rotate-right" style="font-size: 0.72rem;"></i>
+                </button>
+                <a href="{{ url_for('chat_page') }}" class="dm-icon-btn" style="width: 30px; height: 30px;" title="Open full AI chat">
+                    <i class="fa-solid fa-expand" style="font-size: 0.72rem;"></i>
+                </a>
+                <button type="button" class="dm-icon-btn dm-drawer-toggle dm-ai-toggle" style="width: 30px; height: 30px;" onclick="dmToggleAiPanel()" aria-label="Close AI panel">
+                    <i class="fa-solid fa-xmark" style="font-size: 0.78rem;"></i>
+                </button>
             </div>
         </div>
 
-        <!-- Suggested Chips & Input Form -->
-        <div class="kinto-chatbot-footer">
+        <div class="dm-ai-body" id="dmRightChatBody">
+            <div class="dm-ai-msg assistant">
+                <div class="dm-ai-msg-meta">DocMind AI</div>
+                Welcome back, <strong>{{ session.get('username', 'Scholar') }}</strong>. Ask anything about your uploaded documents, syllabus units, or study concepts for instant citation-backed answers.
+            </div>
+        </div>
+
+        <div class="dm-ai-footer">
             <div class="mb-2">
-                <div class="text-secondary small fw-bold mb-1" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;">Suggested Prompts</div>
+                <div class="dm-mono mb-1" style="font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dm-text-muted);">
+                    Context Suggestions
+                </div>
                 <div class="d-flex flex-wrap gap-1">
                     {% if session.get('workspace_category') == 'school' %}
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Explain math homework steps')">📐 Math Homework</button>
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('NCERT Science formulas')">🧪 NCERT Formulas</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Explain quadratic equations step by step')">Math steps</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Summarize NCERT science formulas')">NCERT formulas</button>
                     {% elif session.get('workspace_category') in ['college', 'engineering'] %}
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Explain OS CPU Scheduling')">⚙️ CPU Scheduling</button>
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Campus placement aptitude tips')">💼 Placement Prep</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Compare CPU scheduling algorithms')">CPU scheduling</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Key Viva questions for DBMS')">DBMS viva</button>
                     {% elif session.get('workspace_category') in ['exams', 'government'] %}
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('UPSC Polity key topics')">🏛️ UPSC Polity</button>
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('TNPSC Samacheer notes')">📚 TNPSC Notes</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Key Indian Polity constitutional amendments')">UPSC polity</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('TNPSC Group 2 syllabus focus areas')">TNPSC notes</button>
+                    {% elif session.get('workspace_category') in ['admin', 'professor'] %}
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Draft a Part A and B question paper outline')">Question paper</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('NAAC Criteria 3 audit checklist')">NAAC checklist</button>
                     {% else %}
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('Generate Part A question paper outline')">📝 Question Generator</button>
-                        <button type="button" class="btn btn-sm btn-light border text-dark rounded-pill py-1 px-2" style="font-size: 0.7rem;" onclick="promptRightChat('NAAC Criteria 3 summary')">📊 NAAC Criteria</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Summarize my latest uploaded document')">Summarize doc</button>
+                        <button type="button" class="dm-prompt-chip" onclick="dmSendSuggested('Create 3 revision questions')">Quick quiz</button>
                     {% endif %}
                 </div>
             </div>
 
-            <form id="kinto-right-chatbot-form" onsubmit="sendRightChat(event)" class="d-flex gap-2">
-                <input type="text" id="kinto-right-chatbot-input" class="form-control form-control-sm rounded-pill px-3 py-2" placeholder="Ask AI a question..." required autocomplete="off" style="font-size: 0.82rem;">
-                <button type="submit" id="kinto-right-chatbot-btn" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; flex-shrink: 0;">
-                    <i class="fa-solid fa-paper-plane" style="font-size: 0.8rem;"></i>
+            <form id="dmRightChatForm" onsubmit="dmSubmitRightChat(event)" class="dm-ai-input-wrap">
+                <input type="text" id="dmRightChatInput" placeholder="Ask a question..." autocomplete="off" required>
+                <button type="submit" class="dm-ai-send" id="dmRightChatSend" aria-label="Send message">
+                    <i class="fa-solid fa-arrow-up"></i>
                 </button>
             </form>
+            <div class="d-flex justify-content-between align-items-center mt-2" style="font-size: 0.68rem; color: var(--dm-text-muted);">
+                <span>Grounded with page citations</span>
+                <a href="{{ url_for('library_page') }}" style="color: var(--dm-emerald); font-weight: 600;">References</a>
+            </div>
         </div>
     </aside>
+</div>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    
-    <script>
-        window.sendRightChat = function(e) {
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+<script>
+    (function() {
+        const STORE_KEY = 'dm_right_chat_history_v3';
+        const body = document.getElementById('dmRightChatBody');
+
+        function renderMsg(role, html, sources = []) {
+            if (!body) return;
+            const el = document.createElement('div');
+            el.className = `dm-ai-msg ${role}`;
+            if (role === 'assistant') {
+                let refHtml = '';
+                if (sources && sources.length) {
+                    refHtml = '<div class="dm-ai-ref-list">' +
+                        sources.map((s, i) => `<div><span class="citation-badge">[${i + 1}]</span> ${s.document_name || 'Document'} · p.${s.page}</div>`).join('') +
+                        '</div>';
+                }
+                el.innerHTML = `<div class="dm-ai-msg-meta">DocMind AI</div><div>${html}</div>${refHtml}`;
+            } else {
+                el.textContent = html;
+            }
+            body.appendChild(el);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function saveHistory(entry) {
+            try {
+                const list = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
+                list.push(entry);
+                sessionStorage.setItem(STORE_KEY, JSON.stringify(list.slice(-12)));
+            } catch (_) {}
+        }
+
+        // Restore recent conversation within session
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
+            saved.forEach(item => renderMsg(item.role, item.content, item.sources || []));
+        } catch (_) {}
+
+        window.dmClearRightChat = function() {
+            sessionStorage.removeItem(STORE_KEY);
+            if (!body) return;
+            body.innerHTML = `<div class="dm-ai-msg assistant"><div class="dm-ai-msg-meta">DocMind AI</div>Started a fresh session. Ask anything about your library or current page.</div>`;
+        };
+
+        window.dmSubmitRightChat = function(e) {
             if (e) e.preventDefault();
-            const input = document.getElementById('kinto-right-chatbot-input');
-            const msgArea = document.getElementById('kinto-right-chatbot-messages');
-            const sendBtn = document.getElementById('kinto-right-chatbot-btn');
-            if (!input || !msgArea) return;
+            const input = document.getElementById('dmRightChatInput');
+            const sendBtn = document.getElementById('dmRightChatSend');
+            if (!input || !body) return;
+            const q = input.value.trim();
+            if (!q) return;
 
-            const question = input.value.trim();
-            if (!question) return;
-
-            // Add User Bubble
-            const userMsg = document.createElement('div');
-            userMsg.className = 'p-3 rounded-4 text-white align-self-end shadow-sm';
-            userMsg.style.background = '#2563eb';
-            userMsg.style.borderRadius = '14px 14px 0px 14px';
-            userMsg.style.maxWidth = '88%';
-            userMsg.style.fontSize = '0.84rem';
-            userMsg.textContent = question;
-            msgArea.appendChild(userMsg);
+            renderMsg('user', q);
+            saveHistory({ role: 'user', content: q });
             input.value = '';
-            msgArea.scrollTop = msgArea.scrollHeight;
 
-            // Add Loading Indicator
             if (sendBtn) {
                 sendBtn.disabled = true;
                 sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
             }
 
-            const loadingMsg = document.createElement('div');
-            loadingMsg.className = 'p-3 rounded-4 text-dark bg-white border align-self-start shadow-sm';
-            loadingMsg.style.borderRadius = '14px 14px 14px 0px';
-            loadingMsg.style.fontSize = '0.82rem';
-            loadingMsg.innerHTML = '<i class="fa-solid fa-robot fa-spin me-2 text-primary"></i>Analyzing context...';
-            msgArea.appendChild(loadingMsg);
-            msgArea.scrollTop = msgArea.scrollHeight;
+            const loader = document.createElement('div');
+            loader.className = 'dm-ai-msg assistant';
+            loader.innerHTML = '<span style="color: var(--dm-text-secondary);"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Searching document context...</span>';
+            body.appendChild(loader);
+            body.scrollTop = body.scrollHeight;
 
             fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: question, page_title: document.title, page_url: window.location.pathname })
+                body: JSON.stringify({ question: q, page_title: document.title, page_url: window.location.pathname })
             })
             .then(res => res.json())
             .then(data => {
-                loadingMsg.remove();
-                const aiMsg = document.createElement('div');
-                aiMsg.className = 'p-3 rounded-4 bg-white border text-dark align-self-start shadow-sm';
-                aiMsg.style.borderRadius = '14px 14px 14px 0px';
-                aiMsg.style.maxWidth = '92%';
-                aiMsg.style.fontSize = '0.84rem';
-                aiMsg.style.lineHeight = '1.55';
-                aiMsg.innerHTML = data.answer || data.response || 'I have analyzed your request.';
-                msgArea.appendChild(aiMsg);
-                msgArea.scrollTop = msgArea.scrollHeight;
+                loader.remove();
+                const ans = data.answer || data.response || 'I analyzed your request.';
+                const sources = data.sources || [];
+                renderMsg('assistant', ans, sources);
+                saveHistory({ role: 'assistant', content: ans, sources });
             })
-            .catch(err => {
-                loadingMsg.remove();
-                const errMsg = document.createElement('div');
-                errMsg.className = 'p-2 rounded-4 text-danger bg-danger-subtle align-self-start';
-                errMsg.style.fontSize = '0.82rem';
-                errMsg.textContent = 'Connection timeout or network failure.';
-                msgArea.appendChild(errMsg);
-                msgArea.scrollTop = msgArea.scrollHeight;
+            .catch(() => {
+                loader.remove();
+                renderMsg('assistant', 'Unable to reach the AI engine right now. Please try again.');
             })
             .finally(() => {
                 if (sendBtn) {
                     sendBtn.disabled = false;
-                    sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+                    sendBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
                 }
             });
         };
 
-        window.promptRightChat = function(promptText) {
-            const input = document.getElementById('kinto-right-chatbot-input');
-            if (input) {
-                input.value = promptText;
-                const form = document.getElementById('kinto-right-chatbot-form');
-                if (form) {
-                    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-                }
+        window.dmSendSuggested = function(text) {
+            const input = document.getElementById('dmRightChatInput');
+            const form = document.getElementById('dmRightChatForm');
+            if (input && form) {
+                input.value = text;
+                window.dmSubmitRightChat(new Event('submit', { cancelable: true }));
             }
         };
-    </script>
-    {% block extra_js %}{% endblock %}
+    })();
+</script>
+{% block extra_js %}{% endblock %}
 </body>
 </html>
-

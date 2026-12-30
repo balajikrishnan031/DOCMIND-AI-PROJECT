@@ -1,161 +1,121 @@
 {% extends 'base.html' %}
 
-{% block title %}Keywords - DocMind AI{% endblock %}
+{% block title %}Keywords — DocMind AI{% endblock %}
+{% block header_title %}Keywords{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4" style="max-width: 1000px; margin-left: 0;">
-    <div class="row mb-5">
-        <div class="col-12">
-            <h1 class="display-6 text-white mb-2 font-weight-bold">Semantic Keywords Cloud</h1>
-            <p class="text-secondary">Explore key concepts and query relevant text sections by clicking terms.</p>
+<div class="dm-page-head">
+    <div>
+        <div class="dm-eyebrow">Concept Index</div>
+        <h1 class="dm-page-title">Semantic Keywords</h1>
+        <p class="dm-page-sub">Select any extracted concept tag to locate its exact occurrences across pages.</p>
+    </div>
+</div>
+
+<div class="dm-card mb-4">
+    <div class="row align-items-center g-2">
+        <div class="col-md-3"><label class="dm-label mb-md-0" for="docSelect">Active Document</label></div>
+        <div class="col-md-9">
+            <select class="dm-select" id="docSelect" onchange="loadKeywords(this.value)">
+                <option value="">— Select a completed document —</option>
+                {% for doc in documents %}
+                    <option value="{{ doc.id }}" {% if selected_doc and selected_doc.id == doc.id %}selected{% endif %}>{{ doc.filename }}</option>
+                {% endfor %}
+            </select>
         </div>
     </div>
+</div>
 
-    <!-- Selection Dropdown -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="glass-panel p-3 d-flex align-items-center justify-content-between flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="fa-solid fa-filter text-cyan"></i>
-                    <span class="text-secondary small font-weight-semibold">Active Document:</span>
-                </div>
-                <div class="flex-grow-1" style="max-width: 500px;">
-                    <select class="form-select form-control-custom" id="docSelect" onchange="loadKeywords(this.value)">
-                        <option value="">-- Select a completed document --</option>
-                        {% for doc in documents %}
-                            <option value="{{ doc.id }}" {% if selected_doc and selected_doc.id == doc.id %}selected{% endif %}>{{ doc.filename }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div></div>
-            </div>
-        </div>
-    </div>
-
+{% if selected_doc and features %}
     <div class="row g-4">
-        {% if selected_doc and features %}
-            <!-- Keywords Cloud Column -->
-            <div class="col-md-5">
-                <div class="glass-panel p-4 h-100">
-                    <h5 class="text-white mb-3 font-weight-semibold">Concept Tags</h5>
-                    <p class="text-secondary small mb-4">Click any tag below to retrieve matching document sections.</p>
-                    
-                    {% if features.keywords %}
-                        <div class="d-flex flex-wrap gap-2">
-                            {% for item in features.keywords %}
-                                <button class="keyword-tag text-start border-0 align-items-center" onclick="filterChunks('{{ item.keyword | escape }}')">
-                                    <span>{{ item.keyword }}</span>
-                                    <span class="score">{{ item.score }}</span>
-                                </button>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <p class="text-muted small">No keywords could be extracted from this document.</p>
-                    {% endif %}
-                </div>
+        <div class="col-lg-5">
+            <div class="dm-card h-100">
+                <h2 class="dm-card-title mb-1">Concept Tags</h2>
+                <p class="small mb-3" style="color: var(--dm-text-secondary);">Click a keyword to filter matching chunks.</p>
+                {% if features.keywords %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for item in features.keywords %}
+                            <button type="button" class="dm-kw-tag" onclick="filterChunks('{{ item.keyword | escape }}', this)">
+                                <span>{{ item.keyword }}</span>
+                                <span class="score">{{ item.score }}</span>
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="small mb-0" style="color: var(--dm-text-muted);">No keywords extracted from this document.</p>
+                {% endif %}
             </div>
+        </div>
 
-            <!-- Chunks Display Column -->
-            <div class="col-md-7">
-                <div class="glass-panel p-4 h-100 d-flex flex-column">
-                    <h5 class="text-white mb-2 font-weight-semibold">Matching Occurrences</h5>
-                    <p class="text-secondary small mb-4" id="occurrencesTitle">Select a keyword tag on the left to filter sections.</p>
-                    
-                    <!-- Chunks Wrapper -->
-                    <div class="d-flex flex-column gap-3 overflow-y-auto flex-1" id="chunksContainer" style="max-height: 400px; min-height: 250px; padding-right: 5px;">
-                        <div class="text-center py-5 text-muted">
-                            <i class="fa-solid fa-tags display-6 mb-3 opacity-25"></i>
-                            <p class="small mb-0">Select a concept keyword to browse contextual sources.</p>
-                        </div>
+        <div class="col-lg-7">
+            <div class="dm-card h-100">
+                <h2 class="dm-card-title mb-1">Matching Occurrences</h2>
+                <p class="small mb-3" id="occurrencesTitle" style="color: var(--dm-text-secondary);">Choose a keyword tag on the left to browse excerpts.</p>
+                <div class="d-flex flex-column gap-2 overflow-y-auto" id="chunksContainer" style="max-height: 440px;">
+                    <div class="text-center py-5 small" style="color: var(--dm-text-muted);">
+                        <i class="fa-solid fa-tags d-block mb-2 fs-4 opacity-50"></i>
+                        No keyword selected.
                     </div>
                 </div>
             </div>
-        {% else %}
-            <div class="col-12">
-                <div class="glass-panel text-center py-5 border-glass-glow">
-                    <i class="fa-solid fa-tag text-muted display-5 mb-3"></i>
-                    <h5 class="text-white">Select a document to browse keywords</h5>
-                    <p class="text-secondary small px-3">Keywords are mapped automatically. Select a file from the list above to view analysis.</p>
-                </div>
-            </div>
-        {% endif %}
+        </div>
     </div>
-</div>
+{% else %}
+    <div class="dm-empty">
+        <div class="dm-empty-icon"><i class="fa-solid fa-tags"></i></div>
+        <h4 class="dm-serif mb-1">Select a document to explore keywords</h4>
+        <p class="small mb-0" style="color: var(--dm-text-secondary);">Choose a processed document from the dropdown above.</p>
+    </div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    function loadKeywords(docId) {
-        if (docId) {
-            window.location.href = `{{ url_for('keywords_page') }}?doc_id=${docId}`;
-        } else {
-            window.location.href = `{{ url_for('keywords_page') }}`;
-        }
+function loadKeywords(docId) {
+    window.location.href = docId ? `{{ url_for('keywords_page') }}?doc_id=${docId}` : `{{ url_for('keywords_page') }}`;
+}
+
+let docChunks = [];
+{% if selected_doc %}
+fetch('/api/process/{{ selected_doc.id }}/chunks')
+    .then(r => r.json())
+    .then(d => { docChunks = d.chunks || []; })
+    .catch(() => {});
+{% endif %}
+
+function filterChunks(keyword, btn) {
+    document.querySelectorAll('.dm-kw-tag').forEach(el => el.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const container = document.getElementById('chunksContainer');
+    const title = document.getElementById('occurrencesTitle');
+    container.innerHTML = '';
+
+    const lower = keyword.toLowerCase();
+    const matches = docChunks.filter(c => c.content.toLowerCase().includes(lower));
+    title.innerText = `Found ${matches.length} excerpt(s) matching "${keyword}"`;
+
+    if (!matches.length) {
+        container.innerHTML = `<div class="text-center py-5 small" style="color: var(--dm-text-muted);">No matching chunks found.</div>`;
+        return;
     }
 
-    // Fetches chunks containing specific keyword matching from local sqlite data.
-    // To make this instantaneous, we will perform a quick search in the DOM or query
-    // a lightweight local client-side array since chunks are already registered on the database.
-    // Wait, we can fetch chunks for this document from the backend!
-    let docChunks = [];
-    
-    {% if selected_doc %}
-        // Fetch chunks for this document on load
-        fetch('/api/process/{{ selected_doc.id }}/chunks')
-            .then(res => res.json())
-            .then(data => {
-                docChunks = data.chunks || [];
-            })
-            .catch(err => console.error("Error loading chunks:", err));
-    {% endif %}
+    const escaped = keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+    const regex = new RegExp(`(${escaped})`, 'gi');
 
-    function filterChunks(keyword) {
-        // Toggle keyword active state
-        document.querySelectorAll('.keyword-tag').forEach(tag => {
-            if (tag.querySelector('span').innerText === keyword) {
-                tag.classList.add('glass-panel-glow', 'border-primary');
-            } else {
-                tag.classList.remove('glass-panel-glow', 'border-primary');
-            }
-        });
-
-        const container = document.getElementById('chunksContainer');
-        const title = document.getElementById('occurrencesTitle');
-        
-        container.innerHTML = '';
-        const lowerKw = keyword.toLowerCase();
-        
-        // Filter chunks containing term
-        const matchingChunks = docChunks.filter(c => c.content.toLowerCase().includes(lowerKw));
-        
-        title.innerText = `Found ${matchingChunks.length} sections matching "${keyword}":`;
-        
-        if (matchingChunks.length === 0) {
-            container.innerHTML = `
-                <div class="text-center py-5 text-muted">
-                    <i class="fa-solid fa-circle-exclamation display-6 mb-3 opacity-25"></i>
-                    <p class="small mb-0">No raw chunks matched this specific word index.</p>
-                </div>`;
-            return;
-        }
-
-        matchingChunks.forEach(c => {
-            // Highlight keyword in content
-            const escapedKw = keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            const highlightedText = c.content.replace(new RegExp(`(${escapedKw})`, 'gi'), '<mark class="bg-primary text-white p-0 rounded">$1</mark>');
-            
-            const card = document.createElement('div');
-            card.className = 'p-3 rounded border-glass';
-            card.style.background = 'rgba(255,255,255,0.01)';
-            card.innerHTML = `
-                <div class="d-flex justify-content-between mb-2 small text-secondary">
-                    <span>Section #${c.chunk_index + 1}</span>
-                    <span class="badge bg-dark text-cyan">Page ${c.page_number}</span>
-                </div>
-                <div class="text-secondary small" style="line-height:1.6;">${highlightedText}</div>
-            `;
-            container.appendChild(card);
-        });
-    }
+    matches.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-3 border';
+        card.style.cssText = 'border-color: var(--dm-border); background: var(--dm-cream);';
+        card.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="dm-mono small" style="color: var(--dm-text-secondary); font-size: 0.72rem;">Chunk #${c.chunk_index + 1}</span>
+                <span class="dm-badge dm-badge-champagne">Page ${c.page_number}</span>
+            </div>
+            <div class="small" style="line-height: 1.65;">${c.content.replace(regex, '<mark style="background: var(--dm-champagne); color: var(--dm-emerald-deep); padding: 0 3px; border-radius: 3px;">$1</mark>')}</div>
+        `;
+        container.appendChild(card);
+    });
+}
 </script>
 {% endblock %}
